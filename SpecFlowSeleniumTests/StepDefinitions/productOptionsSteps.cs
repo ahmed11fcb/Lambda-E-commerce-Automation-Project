@@ -1,8 +1,9 @@
+using System.Globalization;
 using SpecFlowSeleniumTests.Hooks;
 using TechTalk.SpecFlow;
 
-// PRAC-3 - Product Options (TestCases/PRAC-3-test-cases.md). Products: Apple Cinema 30" (89),
-// MacBook Air (44, out of stock).
+// PRAC-3 - Product Options (TestCases/PRAC-3-test-cases.md). Products: Apple Cinema 30" (89;
+// 42 for TC-19 only), MacBook Air (44, out of stock).
 [Binding]
 public class ProductOptionsSteps
 {
@@ -11,9 +12,13 @@ public class ProductOptionsSteps
     // checks the name up to it. The success notification step does carry the inch mark: its
     // greedy "(.*)" captures up to the final quote of the line.
     private const string _productUnderTestName = "Apple Cinema 30";
+    // The cart line's product link reads the full name, inch mark included (verified live
+    // 2026-12-16 with TestCaseRunner inspect). CartPage finds a line by that exact link text.
+    private const string _productUnderTestCartName = "Apple Cinema 30\"";
     private const string _sizeOptionLabel = "Size";
     ProductOptionsPage productOptionsPage;
     CartPage cartPage;
+    private string _quantityFieldValue = string.Empty;
 
     [When("user navigates to the \"(.*)\" product page")]
     public void UserNavigatesToTheProductPage(string productName)
@@ -56,6 +61,7 @@ public class ProductOptionsSteps
     public void UserEntersAsTheQuantity(string quantity)
     {
         productOptionsPage.EnterQuantity(quantity);
+        _quantityFieldValue = productOptionsPage.GetQuantityValue();
     }
 
     [Then("the cart success notification should read \"(.*)\"")]
@@ -179,5 +185,102 @@ public class ProductOptionsSteps
         // Since the re-theme it is a plain text input that keeps the letters (PRAC-101).
         Assert.That(productOptionsPage.GetQuantityValue(), Does.Not.Contain(rejectedQuantity),
             "the quantity field accepted a non-numeric value");
+    }
+
+    [Then("the cart line of the product should show a Unit Price of \"(.*)\"")]
+    public void TheCartLineOfTheProductShouldShowAUnitPriceOf(string expectedUnitPrice)
+    {
+        // TC-14 expects the option label's arithmetic ($122.00 + $20.00). The cart charges
+        // $2.00 less (PRAC-99), so this fails until that is fixed - do not relax it to $140.00.
+        Assert.That(cartPage.GetUnitPrice(_productUnderTestCartName), Is.EqualTo(expectedUnitPrice),
+            "the cart Unit Price does not include the chosen Size option's surcharge");
+    }
+
+    [Then("the cart should list the product on separate lines with the options \"(.*)\" and \"(.*)\"")]
+    public void TheCartShouldListTheProductOnSeparateLinesWithTheOptions(string firstOption, string secondOption)
+    {
+        IList<string> productLines = GetProductLineTexts();
+
+        Assert.That(productLines, Has.Count.EqualTo(2),
+            $"two different Size options should give two cart lines - the cart holds: {string.Join(" | ", productLines)}");
+        Assert.That(productLines.Count(line => line.Contains(firstOption)), Is.EqualTo(1),
+            $"exactly one line should record \"{firstOption}\" - the cart holds: {string.Join(" | ", productLines)}");
+        Assert.That(productLines.Count(line => line.Contains(secondOption)), Is.EqualTo(1),
+            $"exactly one line should record \"{secondOption}\" - the cart holds: {string.Join(" | ", productLines)}");
+    }
+
+    [Then("the cart should list the product on a single line with the option \"(.*)\" and quantity \"(.*)\"")]
+    public void TheCartShouldListTheProductOnASingleLineWithTheOptionAndQuantity(string expectedOption, string expectedQuantity)
+    {
+        IList<string> productLines = GetProductLineTexts();
+
+        Assert.That(productLines, Has.Count.EqualTo(1),
+            $"the same Size option added twice should merge into one cart line - the cart holds: {string.Join(" | ", productLines)}");
+        Assert.That(productLines[0], Does.Contain(expectedOption),
+            $"the cart line does not record the chosen option - it holds: {productLines[0]}");
+        Assert.That(cartPage.GetQuantity(_productUnderTestCartName), Is.EqualTo(expectedQuantity),
+            "the merged cart line does not hold the combined quantity");
+    }
+
+    [Then("the cart line Total of the product should be its quantity times its Unit Price")]
+    public void TheCartLineTotalOfTheProductShouldBeItsQuantityTimesItsUnitPrice()
+    {
+        // With PRAC-99 the Unit Price is $140.00, so a quantity of 2 should total $280.00. The
+        // line shows $278.00 (PRAC-106), so this fails until that is fixed.
+        int quantity = int.Parse(cartPage.GetQuantity(_productUnderTestCartName), CultureInfo.InvariantCulture);
+        string unitPrice = cartPage.GetUnitPrice(_productUnderTestCartName);
+        string lineTotal = cartPage.GetLineTotal(_productUnderTestCartName);
+
+        Assert.That(ParsePrice(lineTotal), Is.EqualTo(quantity * ParsePrice(unitPrice)),
+            $"the line Total {lineTotal} is not {quantity} x the Unit Price {unitPrice}");
+    }
+
+    [Then("the product availability should not be \"(.*)\"")]
+    public void TheProductAvailabilityShouldNotBe(string unexpectedAvailability)
+    {
+        // TC-18 is the in-stock control for TC-04. Live 2026-12-16 product 89 read "In Stock".
+        Assert.That(productOptionsPage.GetAvailabilityText(), Does.Not.Contain(unexpectedAvailability).IgnoreCase,
+            "an in stock product states its availability as out of stock");
+    }
+
+    [Then("the \"(.*)\" option should offer at least one selectable value")]
+    public void TheOptionShouldOfferAtLeastOneSelectableValue(string optionLabel)
+    {
+        // TC-19: live 2026-12-16 product 42's "Size" dropdown still held only the placeholder
+        // ("Defects to raise separately" item 1 in the test-case file, not filed yet), so this
+        // fails until the product gets option values.
+        IList<string> selectableValues = productOptionsPage.GetSelectableOptionValues(optionLabel);
+
+        Assert.That(selectableValues, Is.Not.Empty,
+            $"the \"{optionLabel}\" dropdown offers nothing besides its placeholder, so the product can never be added to the cart");
+    }
+
+    [Then("the store's handling of quantity \"(.*)\" should match the answer to Open question 7")]
+    public void TheStoresHandlingOfQuantityShouldMatchTheAnswerToOpenQuestion7(string quantity)
+    {
+        // TODO(PRAC-3 Open question 7): whether quantity rules are in this story's scope, and
+        // whether the store must reject, correct or ignore a zero or negative quantity, is not
+        // agreed. The steps drive the case and the observed outcome is reported here; nothing is
+        // asserted until the team answers.
+        string cartContent = new CartPage(Hooks.driver).GetContentText();
+        string observed = $"field held \"{_quantityFieldValue}\"; success notification: "
+            + (productOptionsPage.IsSuccessNotificationShown() ? "yes" : "no")
+            + $"; cart lists the product: {cartContent.Contains(_productUnderTestName)}";
+
+        Assert.Ignore($"Open question 7: the expected handling of quantity \"{quantity}\" is not agreed yet (observed: {observed}).");
+    }
+
+    // One entry per cart line for the product under test, each holding that line's text.
+    private IList<string> GetProductLineTexts()
+    {
+        return cartPage.GetCartContentsText()
+            .Split(" | ")
+            .Where(line => line.Contains(_productUnderTestName))
+            .ToList();
+    }
+
+    private static decimal ParsePrice(string price)
+    {
+        return decimal.Parse(price.Replace("$", string.Empty).Replace(",", string.Empty).Trim(), CultureInfo.InvariantCulture);
     }
 }

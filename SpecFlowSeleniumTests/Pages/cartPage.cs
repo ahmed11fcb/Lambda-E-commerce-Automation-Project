@@ -9,6 +9,8 @@ public class CartPage : BasePage
     // PRAC-26 (verified by the 2026-12-09 runner pass): each line is a row of "#output-cart" with
     // its own quantity form - td[2] product name (+ "***" when over stock), td[4] unit price,
     // td[5] line total; "Update" posts to cart.edit for that line only, "Remove" links to cart.remove.
+    // 2026-12-16: opening index.php?route=common/home directly was checked live (TC-15). How the
+    // cart treats "-1", "1.5" and " 2 " is not recorded (Open question 6, TC-13/TC-17/TC-18).
     private readonly By CartContent = By.Id("content");
     private readonly By CartRows = By.XPath("//div[@id='output-cart']//tbody/tr");
     private readonly By LineTable = By.CssSelector("#output-cart table");
@@ -23,6 +25,14 @@ public class CartPage : BasePage
     private readonly By HeaderBar = By.CssSelector("header.pg-header");
     private readonly By ProductAddToCartButton = By.CssSelector("#button-cart");
     private readonly By AddToCartSuccess = By.CssSelector("#alert .alert-success");
+    // The store's alert and toast containers (CLAUDE.md "Live-site facts", 2026-12-09); their
+    // messages vanish after about three seconds, so they are read while the update is pending.
+    private readonly By AlertAreas = By.CssSelector("#alert, #notification-box-top, #notification-box-bottom");
+
+    private const string _cartRoute = "route=checkout/cart";
+    // Opening "index.php?route=common/home" directly lands on that URL with the "Your Store"
+    // title - checked live 2026-12-16 with TestCaseRunner (PRAC-26 TC-15).
+    private const string _homeRoute = "route=common/home";
 
     public CartPage(IWebDriver driver) : base(driver)
     {
@@ -90,6 +100,76 @@ public class CartPage : BasePage
         ScrollIntoViewInstantly(update);
         update.Click();
         WaitForCartReload(row);
+    }
+
+    // Types a quantity and clicks the line's "Update" without assuming the outcome (PRAC-26 Open
+    // question 6: "-1", "1.5" and " 2 " are not agreed yet). Waits for the line to reload, but a
+    // rejected value may leave it in place, so a timeout is not an error. Returns any alert or
+    // toast text seen meanwhile ("" when none).
+    public string SubmitQuantity(string productName, string quantity)
+    {
+        EnterQuantity(productName, quantity);
+        var row = GetRow(productName);
+        var update = row.FindElement(RowUpdateButton);
+        ScrollIntoViewInstantly(update);
+        update.Click();
+
+        string alertText = "";
+        try
+        {
+            wait.Until(d =>
+            {
+                string text = GetAlertText();
+                if (text.Length > 0)
+                {
+                    alertText = text;
+                }
+
+                return IsStale(row);
+            });
+        }
+        catch (WebDriverTimeoutException)
+        {
+            // The line was not reloaded: the value may have been rejected in place.
+        }
+
+        wait.Until(d => ((IJavaScriptExecutor)d).ExecuteScript("return document.readyState")?.ToString() == "complete");
+        string after = GetAlertText();
+        return after.Length > 0 ? after : alertText;
+    }
+
+    // Opens the home page by its route, to navigate away from the cart.
+    public void OpenHomePage()
+    {
+        string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
+        driver.Navigate().GoToUrl($"{baseUrl}/index.php?{_homeRoute}");
+        wait.Until(d => d.Url.Contains(_homeRoute)
+            && ((IJavaScriptExecutor)d).ExecuteScript("return document.readyState")?.ToString() == "complete");
+    }
+
+    // Browser Back from the checkout page to the cart page.
+    public void GoBackToCartPage()
+    {
+        driver.Navigate().Back();
+        wait.Until(d => d.Url.Contains(_cartRoute)
+            && ((IJavaScriptExecutor)d).ExecuteScript("return document.readyState")?.ToString() == "complete");
+        wait.Until(d => d.FindElement(CartContent).Displayed);
+    }
+
+    // Opens the cart page in a new tab of the same browser session and returns the handle of
+    // the tab that was active before, so the caller can switch back to it.
+    public string OpenCartPageInNewTab()
+    {
+        string originalTab = driver.CurrentWindowHandle;
+        driver.SwitchTo().NewWindow(WindowType.Tab);
+        OpenCartPage();
+        return originalTab;
+    }
+
+    public void SwitchToTab(string windowHandle)
+    {
+        driver.SwitchTo().Window(windowHandle);
+        wait.Until(d => d.FindElement(CartContent).Displayed);
     }
 
     public void RemoveProduct(string productName)
@@ -223,22 +303,42 @@ public class CartPage : BasePage
         return "concat('" + value.Replace("'", "', \"'\", '") + "')";
     }
 
+    // Visible alert and toast text, whitespace-normalised (toast text spans lines).
+    // Returns "" when an alert is replaced while it is being read.
+    private string GetAlertText()
+    {
+        try
+        {
+            string text = string.Join(" | ", driver.FindElements(AlertAreas)
+                .Where(area => area.Displayed)
+                .Select(area => area.Text.Trim())
+                .Where(t => t.Length > 0));
+            return string.Join(" ", text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        }
+        catch (StaleElementReferenceException)
+        {
+            return "";
+        }
+    }
+
+    private static bool IsStale(IWebElement element)
+    {
+        try
+        {
+            _ = element.TagName; // throws once the element has been replaced
+            return false;
+        }
+        catch (StaleElementReferenceException)
+        {
+            return true;
+        }
+    }
+
     // The cart re-renders after an update/remove; wait for the old row to go stale, then for the
     // page to settle (the remaining content is replaced in place).
     private void WaitForCartReload(IWebElement oldRow)
     {
-        wait.Until(d =>
-        {
-            try
-            {
-                _ = oldRow.TagName; // throws once the row has been replaced
-                return false;
-            }
-            catch (StaleElementReferenceException)
-            {
-                return true;
-            }
-        });
+        wait.Until(d => IsStale(oldRow));
         wait.Until(d => ((IJavaScriptExecutor)d).ExecuteScript("return document.readyState")?.ToString() == "complete");
     }
 }

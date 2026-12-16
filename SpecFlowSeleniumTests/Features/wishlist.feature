@@ -117,3 +117,56 @@ Feature: Wishlist
     And user has added "iMac" to the wishlist
     When user removes "iMac" from the wishlist page
     Then the wishlist page should show the empty wishlist message
+
+  @PRAC-30 @TC-17
+  Scenario: Removing one of several saved products keeps the others listed
+    Given user in any page of the website
+    And user is logged in to the website
+    And user has added "iMac" to the wishlist
+    And user has added "MacBook" to the wishlist
+    When user removes "iMac" from the wishlist page
+    Then the wishlist page should list "MacBook"
+
+  @PRAC-30 @TC-18
+  Scenario: Wishlist page lists every product the shopper has saved
+    Given user in any page of the website
+    And user is logged in to the website
+    And user has added "iMac" to the wishlist
+    And user has added "MacBook" to the wishlist
+    And user is on the My Account page
+    When user opens the wishlist page from the My Account page
+    Then the wishlist page should list "iMac"
+    And the wishlist page should list "MacBook"
+
+  @PRAC-30 @TC-19
+  Scenario: Adding a saved product to the cart from the wishlist puts it in the shopping cart
+    Given user in any page of the website
+    And user is logged in to the website
+    And user has added "iMac" to the wishlist
+    When user adds "iMac" to the cart from the wishlist page and opens the cart page
+    Then the "iMac" line reads quantity "1"
+    And "iMac" is the only line in the cart
+
+  @PRAC-30 @TC-20
+  Scenario: One account's saved products do not appear in another account's wishlist
+    Given user in any page of the website
+    And a customer account with an empty wishlist exists and is logged out
+    And user is logged in to the website
+    And user has added "iMac" to the wishlist
+    When user logs out, logs in to the account with the empty wishlist and opens its wishlist from the My Account page
+    Then the wishlist page should show the empty wishlist message
+
+  @PRAC-30 @TC-21
+  Scenario: A guest's "Add to Wish List" click is recorded in the wishlist after logging in
+    Given user in any page of the website
+    And a customer account with an empty wishlist exists and is logged out
+    When user who is not logged in adds "iMac" to the wishlist, then logs in to the account with the empty wishlist and opens its wishlist from the My Account page
+    Then the wishlist page should show whether "iMac" saved as a guest was kept
+
+  @PRAC-30 @TC-22
+  Scenario: Clicking a product name in the wishlist opens that product's page
+    Given user in any page of the website
+    And user is logged in to the website
+    And user has added "iMac" to the wishlist
+    When user opens "iMac" from its row on the wishlist page
+    Then the "iMac" product page should open

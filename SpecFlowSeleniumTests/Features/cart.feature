@@ -114,3 +114,48 @@ Feature: Shopping Cart
     And the shopper removes an item from the cart
     Then the header cart summary showed "2 item(s) - $1,204.00" after the quantity update
     And the header cart summary reads "0 item(s) - $0.00"
+
+  @PRAC-26 @TC-13
+  Scenario: Submit a negative quantity "-1" for an item and record how the cart treats it
+    Given user in any page of the website
+    And the cart contains more than one item
+    When the shopper submits the quantity "-1" for an item
+    Then the cart's handling of the quantity is recorded, pending Open question 6
+
+  @PRAC-26 @TC-14
+  Scenario: Keep a removed item out of a signed-in shopper's cart after logging out and back in
+    Given user in any page of the website
+    And the shopper is signed in to a newly registered cart account
+    And the cart contains more than one item
+    When the shopper removes "MacBook" from the cart, logs out, logs back in and opens the cart page
+    Then "MacBook" is no longer in the cart
+
+  @PRAC-26 @TC-15
+  Scenario: Keep a removed item out of the cart after navigating away and back
+    Given user in any page of the website
+    And the cart contains more than one item
+    When the shopper removes "MacBook" from the cart and returns to the cart page from the home page
+    Then "Sony VAIO" is the only line in the cart
+    And the cart's Sub-Total reads "$1,000.00" and its Total reads "$1,202.00"
+
+  @PRAC-26 @TC-16
+  Scenario: Carry an updated quantity into the checkout order summary
+    Given user in any page of the website
+    And the cart contains exactly one item at a quantity of "2"
+    When the shopper navigates directly to the checkout page
+    Then the checkout order summary lists "MacBook" at quantity "2"
+    And the checkout order summary's Total reads "$1,204.00"
+
+  @PRAC-26 @TC-17
+  Scenario: Submit a decimal quantity "1.5" for an item and record how the cart treats it
+    Given user in any page of the website
+    And the cart contains exactly one item
+    When the shopper submits the quantity "1.5" for an item
+    Then the cart's handling of the quantity is recorded, pending Open question 6
+
+  @PRAC-26 @TC-18
+  Scenario: Submit a quantity with surrounding spaces " 2 " and record how the cart treats it
+    Given user in any page of the website
+    And the cart contains exactly one item
+    When the shopper submits the quantity " 2 " for an item
+    Then the cart's handling of the quantity is recorded, pending Open question 6

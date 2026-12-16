@@ -58,6 +58,15 @@ public class ProductListingPage : BasePage
     // page text in run TestRuns/PRAC-3/20261209-revised/ - no narrower locator is confirmed for Brand.
     private readonly By ProductPageAddToCartButton = By.CssSelector("#button-cart");
     private readonly By PageBody = By.TagName("body");
+    // Verified live 2026-12-16 (TestCaseRunner inspect of path=18): the page's only h1 reads "Laptops".
+    private readonly By PageHeading = By.CssSelector("h1");
+    // TODO(PRAC-2): same pre-redesign Mega Filter markup as FilterLabelLocator; re-verify once PRAC-97
+    // restores the sidebar.
+    private readonly By FilterValueLabels = By.CssSelector(FilterSidebar + " .mz-filter-value label");
+
+    // Set when a JavaScript alert opened while a URL was loading (PRAC-2 TC-29, PRAC-21 TC-21).
+    // Chrome dismisses an unhandled alert on the next command, so it is recorded the moment it shows.
+    private bool _javaScriptAlertShown;
 
     public ProductListingPage(IWebDriver driver) : base(driver)
     {
@@ -66,14 +75,118 @@ public class ProductListingPage : BasePage
 
     public void NavigateToCategory(string categoryName)
     {
-        if (!CategoryPaths.TryGetValue(categoryName, out string? categoryPath))
+        driver.Navigate().GoToUrl(CategoryUrl(categoryName));
+        wait.Until(d => d.FindElements(ProductTiles).Count > 0);
+    }
+
+    public void OpenCategoryWithUrlParameters(string categoryName, string urlParameters)
+    {
+        // Typed into the address bar as the test case gives it: the store's answer to an
+        // out-of-range or tampered value may be an empty grid or an error page, so this waits
+        // for the document to load, not for product tiles.
+        try
         {
-            throw new NotSupportedException($"No category path is mapped for \"{categoryName}\" - add it to ProductListingPage.CategoryPaths.");
+            driver.Navigate().GoToUrl($"{CategoryUrl(categoryName)}&{urlParameters}");
+        }
+        catch (UnhandledAlertException)
+        {
+            _javaScriptAlertShown = true;
         }
 
-        string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
-        driver.Navigate().GoToUrl($"{baseUrl}/index.php?route=product/category&path={categoryPath}");
-        wait.Until(d => d.FindElements(ProductTiles).Count > 0);
+        _javaScriptAlertShown |= DismissJavaScriptAlert();
+        WaitForDocumentToLoad();
+    }
+
+    public bool WasJavaScriptAlertShown()
+    {
+        return _javaScriptAlertShown || DismissJavaScriptAlert();
+    }
+
+    public void GoBack()
+    {
+        IWebElement bodyBefore = driver.FindElement(PageBody);
+
+        driver.Navigate().Back();
+
+        try
+        {
+            wait.Until(_ => IsStale(bodyBefore));
+        }
+        catch (WebDriverTimeoutException)
+        {
+            // A filter applied in place may have pushed a history entry without leaving the
+            // document, so Back can legitimately keep the same page. The step records the result.
+        }
+
+        WaitForDocumentToLoad();
+    }
+
+    public string GetPageHeadingText()
+    {
+        return driver.FindElements(PageHeading).Select(element => element.Text.Trim()).FirstOrDefault() ?? string.Empty;
+    }
+
+    public IList<string> FindTextsShownOnPage(IEnumerable<string> texts)
+    {
+        string pageText = driver.FindElement(PageBody).Text;
+
+        return texts.Where(text => pageText.Contains(text)).ToList();
+    }
+
+    public bool IsNoProductsMessageShown()
+    {
+        return driver.FindElements(NoProductsMessage).Any(element => element.Displayed);
+    }
+
+    public bool IsProductListed(string productName)
+    {
+        return GetProductTitles().Any(title => title.Trim() == productName);
+    }
+
+    public void SetPriceBound(string bound, string price)
+    {
+        EnsureFilterSidebarIsShown("price range");
+        string signatureBefore = GetListingSignature();
+
+        EnterPrice(bound == "minimum" ? PriceMinimumInput : PriceMaximumInput, price);
+        WaitForListingToChange(signatureBefore);
+    }
+
+    public (string Minimum, string Maximum) GetPriceFilterValues()
+    {
+        EnsureFilterSidebarIsShown("price range");
+
+        return (wait.Until(d => d.FindElement(PriceMinimumInput)).GetDomProperty("value") ?? string.Empty,
+            wait.Until(d => d.FindElement(PriceMaximumInput)).GetDomProperty("value") ?? string.Empty);
+    }
+
+    // Everything an open-question case is asked to record, read without waiting so that a
+    // missing control is reported as "(none)" instead of failing the observation.
+    public string DescribeListingState()
+    {
+        var observations = new List<string>
+        {
+            $"URL \"{driver.Url}\"",
+            $"heading \"{GetPageHeadingText()}\"",
+            $"summary \"{FirstTextOrNone(ResultCountText)}\"",
+            $"{GetProductTileCount()} product tiles",
+            $"no-products message shown: {IsNoProductsMessageShown()}",
+            $"\"Sort By\" shows \"{SelectedOptionOrNone(SortByDropdown)}\"",
+            $"\"Show\" shows \"{SelectedOptionOrNone(ShowDropdown)}\"",
+            $"current page \"{FirstTextOrNone(CurrentPageLabel)}\""
+        };
+
+        if (driver.FindElements(FilterSidebarPanel).Count == 0)
+        {
+            observations.Add($"no filter sidebar ({MissingFilterSidebarBug})");
+        }
+        else
+        {
+            observations.Add($"price boxes \"{FirstValueOrNone(PriceMinimumInput)}\" / \"{FirstValueOrNone(PriceMaximumInput)}\"");
+            observations.Add($"checked filters: {string.Join(", ", GetCheckedFilterLabels())}");
+        }
+
+        return string.Join("; ", observations);
     }
 
     public void RefreshPage()
@@ -199,6 +312,11 @@ public class ProductListingPage : BasePage
         ReloadListing(() => ClickPageLink(pageNumber));
     }
 
+    public void OpenPaginationLink(string linkLabel)
+    {
+        ReloadListing(() => ClickPageLink(linkLabel));
+    }
+
     public void OpenLastPage()
     {
         OpenPage(GetPageNumbers().Max().ToString(CultureInfo.InvariantCulture));
@@ -286,7 +404,75 @@ public class ProductListingPage : BasePage
             .ToList();
     }
 
-    private void ClickPageLink(string pageNumber)
+    private string CategoryUrl(string categoryName)
+    {
+        if (!CategoryPaths.TryGetValue(categoryName, out string? categoryPath))
+        {
+            throw new NotSupportedException($"No category path is mapped for \"{categoryName}\" - add it to ProductListingPage.CategoryPaths.");
+        }
+
+        string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
+
+        return $"{baseUrl}/index.php?route=product/category&path={categoryPath}";
+    }
+
+    private void WaitForDocumentToLoad()
+    {
+        wait.Until(d =>
+        {
+            try
+            {
+                return Equals(((IJavaScriptExecutor)d).ExecuteScript("return document.readyState"), "complete");
+            }
+            catch (UnhandledAlertException)
+            {
+                _javaScriptAlertShown = true;
+
+                return false;
+            }
+        });
+    }
+
+    private bool DismissJavaScriptAlert()
+    {
+        try
+        {
+            driver.SwitchTo().Alert().Dismiss();
+
+            return true;
+        }
+        catch (NoAlertPresentException)
+        {
+            return false;
+        }
+    }
+
+    private string FirstTextOrNone(By locator)
+    {
+        return driver.FindElements(locator).Select(element => element.Text.Trim()).FirstOrDefault() ?? "(none)";
+    }
+
+    private string FirstValueOrNone(By locator)
+    {
+        return driver.FindElements(locator).Select(element => element.GetDomProperty("value")).FirstOrDefault() ?? "(none)";
+    }
+
+    private string SelectedOptionOrNone(By locator)
+    {
+        IWebElement? dropdown = driver.FindElements(locator).FirstOrDefault();
+
+        return dropdown == null ? "(none)" : new SelectElement(dropdown).SelectedOption.Text.Trim();
+    }
+
+    private IList<string> GetCheckedFilterLabels()
+    {
+        return driver.FindElements(FilterValueLabels)
+            .Where(label => driver.FindElements(By.Id(label.GetDomAttribute("for") ?? string.Empty)).Any(input => input.Selected))
+            .Select(label => label.Text.Trim())
+            .ToList();
+    }
+
+    private void ClickPageLink(string linkLabel)
     {
         // The redesigned theme sets "scroll-behavior: smooth", so the scroll Selenium makes
         // before a click is still animating when the click fires and the pagination below the
@@ -294,7 +480,7 @@ public class ProductListingPage : BasePage
         // while the page is still settling.
         wait.Until(d =>
         {
-            IWebElement link = PageLink(pageNumber);
+            IWebElement link = PageLink(linkLabel);
             ((IJavaScriptExecutor)d).ExecuteScript("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", link);
 
             try
@@ -310,10 +496,12 @@ public class ProductListingPage : BasePage
         });
     }
 
-    private IWebElement PageLink(string pageNumber)
+    // A link is matched by its label: a page number, or one of the jump links "|<", "<", ">"
+    // and ">|" (labels verified live 2026-12-16 on page 3 of path=18).
+    private IWebElement PageLink(string linkLabel)
     {
-        return wait.Until(d => d.FindElements(PaginationPageLinks).FirstOrDefault(link => link.Text == pageNumber))
-            ?? throw new NoSuchElementException($"The pagination control has no link for page \"{pageNumber}\".");
+        return wait.Until(d => d.FindElements(PaginationPageLinks).FirstOrDefault(link => link.Text == linkLabel))
+            ?? throw new NoSuchElementException($"The pagination control has no \"{linkLabel}\" link.");
     }
 
     private By ListingDropdown(string dropdownLabel)

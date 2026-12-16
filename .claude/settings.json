@@ -7,6 +7,12 @@
             "type": "command",
             "command": "python \"$CLAUDE_PROJECT_DIR/evals/skill_token_eval.py\" --hook",
             "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/ask_to_push.py\"",
+            "timeout": 30,
+            "statusMessage": "Checking for changes not pushed to GitHub..."
           }
         ]
       }

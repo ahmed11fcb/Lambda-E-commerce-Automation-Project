@@ -10,6 +10,15 @@ public class SearchResultsPage : BasePage
     // category is "All Categories" (PRAC-1 Open question 2).
     private readonly By SearchInSubcategoriesCheckbox = By.CssSelector("#input-sub-category");
     private readonly By Content = By.CssSelector("#content");
+    // Confirmed live 2026-12-16 with TestCaseRunner inspect on route=product/search (scope
+    // "#content"): the "Search Criteria" panel's own Search button is "#button-search", and the
+    // pagination below the results is "ul.pagination li.page-item a.page-link" (search "a" lists
+    // pages 2-5, ">" and ">|"; each page link's href carries "&page=N").
+    private readonly By SearchCriteriaSearchButton = By.CssSelector("#button-search");
+    private readonly By PaginationPageLinks = By.CssSelector("#content ul.pagination li.page-item a.page-link");
+    private readonly By PageBody = By.TagName("body");
+    // Text a PHP or framework error page prints; none of it appears on a normal results page.
+    private static readonly string[] ServerErrorMarkers = { "Fatal error", "Parse error", "Stack trace", "Uncaught", "Warning: ", "Notice: " };
     private const string SearchInSubcategoriesLabel = "Search in subcategories";
 
     public SearchResultsPage(IWebDriver driver) : base(driver)
@@ -65,9 +74,21 @@ public class SearchResultsPage : BasePage
 
     public bool IsBrowserDialogShown()
     {
+        // Wait for the results page first, so a dialog the keyword would open has had the chance
+        // to appear. ChromeDriver dismisses an unexpected alert and throws UnhandledAlertException
+        // on the next command, so that exception means a dialog was shown.
         try
         {
-            driver.SwitchTo().Alert();
+            wait.Until(d => d.FindElement(SeachHeader));
+        }
+        catch (UnhandledAlertException)
+        {
+            return true;
+        }
+
+        try
+        {
+            driver.SwitchTo().Alert().Dismiss();
 
             return true;
         }
@@ -77,8 +98,63 @@ public class SearchResultsPage : BasePage
         }
     }
 
+    public void SearchAgainFromSearchCriteria()
+    {
+        IWebElement oldHeader = wait.Until(d => d.FindElement(SeachHeader));
+        IWebElement button = wait.Until(d => d.FindElement(SearchCriteriaSearchButton));
+
+        ScrollIntoViewInstantly(button);
+        button.Click();
+        WaitForReload(oldHeader);
+    }
+
+    public void OpenResultsPage(string pageNumber)
+    {
+        IWebElement oldHeader = wait.Until(d => d.FindElement(SeachHeader));
+        IWebElement link;
+        try
+        {
+            link = wait.Until(d => d.FindElements(PaginationPageLinks).FirstOrDefault(element => element.Text.Trim() == pageNumber));
+        }
+        catch (WebDriverTimeoutException)
+        {
+            throw new NoSuchElementException($"The search results pagination has no link for page \"{pageNumber}\".");
+        }
+
+        ScrollIntoViewInstantly(link);
+        link.Click();
+        wait.Until(d => d.Url.Contains($"page={pageNumber}"));
+        WaitForReload(oldHeader);
+    }
+
+    public bool IsServerErrorShown()
+    {
+        wait.Until(d => d.FindElement(SeachHeader));
+        string bodyText = driver.FindElement(PageBody).Text;
+
+        return ServerErrorMarkers.Any(marker => bodyText.Contains(marker, StringComparison.Ordinal));
+    }
+
     public void RefreshPage()
     {
         driver.Navigate().Refresh();
+    }
+
+    private void WaitForReload(IWebElement oldHeader)
+    {
+        wait.Until(d =>
+        {
+            try
+            {
+                _ = oldHeader.TagName;
+
+                return false;
+            }
+            catch (StaleElementReferenceException)
+            {
+                return true;
+            }
+        });
+        wait.Until(d => d.FindElement(SeachHeader));
     }
 }

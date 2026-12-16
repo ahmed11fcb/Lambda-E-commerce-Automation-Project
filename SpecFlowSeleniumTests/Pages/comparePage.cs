@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using OpenQA.Selenium.Interactions;
 
 public class ComparePage : BasePage
 {
@@ -24,7 +25,36 @@ public class ComparePage : BasePage
     // Warning/error alerts, as checked by the TC-07 plan (TestRuns/PRAC-22/20261209-revised/plan.json).
     private readonly By WarningAlerts = By.CssSelector(".alert-warning, .alert-danger");
 
+    // Verified live 2026-12-16 (TestCaseRunner inspect of index.php?route=product/compare): the
+    // compare page's only h1 reads "Product Comparison".
+    private readonly By PageHeading = By.CssSelector("h1");
+    // Verified live 2026-12-16 (TestCaseRunner inspect after adding MacBook on product_id=43): the
+    // add-to-compare toast in "#notification-box-top" carries an "a.btn.btn-secondary" reading
+    // "Product Compare (1)". Matched by its visible text; the toast hides itself after about 3 s.
+    private readonly By CompareNotificationButton = By.XPath("//div[@id='notification-box-top']//a[contains(normalize-space(),'Product Compare (')]");
+    // Verified live 2026-12-16 (TestCaseRunner inspect of the homepage, then a hover over it): the
+    // Mega-nav item "a.pg-nav-link" reads "AddOns FEATURED" (a badge follows the label), and the
+    // hover reveals "Compare Products" linking to index.php?route=product/compare.
+    private const string _megaNavItemXPath = "//a[contains(@class,'pg-nav-link')][contains(normalize-space(),{0})]";
+    private readonly By MegaNavCompareProductsLink = By.XPath("//a[normalize-space()='Compare Products'][contains(@href,'route=product/compare')]");
+    // Product pages of the products TC-14 and TC-15 add from (PRAC-22 revision 2026-12-16). Each id
+    // was verified live 2026-12-16 with TestCaseRunner inspect: the page's h1 reads the name below
+    // and it carries the "Compare this Product" button. ProductOptionsPage.ProductIds maps only 43
+    // and 44, so the compare area keeps its own map rather than editing that page object.
+    private static readonly IDictionary<string, string> ProductIds = new Dictionary<string, string>
+    {
+        { "MacBook", "43" },
+        { "MacBook Air", "44" },
+        { "MacBook Pro", "45" },
+        { "Sony VAIO", "46" },
+        { "Canon EOS 5D", "30" }
+    };
+    private readonly By ProductPageHeading = By.CssSelector("h1");
+    // Same locator as ProductOptionsPage.CompareButton, confirmed on all five product pages above.
+    private readonly By ProductPageCompareButton = By.CssSelector("button[aria-label='Compare this Product'], button[title='Compare this Product']");
+
     private const string _productRowLabel = "Product";
+    private const string _compareRoute = "route=product/compare";
 
     public ComparePage(IWebDriver driver) : base(driver)
     {
@@ -38,6 +68,64 @@ public class ComparePage : BasePage
         string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
         driver.Navigate().GoToUrl($"{baseUrl}/index.php?route=product/compare");
         WaitUntilLoaded();
+    }
+
+    // Opens a product page by its product_id and waits until its h1 names the product and its
+    // "Compare this Product" button is shown.
+    public void NavigateToProductPage(string productName)
+    {
+        if (!ProductIds.TryGetValue(productName, out string? productId))
+        {
+            throw new NotSupportedException($"No product id is mapped for \"{productName}\" - add it to ComparePage.ProductIds.");
+        }
+
+        string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
+        driver.Navigate().GoToUrl($"{baseUrl}/index.php?route=product/product&product_id={productId}");
+
+        try
+        {
+            wait.Until(d => d.FindElements(ProductPageHeading).Any(heading => heading.Text.Trim() == productName)
+                && d.FindElements(ProductPageCompareButton).Any(button => button.Displayed));
+        }
+        catch (WebDriverTimeoutException exception)
+        {
+            throw new NoSuchElementException(
+                $"product_id={productId} did not show \"{productName}\" with a \"Compare this Product\" button.", exception);
+        }
+    }
+
+    // TC-17: clicks the "Product Compare (N)" button of the add-to-compare toast. The toast hides
+    // itself after about 3 s, so this has to run straight after the addition.
+    public void OpenFromCompareNotification()
+    {
+        IWebElement button = wait.Until(d => d.FindElements(CompareNotificationButton).FirstOrDefault(link => link.Displayed));
+
+        ClickRetryingWhenIntercepted(button);
+        WaitForComparePage();
+    }
+
+    // TC-18: opens the Mega-nav menu by hovering over it, then clicks its "Compare Products" link.
+    public void OpenFromMegaNav(string menuName)
+    {
+        // A name holding an apostrophe is quoted with double quotes so the XPath literal stays closed.
+        string menuLiteral = menuName.Contains('\'') ? $"\"{menuName}\"" : $"'{menuName}'";
+        By menuItem = By.XPath(string.Format(_megaNavItemXPath, menuLiteral));
+        IWebElement menu = wait.Until(d => d.FindElements(menuItem).FirstOrDefault(item => item.Displayed));
+
+        new Actions(driver).MoveToElement(menu).Perform();
+        IWebElement link = wait.Until(d => d.FindElements(MegaNavCompareProductsLink).FirstOrDefault(candidate => candidate.Displayed));
+        ClickRetryingWhenIntercepted(link);
+        WaitForComparePage();
+    }
+
+    public string GetPageHeadingText()
+    {
+        return wait.Until(d => d.FindElement(PageHeading)).Text.Trim();
+    }
+
+    public bool IsComparisonTableShown()
+    {
+        return driver.FindElements(ComparisonTable).Any(table => table.Displayed);
     }
 
     public void WaitUntilLoaded()
@@ -139,7 +227,43 @@ public class ComparePage : BasePage
         ((IJavaScriptExecutor)driver).ExecuteScript("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", removeLink);
         removeLink.Click();
         WaitUntilLoaded();
-        wait.Until(d => !ReadRowValues(_productRowLabel).Contains(productName));
+        // The removal reloads the page, so a row read mid-reload can go stale; that poll is retried.
+        wait.Until(d =>
+        {
+            try
+            {
+                return !ReadRowValues(_productRowLabel).Contains(productName);
+            }
+            catch (StaleElementReferenceException)
+            {
+                return false;
+            }
+        });
+    }
+
+    private void WaitForComparePage()
+    {
+        // readyState can still be "complete" on the page just left, so wait for the URL first.
+        wait.Until(d => d.Url.Contains(_compareRoute));
+        WaitUntilLoaded();
+    }
+
+    private void ClickRetryingWhenIntercepted(IWebElement element)
+    {
+        ScrollIntoViewInstantly(element);
+        // A toast can sit over the header for a moment, so an intercepted click is retried.
+        wait.Until(d =>
+        {
+            try
+            {
+                element.Click();
+                return true;
+            }
+            catch (ElementClickInterceptedException)
+            {
+                return false;
+            }
+        });
     }
 
     private int IndexOfProduct(string productName)

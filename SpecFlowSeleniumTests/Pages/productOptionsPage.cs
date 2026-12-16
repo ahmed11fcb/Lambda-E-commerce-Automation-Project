@@ -13,6 +13,9 @@ public class ProductOptionsPage : BasePage
     private static readonly IDictionary<string, string> ProductIds = new Dictionary<string, string>
     {
         { "Apple Cinema 30", "89" },
+        // PRAC-3 TC-19 only: the copy the story names. Re-verified live 2026-12-16 (TestCaseRunner
+        // inspect): its "Size" dropdown (#input-option-231) still holds only the placeholder.
+        { "Apple Cinema 30 product_id=42", "42" },
         { "MacBook Air", "44" },
         // PRAC-22: the product whose page carries the "Compare this Product" button under test.
         { "MacBook", "43" }
@@ -58,6 +61,7 @@ public class ProductOptionsPage : BasePage
     private readonly By ReviewList = By.CssSelector("#tab-review #review");
 
     private const string _successNotificationText = "Success: You have added";
+    private const string _optionPlaceholderText = "--- Please Select ---";
     // The compare toast and the cart toast share the notification box and the same opening
     // words, so the comparison half of the sentence is what tells them apart.
     private const string _compareNotificationText = "to your product comparison!";
@@ -95,6 +99,18 @@ public class ProductOptionsPage : BasePage
         // No price request follows a selection any more (PRAC-98), so there is nothing to
         // wait for here - the price assertion itself waits for the expected value.
         new SelectElement(wait.Until(d => FindVisibleElement(OptionSelectLocator(optionLabel)))).SelectByText(optionValue);
+    }
+
+    // The values of an option dropdown a customer can actually choose: every entry except the
+    // "--- Please Select ---" placeholder (matched by its text and by its empty value).
+    public IList<string> GetSelectableOptionValues(string optionLabel)
+    {
+        SelectElement optionSelect = new SelectElement(wait.Until(d => FindVisibleElement(OptionSelectLocator(optionLabel))));
+
+        return optionSelect.Options
+            .Where(option => option.Text.Trim() != _optionPlaceholderText && !string.IsNullOrEmpty(option.GetDomProperty("value")))
+            .Select(option => option.Text.Trim())
+            .ToList();
     }
 
     public void AddProductToCart()

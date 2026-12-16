@@ -4,6 +4,8 @@ using TechTalk.SpecFlow;
 // PRAC-30 - Wishlist (TestCases/PRAC-30-test-cases.md). Products: iMac (product 41, listed on
 // category path=18) and MacBook (product 43). "Logged in" means a fresh made-up account registered for
 // the scenario (Open question 5: there is no shared test account); registering signs it in.
+// TC-20/TC-21 also register a second made-up account with an empty wishlist and log it out first.
+// TC-19 reuses the cart assertions in cartSteps.cs (PRAC-26).
 [Binding]
 public class WishlistSteps
 {
@@ -15,6 +17,7 @@ public class WishlistSteps
     private const string _guestProduct = "iMac";
     private static readonly Dictionary<string, int> _productIds = new() { ["iMac"] = 41, ["MacBook"] = 43 };
     private readonly string _email = $"qa.wishlist.{Guid.NewGuid():N}@example.com";
+    private readonly string _emptyWishlistEmail = $"qa.wishlist.empty.{Guid.NewGuid():N}@example.com";
 
     private readonly WishlistPage wishlistPage;
     private int? headerCountBefore;
@@ -38,6 +41,22 @@ public class WishlistSteps
     {
         wishlistPage.AddToWishlistFromProductPage(_productIds[product]);
         Assert.That(wishlistPage.GetLastNotificationText(), Does.Contain($"You have added {product} to your wish list"));
+    }
+
+    [Given("a customer account with an empty wishlist exists and is logged out")]
+    public void ACustomerAccountWithAnEmptyWishlistExistsAndIsLoggedOut()
+    {
+        var registerPage = new RegisterPage(Hooks.driver);
+        registerPage.NavigateToRegisterPage();
+        registerPage.Register(_firstName, _lastName, _emptyWishlistEmail, _password);
+        registerPage.LogOut();
+    }
+
+    [Given("user is on the My Account page")]
+    public void UserIsOnTheMyAccountPage()
+    {
+        wishlistPage.OpenMyAccountWithSessionToken();
+        Assert.That(Hooks.driver.Url, Does.Contain("route=account/account"), "The shopper should be on the My Account page, still signed in");
     }
 
     [When("user adds \"(.*)\" to the wishlist from the (product listing page|product detail page)")]
@@ -67,6 +86,41 @@ public class WishlistSteps
     {
         wishlistPage.OpenWishlistWithSessionToken();
         wishlistPage.AddToCartFromWishlist(product);
+    }
+
+    [When("user opens the wishlist page from the My Account page")]
+    public void UserOpensTheWishlistPageFromTheMyAccountPage()
+    {
+        wishlistPage.OpenWishlistFromMyAccount();
+    }
+
+    [When("user adds \"(.*)\" to the cart from the wishlist page and opens the cart page")]
+    public void UserAddsToTheCartFromTheWishlistPageAndOpensTheCartPage(string product)
+    {
+        wishlistPage.OpenWishlistWithSessionToken();
+        wishlistPage.AddToCartFromWishlist(product);
+        new CartPage(Hooks.driver).OpenCartPage();
+    }
+
+    [When("user opens \"(.*)\" from its row on the wishlist page")]
+    public void UserOpensFromItsRowOnTheWishlistPage(string product)
+    {
+        wishlistPage.OpenWishlistWithSessionToken();
+        wishlistPage.OpenProductFromWishlistRow(product);
+    }
+
+    [When("user logs out, logs in to the account with the empty wishlist and opens its wishlist from the My Account page")]
+    public void UserLogsOutLogsInToTheAccountWithTheEmptyWishlistAndOpensItsWishlistFromTheMyAccountPage()
+    {
+        new RegisterPage(Hooks.driver).LogOut();
+        LogInToTheEmptyWishlistAccountAndOpenItsWishlist();
+    }
+
+    [When("user who is not logged in adds \"(.*)\" to the wishlist, then logs in to the account with the empty wishlist and opens its wishlist from the My Account page")]
+    public void UserWhoIsNotLoggedInAddsToTheWishlistThenLogsInToTheAccountWithTheEmptyWishlistAndOpensItsWishlistFromTheMyAccountPage(string product)
+    {
+        wishlistPage.TryAddToWishlistAsGuest(_productIds[product]);
+        LogInToTheEmptyWishlistAccountAndOpenItsWishlist();
     }
 
     [When("user removes \"(.*)\" from the wishlist page")]
@@ -185,11 +239,47 @@ public class WishlistSteps
         Assert.That(notification, Does.Contain(message), $"Expected the guest login prompt at {Hooks.driver.Url}");
     }
 
+    [Then("the \"(.*)\" product page should open")]
+    public void TheProductPageShouldOpen(string product)
+    {
+        // The row links to the SEO address ("/imac?route=product/product"), which has no product_id
+        // (live check 2026-12-16), so the id is read from the product page's own form.
+        Assert.That(wishlistPage.IsOnProductPage(), Is.True, $"Expected a product page, got {Hooks.driver.Url}");
+        Assert.Multiple(() =>
+        {
+            Assert.That(wishlistPage.GetProductPageId(), Is.EqualTo(_productIds[product].ToString()), $"Product id of the page at {Hooks.driver.Url}");
+            Assert.That(wishlistPage.GetProductPageHeading(), Is.EqualTo(product), "Product page heading");
+        });
+    }
+
+    [Then("the wishlist page should show whether \"(.*)\" saved as a guest was kept")]
+    public void TheWishlistPageShouldShowWhetherSavedAsAGuestWasKept(string product)
+    {
+        AssertOnWishlistPage();
+        string outcome = wishlistPage.CountEntries(product) > 0
+            ? $"\"{product}\" is listed"
+            : wishlistPage.GetContentText().Contains(_emptyWishlistMessage)
+                ? $"the page shows \"{_emptyWishlistMessage}\""
+                : "neither the product nor the empty message is shown";
+        // TODO(PRAC-30 Open question 1): assert once the team decides whether a guest's attempted
+        // save should be in the account's wishlist after login or the wishlist should stay empty.
+        Assert.Ignore($"Open question 1: expected guest-then-login wishlist behaviour is not agreed. Recorded: {outcome}.");
+    }
+
     [Then("the user should be prompted to log in instead of seeing the wishlist")]
     public void TheUserShouldBePromptedToLogInInsteadOfSeeingTheWishlist()
     {
         Assert.That(wishlistPage.IsOnLoginPage(), Is.True, $"Expected the login page, got {Hooks.driver.Url}");
         Assert.That(wishlistPage.HasWishlistList(), Is.False, "No saved-items list should be shown to a guest");
+    }
+
+    private void LogInToTheEmptyWishlistAccountAndOpenItsWishlist()
+    {
+        var loginPage = new LoginPage(Hooks.driver);
+        loginPage.NavigateToLoginPage();
+        loginPage.Login(_emptyWishlistEmail, _password);
+        Assert.That(Hooks.driver.Url, Does.Contain("route=account/account"), "Logging in to the account with the empty wishlist should succeed");
+        wishlistPage.OpenWishlistFromMyAccount();
     }
 
     private void AssertOnWishlistPage()

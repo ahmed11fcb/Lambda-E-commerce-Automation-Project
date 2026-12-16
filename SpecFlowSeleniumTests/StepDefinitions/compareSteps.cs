@@ -4,12 +4,18 @@ using TechTalk.SpecFlow;
 
 // PRAC-22 - Compare Products Side by Side (TestCases/PRAC-22-test-cases.md). Products: MacBook (43),
 // MacBook Air (44), MacBook Pro (45), Sony VAIO (46), Canon EOS 5D (30); listing "Laptops" (path=18).
+// TC-19 registers a fresh made-up account qa.compare.<guid>@example.com / Test@12345 (Qa Compare).
 [Binding]
 public class CompareSteps
 {
     private const string _emptyListMessage = "You have not chosen any products to compare.";
     // Since the 2026-12 redesign "Continue" links here, without "index.php" (TC-02 revision).
     private const string _homePageRoute = "?route=common/home&language=en-gb";
+    // TC-19 test data (revision 2026-12-16): made-up names, a password and a unique address per run.
+    private const string _customerFirstName = "Qa";
+    private const string _customerLastName = "Compare";
+    private const string _customerPassword = "Test@12345";
+    private readonly string _customerEmail = $"qa.compare.{Guid.NewGuid():N}@example.com";
     HomePage homePage;
     ComparePage comparePage;
     ProductListingPage productListingPage;
@@ -31,6 +37,53 @@ public class CompareSteps
         // two scenarios that test the header Compare icon itself use the step below, which keeps
         // failing fast while PRAC-104 is open.
         comparePage.NavigateToComparePage();
+    }
+
+    [Given("a customer account for the compare list is registered and signed out")]
+    public void ACustomerAccountForTheCompareListIsRegisteredAndSignedOut()
+    {
+        var registerPage = new RegisterPage(Hooks.driver);
+
+        registerPage.NavigateToRegisterPage();
+        registerPage.Register(_customerFirstName, _customerLastName, _customerEmail, _customerPassword);
+        // Registering signs the new customer in; TC-19 starts the comparison as a guest.
+        registerPage.LogOut();
+    }
+
+    [When("user opens the product page of \"(.*)\"")]
+    public void UserOpensTheProductPageOf(string productName)
+    {
+        comparePage = new ComparePage(Hooks.driver);
+
+        // TC-14, TC-15: ProductOptionsPage maps only MacBook and MacBook Air to a product id, so the
+        // compare area opens the other product pages through its own verified map.
+        comparePage.NavigateToProductPage(productName);
+    }
+
+    [When("user opens the compare page from the compare confirmation button")]
+    public void UserOpensTheComparePageFromTheCompareConfirmationButton()
+    {
+        comparePage = new ComparePage(Hooks.driver);
+        comparePage.OpenFromCompareNotification();
+    }
+
+    [When("user opens the compare page from the Mega-nav \"(.*)\" menu")]
+    public void UserOpensTheComparePageFromTheMegaNavMenu(string menuName)
+    {
+        comparePage = new ComparePage(Hooks.driver);
+        comparePage.OpenFromMegaNav(menuName);
+    }
+
+    [When("user logs in with the customer account for the compare list")]
+    public void UserLogsInWithTheCustomerAccountForTheCompareList()
+    {
+        var loginPage = new LoginPage(Hooks.driver);
+
+        loginPage.NavigateToLoginPage();
+        loginPage.Login(_customerEmail, _customerPassword);
+        // Login returns on the account page or on an error, so the URL tells which one it was.
+        Assert.That(Hooks.driver.Url, Does.Contain("route=account/account"),
+            "the TC-19 customer could not log in, so the guest list after login cannot be recorded");
     }
 
     [When("user opens the compare page from the header Compare icon")]
@@ -221,6 +274,33 @@ public class CompareSteps
         // Compared against the whole product name, not a substring - "MacBook" would otherwise
         // be reported as still present by "MacBook Air" sitting in the next column.
         Assert.That(comparePage.GetComparedProductNames(), Does.Not.Contain(productName));
+    }
+
+    [Then("the compare page should not show a comparison table")]
+    public void TheComparePageShouldNotShowAComparisonTable()
+    {
+        Assert.That(comparePage.IsComparisonTableShown(), Is.False,
+            "the compare page still renders a comparison table after its only product was removed");
+    }
+
+    [Then("the compare page should be headed \"(.*)\"")]
+    public void TheComparePageShouldBeHeaded(string expectedHeading)
+    {
+        Assert.That(Hooks.driver.Url, Does.Contain("route=product/compare"), "the entry point did not open the compare page");
+        Assert.That(comparePage.GetPageHeadingText(), Is.EqualTo(expectedHeading));
+    }
+
+    [Then("the comparison list kept after logging in should be recorded for Open question 4")]
+    public void TheComparisonListKeptAfterLoggingInShouldBeRecordedForOpenQuestion4()
+    {
+        string observed = comparePage.IsEmptyListMessageShown()
+            ? $"\"{_emptyListMessage}\""
+            : $"columns {string.Join(", ", comparePage.GetComparedProductNames())}";
+
+        // TODO(PRAC-22 Open question 4): whether a guest's comparison list should survive logging in
+        // is not agreed. Once it is, assert on "MacBook, MacBook Air" or on the empty-list message.
+        TestContext.Out.WriteLine($"TC-19: after logging in the compare page shows {observed}.");
+        Assert.Ignore($"Open question 4: whether a guest's comparison list is kept after logging in is not agreed - the store showed {observed}.");
     }
 
     private void RecordCompareNotification(string notificationText)

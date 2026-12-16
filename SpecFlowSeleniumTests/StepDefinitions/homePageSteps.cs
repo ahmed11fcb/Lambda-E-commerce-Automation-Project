@@ -2,6 +2,8 @@ using SpecFlowSeleniumTests.Hooks;
 using TechTalk.SpecFlow;
 
 // PRAC-1 - Keyword search with category filtering (TestCases/PRAC-1-test-cases.md).
+// TC-16 to TC-25 (added 2026-12-16) use the keywords in search.feature plus a 304-character
+// keyword ("iMac" + 300 "x", TC-23); TC-24 starts on the MacBook product page (43), TC-25 on the cart.
 [Binding]
 public class HomePageSteps
 {
@@ -15,9 +17,11 @@ public class HomePageSteps
     private const string _noResultsMessage = "There is no product that matches the search criteria.";
     private const string _allCategoriesOption = "All Categories";
     private const string _keywordOutsideSelectedCategory = "iPhone";
+    private static readonly string _veryLongKeyword = "iMac" + new string('x', 300);
     HomePage homePage;
     SearchResultsPage searchResultsPage;
     private IList<string> _resultTitlesBeforeRefresh = new List<string>();
+    private IList<string> _resultTitlesBeforeSubcategorySearch = new List<string>();
     private string _searchedKeyword = _searchText;
 
     [Given("user in any page of the website")]
@@ -199,5 +203,93 @@ public class HomePageSteps
         searchResultsPage = new SearchResultsPage(Hooks.driver);
 
         Assert.That(searchResultsPage.GetResultTitles(), Is.EqualTo(_resultTitlesBeforeRefresh));
+    }
+
+    [When("user searches again from the search criteria panel")]
+    public void UserSearchesAgainFromTheSearchCriteriaPanel()
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+
+        _resultTitlesBeforeSubcategorySearch = searchResultsPage.GetResultTitles();
+        searchResultsPage.SearchAgainFromSearchCriteria();
+    }
+
+    [Then("search results should follow the agreed rule for subcategories of the chosen category")]
+    public void SearchResultsShouldFollowTheAgreedRuleForSubcategoriesOfTheChosenCategory()
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+        IList<string> titlesAfter = searchResultsPage.GetResultTitles();
+        bool stillChecked = searchResultsPage.IsSearchInSubcategoriesChecked();
+
+        // TODO(PRAC-1 Open question 6): whether a parent category includes its subcategories by
+        // default, only with "Search in subcategories" ticked, or never, is undecided (and the
+        // control itself is Open question 2). Record what the site did; assert nothing yet.
+        Assert.Ignore($"Open question 6: subcategory search behaviour is undecided. Before ({_resultTitlesBeforeSubcategorySearch.Count}): "
+            + $"{string.Join(" | ", _resultTitlesBeforeSubcategorySearch)}; after ({titlesAfter.Count}): {string.Join(" | ", titlesAfter)}; "
+            + $"checkbox still checked: {stillChecked}.");
+    }
+
+    [Then("search results should show exactly one product named \"(.*)\"")]
+    public void SearchResultsShouldShowExactlyOneProductNamed(string productName)
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+        IList<string> titles = searchResultsPage.GetResultTitles();
+
+        Assert.That(titles, Is.EqualTo(new[] { productName }),
+            $"the search should return exactly one tile named \"{productName}\" but got: {string.Join(" | ", titles)}");
+    }
+
+    [Then("search results should follow the agreed matching rule for a multi-word keyword")]
+    public void SearchResultsShouldFollowTheAgreedMatchingRuleForAMultiWordKeyword()
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+        string heading = searchResultsPage.GetSearchHeaderText();
+        IList<string> titles = searchResultsPage.GetResultTitles();
+
+        // TODO(PRAC-1 Open question 7): whether "MacBook Pro" must match every word, any word or
+        // the exact phrase is undecided. Record what the site did; assert nothing yet.
+        Assert.Ignore($"Open question 7: multi-word matching is undecided. Heading \"{heading}\"; "
+            + $"{titles.Count} tiles: {string.Join(" | ", titles)}.");
+    }
+
+    [When("user opens page \"(.*)\" of the search results")]
+    public void UserOpensPageOfTheSearchResults(string pageNumber)
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+        searchResultsPage.OpenResultsPage(pageNumber);
+    }
+
+    [Then("every search result on the page should have \"(.*)\" in its name")]
+    public void EverySearchResultOnThePageShouldHaveInItsName(string expected)
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+        IList<string> titles = searchResultsPage.GetResultTitles();
+        IList<string> notMatchingByName = titles
+            .Where(title => !title.Contains(expected, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        Assert.That(titles, Is.Not.Empty, "the results page shows no products at all");
+
+        if (notMatchingByName.Count > 0)
+        {
+            // TODO(PRAC-1 Open question 5): a tile that matches only outside its name (description,
+            // tags) is recorded, not failed, until the team says which fields "matching" covers.
+            Assert.Ignore($"Open question 5: these tiles do not have \"{expected}\" in their name: {string.Join(" | ", notMatchingByName)}.");
+        }
+    }
+
+    [When("user need to search for a 304-character keyword")]
+    public void UserNeedToSearchForA304CharacterKeyword()
+    {
+        homePage.SearchForProduct(_veryLongKeyword);
+    }
+
+    [Then("search results page should show no server error")]
+    public void SearchResultsPageShouldShowNoServerError()
+    {
+        searchResultsPage = new SearchResultsPage(Hooks.driver);
+
+        Assert.That(searchResultsPage.IsServerErrorShown(), Is.False,
+            "the search results page shows a server error or stack trace");
     }
 }

@@ -164,3 +164,102 @@ Feature: Product Reviews
     And user submits the review
     Then the review form should show the warning "Warning: Please select a review rating!"
     And exactly one warning should be shown on the review form
+
+  @PRAC-4 @TC-17
+  Scenario: A review text made only of spaces is submitted pending a decision on whitespace
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "QA Bot" as the review name
+    And user enters "                         " as the review text
+    And user selects the "5" star rating
+    And user submits the review
+    Then the outcome of the whitespace-only review should be recorded for Open question 10
+
+  @PRAC-4 @TC-18
+  Scenario: An empty review text is rejected
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "QA Bot" as the review name
+    And user enters "" as the review text
+    And user selects the "5" star rating
+    And user submits the review
+    Then the "Your Review" review field should show the error "Review Text must be between 25 and 1000 characters!"
+    And no review confirmation should be shown
+
+  @PRAC-4 @TC-19
+  Scenario: A too-short review text corrected and resubmitted is accepted
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "QA Bot" as the review name
+    And user enters "Automated QA test review" as the review text
+    And user selects the "5" star rating
+    And user submits the review
+    Then the "Your Review" review field should show the error "Review Text must be between 25 and 1000 characters!"
+    When user appends "." to the review text
+    And user submits the corrected review
+    Then the corrected review should be confirmed with "Thank you for your review. It has been submitted to the webmaster for approval."
+    And the "Your Review" review field should show no error
+
+  @PRAC-4 @TC-20
+  Scenario: A signed-in customer can submit a review
+    Given user in any page of the website
+    And user is logged in to the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "QA Bot" as the review name
+    And user enters "Automated test review. Please ignore this entry." as the review text
+    And user selects the "5" star rating
+    And user submits the review
+    Then the review success notification "Thank you for your review. It has been submitted to the webmaster for approval." should be shown
+
+  @PRAC-4 @TC-21
+  Scenario: A review text of exactly the minimum length with a multibyte character is accepted
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "QA Bot" as the review name
+    And user enters "Automated QA tést review." as the review text
+    And user selects the "5" star rating
+    And user submits the review
+    Then the review success notification "Thank you for your review. It has been submitted to the webmaster for approval." should be shown
+
+  @PRAC-4 @TC-22
+  Scenario: A review text of exactly the maximum length with a multibyte character is accepted
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "QA Bot" as the review name
+    And user enters a review text of "1000" characters with its first "e" replaced by "é"
+    And user selects the "5" star rating
+    And user submits the review
+    Then the review success notification "Thank you for your review. It has been submitted to the webmaster for approval." should be shown
+
+  @PRAC-4 @TC-24 @TC-25
+  Scenario Outline: A review name at the allowed length limits is accepted
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "<name>" as the review name
+    And user enters "Automated test review. Please ignore this entry." as the review text
+    And user selects the "5" star rating
+    And user submits the review
+    Then the review success notification "Thank you for your review. It has been submitted to the webmaster for approval." should be shown
+
+    Examples:
+      | name                      |
+      | QAB                       |
+      | QA Bot Automated Name 25c |
+
+  @PRAC-4 @TC-26
+  Scenario: HTML markup typed into the review name is shown back as plain text
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user opens the review form from the "Reviews" tab
+    And user enters "<b>QA</b> Bot" as the review name
+    And user enters "<i>Automated test review</i> please ignore." as the review text
+    And user selects the "3" star rating
+    And user submits the review
+    Then the "Your Name" review field should still show "<b>QA</b> Bot" as plain text

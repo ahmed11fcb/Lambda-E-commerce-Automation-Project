@@ -86,7 +86,7 @@ Feature: Account Registration
     When user navigates to the register account page
     Then no newsletter subscription option should be selected by default
 
-  @PRAC-28 @TC-17 @TC-20 @TC-21
+  @PRAC-28 @TC-17 @TC-20 @TC-21 @TC-30
   Scenario Outline: A value outside its allowed length blocks registration
     Given user in any page of the website
     When user navigates to the register account page
@@ -98,6 +98,84 @@ Feature: Account Registration
       | Password   | Pass1                                     | Password must be between 6 and 40 characters!   |
       | Password   | Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!Aa1!A | Password must be between 6 and 40 characters!   |
       | First Name | AbcdefghijAbcdefghijAbcdefghijAbc         | First Name must be between 1 and 32 characters! |
+      | Last Name  | AbcdefghijAbcdefghijAbcdefghijAbc         | Last Name must be between 1 and 32 characters!  |
+
+  @PRAC-28 @TC-28 @TC-29 @TC-31 @TC-32 @TC-33 @TC-36
+  Scenario Outline: A value the field allows is accepted without its validation message
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with "<value>" in "<field>"
+    Then the registration form should not flag "<field>" with the message "<message>"
+
+    Examples:
+      | field      | value                            | message                                         |
+      | First Name | AbcdefghijAbcdefghijAbcdefghijAb | First Name must be between 1 and 32 characters! |
+      | Last Name  | AbcdefghijAbcdefghijAbcdefghijAb | Last Name must be between 1 and 32 characters!  |
+      | First Name | José                             | First Name must be between 1 and 32 characters! |
+      | Last Name  | Ünal-Zoë                         | Last Name must be between 1 and 32 characters!  |
+      | First Name | éééééééééééééééééééééééééééééééé | First Name must be between 1 and 32 characters! |
+      | Telephone  | +12025550123                     | Enter valid phone number with country code!     |
+
+  @PRAC-28 @TC-22
+  Scenario: A newly registered account can log in with its e-mail and password
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers a new account and logs in with its e-mail and password
+    Then the account page should open with the heading "My Account"
+
+  @PRAC-28 @TC-23
+  Scenario: Registering again with a registered e-mail address in upper case
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with the e-mail address of an existing account written in upper case
+    Then the registration outcome should be recorded for open question "9"
+
+  @PRAC-28 @TC-24 @TC-25
+  Scenario Outline: Registering with a name of only spaces
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with three spaces in "<field>"
+    Then the registration outcome should be recorded for open question "10"
+
+    Examples:
+      | field      |
+      | First Name |
+      | Last Name  |
+
+  @PRAC-28 @TC-26
+  Scenario: Registering with a script tag in Last Name does not run the script
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with "<script>alert(1)</script>" in "Last Name"
+    Then no JavaScript alert should open on the registration page
+
+  @PRAC-28 @TC-27
+  Scenario: A First Name containing an HTML tag is shown as plain text on the account edit page
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with "<b>Jo</b>" in "First Name" and opens the account edit page from the account success page
+    Then the "First Name" field on the account edit page should hold the literal text "<b>Jo</b>"
+
+  @PRAC-28 @TC-37
+  Scenario: A Last Name containing a script tag is shown as plain text on the account edit page
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with "<script>alert(1)</script>" in "Last Name" and opens the account edit page from the account success page
+    Then the "Last Name" field on the account edit page should hold the literal text "<script>alert(1)</script>"
+
+  @PRAC-28 @TC-34
+  Scenario: Registering with spaces around the e-mail address
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with spaces around the e-mail address
+    Then the registration outcome should be recorded for open question "11"
+
+  @PRAC-28 @TC-35
+  Scenario: Registering with an e-mail address without a top-level domain
+    Given user in any page of the website
+    When user navigates to the register account page
+    And user registers with an e-mail address without a top-level domain
+    Then the registration outcome should be recorded for open question "12"
 
   @PRAC-28 @TC-18 @TC-19
   Scenario Outline: A password at the edge of the allowed length is accepted

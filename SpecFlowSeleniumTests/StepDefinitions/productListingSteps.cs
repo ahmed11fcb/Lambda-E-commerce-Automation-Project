@@ -5,6 +5,9 @@ using TechTalk.SpecFlow;
 // PRAC-2 - Product filtering (TestCases/PRAC-2-test-cases.md) and PRAC-21 - Sorting and pagination
 // (TestCases/PRAC-21-test-cases.md). Category "Laptops" (path=18, 75 products). Filter values, price
 // ranges and product-page strings ("Availability: Out Of Stock", "Brand: Apple") come from the feature.
+// The cases added 2026-12-16 also open the listing with tampered URL parameters ("page=99", "limit=abc",
+// "sort=p.price;DROP&order=xyz", "<script>alert(1)</script>"); cases pending an open question record
+// what the store did and are reported as skipped.
 [Binding]
 public class ProductListingSteps
 {
@@ -15,18 +18,25 @@ public class ProductListingSteps
     private const string _priceAscending = "price ascending";
     private const string _priceDescending = "price descending";
     private const string _nameAscending = "name ascending";
+    private const string _sortByDropdown = "Sort By";
+    // PHP's error prefixes: any of them in the page text means a server error leaked into the listing.
+    private static readonly string[] _serverErrorTexts = { "Fatal error", "Parse error", "Warning: ", "Notice: ", "Deprecated: " };
     ProductListingPage productListingPage;
+    private string _categoryName = string.Empty;
     private int _unfilteredProductCount;
     private int _productCountBeforeLastFilter;
     private int _productCountBeforeRefresh;
+    private int _productCountBeforePageChange;
     private IList<(string Product, string PageText)> _productPages = new List<(string Product, string PageText)>();
     private IList<string> _productTitlesBeforePageChange = new List<string>();
     private IList<decimal> _productPricesBeforePageChange = new List<decimal>();
+    private IList<string> _productTitlesBeforeLastSelection = new List<string>();
 
     [When("user navigates to the \"(.*)\" category page")]
     public void UserNavigatesToTheCategoryPage(string categoryName)
     {
         productListingPage = new ProductListingPage(Hooks.driver);
+        _categoryName = categoryName;
         productListingPage.NavigateToCategory(categoryName);
 
         _unfilteredProductCount = productListingPage.GetTotalResultCount();
@@ -179,6 +189,7 @@ public class ProductListingSteps
     [When("user selects \"(.*)\" from the \"(.*)\" dropdown")]
     public void UserSelectsFromTheDropdown(string optionText, string dropdownLabel)
     {
+        _productTitlesBeforeLastSelection = productListingPage.GetProductTitles();
         productListingPage.SelectListingOption(dropdownLabel, optionText);
     }
 
@@ -284,10 +295,155 @@ public class ProductListingSteps
             "page-number links are still shown even though the whole listing fits on one page");
     }
 
+    [When("user opens the \"(.*)\" category page with the URL parameters \"(.*)\"")]
+    public void UserOpensTheCategoryPageWithTheUrlParameters(string categoryName, string urlParameters)
+    {
+        productListingPage = new ProductListingPage(Hooks.driver);
+        _categoryName = categoryName;
+        productListingPage.OpenCategoryWithUrlParameters(categoryName, urlParameters);
+    }
+
+    [When("user sets the price filter (minimum|maximum) to \"(.*)\"")]
+    public void UserSetsThePriceFilterTo(string bound, string price)
+    {
+        productListingPage.SetPriceBound(bound, price);
+    }
+
+    [When("user opens the \"(.*)\" link from the pagination control")]
+    public void UserOpensTheLinkFromThePaginationControl(string linkLabel)
+    {
+        RememberTheListingBeforeChangingPage();
+        productListingPage.OpenPaginationLink(linkLabel);
+    }
+
+    [When("user presses the browser Back button on the category page")]
+    public void UserPressesTheBrowserBackButtonOnTheCategoryPage()
+    {
+        productListingPage.GoBack();
+    }
+
+    [Then("the \"(.*)\" filter should no longer be applied")]
+    public void TheFilterShouldNoLongerBeApplied(string filterLabel)
+    {
+        Assert.That(productListingPage.IsFilterChecked(filterLabel), Is.False,
+            $"the \"{filterLabel}\" filter is still selected");
+    }
+
+    [Then("the price filter boxes should show \"(.*)\" and \"(.*)\"")]
+    public void ThePriceFilterBoxesShouldShowAnd(string expectedMinimum, string expectedMaximum)
+    {
+        (string minimum, string maximum) = productListingPage.GetPriceFilterValues();
+
+        Assert.That(minimum, Is.EqualTo(expectedMinimum), "the price filter's minimum box was not reset");
+        Assert.That(maximum, Is.EqualTo(expectedMaximum), "the price filter's maximum box was not reset");
+    }
+
+    [Then("the price filter boxes should not contain \"(.*)\"")]
+    public void ThePriceFilterBoxesShouldNotContain(string unexpectedText)
+    {
+        (string minimum, string maximum) = productListingPage.GetPriceFilterValues();
+
+        Assert.That(minimum, Does.Not.Contain(unexpectedText), "the URL payload was written into the minimum price box");
+        Assert.That(maximum, Does.Not.Contain(unexpectedText), "the URL payload was written into the maximum price box");
+    }
+
+    [Then("product listing should not show the no products to list message")]
+    public void ProductListingShouldNotShowTheNoProductsToListMessage()
+    {
+        Assert.That(productListingPage.IsNoProductsMessageShown(), Is.False,
+            $"\"{_noProductsMessage}\" is still shown");
+    }
+
+    [Then("the listing summary should report the same total as before the page change")]
+    public void TheListingSummaryShouldReportTheSameTotalAsBeforeThePageChange()
+    {
+        Assert.That(productListingPage.GetTotalResultCount(), Is.EqualTo(_productCountBeforePageChange),
+            "the \"Showing\" line reports a different total on the new page, so the filter was not kept");
+    }
+
+    [Then("the \"(.*)\" category page should still be shown with no server error text")]
+    public void TheCategoryPageShouldStillBeShownWithNoServerErrorText(string categoryName)
+    {
+        Assert.That(productListingPage.GetPageHeadingText(), Is.EqualTo(categoryName),
+            $"the \"{categoryName}\" category page is no longer shown");
+        Assert.That(productListingPage.FindTextsShownOnPage(_serverErrorTexts), Is.Empty,
+            "the page shows server error text");
+    }
+
+    [Then("product listing should show at least one product")]
+    public void ProductListingShouldShowAtLeastOneProduct()
+    {
+        Assert.That(productListingPage.GetProductTileCount(), Is.GreaterThan(0), "the listing shows no product tiles");
+    }
+
+    [Then("the category page should not show any of the texts \"(.*)\"")]
+    public void TheCategoryPageShouldNotShowAnyOfTheTexts(string commaSeparatedTexts)
+    {
+        IEnumerable<string> unexpectedTexts = commaSeparatedTexts.Split(',').Select(text => text.Trim());
+
+        Assert.That(productListingPage.FindTextsShownOnPage(unexpectedTexts), Is.Empty,
+            "the page shows text that only a failed or injected query would produce");
+    }
+
+    [Then("no JavaScript alert should have opened on the category page")]
+    public void NoJavaScriptAlertShouldHaveOpenedOnTheCategoryPage()
+    {
+        Assert.That(productListingPage.WasJavaScriptAlertShown(), Is.False,
+            "a JavaScript alert opened - the URL parameter was run as script");
+    }
+
+    [Then("the first \"(.*)\" product names should be the same as before the last dropdown selection")]
+    public void TheFirstProductNamesShouldBeTheSameAsBeforeTheLastDropdownSelection(string count)
+    {
+        int productCount = int.Parse(count, CultureInfo.InvariantCulture);
+
+        Assert.That(_productTitlesBeforeLastSelection, Has.Count.GreaterThanOrEqualTo(productCount),
+            "too few product names were noted before the dropdown selection");
+        Assert.That(productListingPage.GetProductTitles().Take(productCount).ToList(),
+            Is.EqualTo(_productTitlesBeforeLastSelection.Take(productCount).ToList()),
+            "the grid does not show the products, in the order, it showed before the dropdown selection");
+    }
+
+    [Then("the listing outcome should be recorded for \"(.*)\" open question \"(.*)\"")]
+    public void TheListingOutcomeShouldBeRecordedForOpenQuestion(string storyKey, string questionNumber)
+    {
+        // TODO(PRAC-2 Open questions 7, 8, 9 / PRAC-21 Open questions 5, 6, 7): the expected result of
+        // these cases is "record what the store does" - nothing is asserted until the team answers.
+        // The observation goes into the skip message so each run still records it.
+        Assert.Ignore($"Open question {questionNumber} ({storyKey}): the expected behaviour is not agreed yet. "
+            + $"Observed: {productListingPage.DescribeListingState()}; total before the last filter change {_productCountBeforeLastFilter}.");
+    }
+
+    [Then("whether \"(.*)\" is listed should be recorded for \"(.*)\" open question \"(.*)\"")]
+    public void WhetherIsListedShouldBeRecordedForOpenQuestion(string productName, string storyKey, string questionNumber)
+    {
+        // TODO(PRAC-2 Open question 6): which price the range filters on (incl. tax, ex tax or
+        // special) and whether its bounds are inclusive is not agreed, so the presence of the
+        // product on the range edges is recorded, not asserted.
+        Assert.Ignore($"Open question {questionNumber} ({storyKey}): which price is filtered and whether the bounds are inclusive is not agreed. "
+            + $"Observed: \"{productName}\" listed: {productListingPage.IsProductListed(productName)}; {productListingPage.DescribeListingState()}.");
+    }
+
+    [Then("the sort order fallback should be recorded for \"(.*)\" open question \"(.*)\"")]
+    public void TheSortOrderFallbackShouldBeRecordedForOpenQuestion(string storyKey, string questionNumber)
+    {
+        string selectedSort = productListingPage.GetSelectedListingOption(_sortByDropdown);
+        IList<string> tamperedOrder = productListingPage.GetProductTitles();
+
+        productListingPage.NavigateToCategory(_categoryName);
+        bool matchesDefaultOrder = productListingPage.GetProductTitles().SequenceEqual(tamperedOrder);
+
+        // TODO(PRAC-21 Open question 8): whether an unrecognised sort/order falls back to
+        // "Default" is not agreed - record the dropdown and the grid order, assert nothing.
+        Assert.Ignore($"Open question {questionNumber} ({storyKey}): the fallback for an unrecognised sort/order is not agreed. "
+            + $"Observed: \"Sort By\" showed \"{selectedSort}\"; grid order matched the \"Default\" order: {matchesDefaultOrder}.");
+    }
+
     private void RememberTheListingBeforeChangingPage()
     {
         _productTitlesBeforePageChange = productListingPage.GetProductTitles();
         _productPricesBeforePageChange = productListingPage.GetProductPrices();
+        _productCountBeforePageChange = productListingPage.GetTotalResultCount();
     }
 
     private static void AssertPricesAreOrdered(IList<decimal> prices, bool ascending)

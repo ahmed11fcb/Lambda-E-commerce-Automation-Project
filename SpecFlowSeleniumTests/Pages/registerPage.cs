@@ -5,6 +5,9 @@ using OpenQA.Selenium.Support.UI;
 // E-Mail, Password, a "Subscribe" newsletter switch and a Privacy Policy switch (input[name='agree']).
 // It has no Telephone or Password Confirm field (PRAC-108, PRAC-109). The form posts over AJAX and,
 // on success, redirects to the "Your Account Has Been Created!" page with the new customer signed in.
+// Verified live 2026-12-16 (TestCaseRunner inspect): the success page's "Continue" button
+// (#content a.btn.btn-primary) opens "My Account"; its "Edit your account information" link opens
+// "My Account Information" (account/edit) with #input-firstname / #input-lastname.
 public class RegisterPage : BasePage
 {
     private readonly By RegisterForm = By.Id("form-register");
@@ -24,10 +27,14 @@ public class RegisterPage : BasePage
     private readonly By NewsletterRadios = By.CssSelector("#form-register input[type='radio'][name='newsletter']");
     private readonly By AlertBox = By.Id("alert");
     private readonly By RegisterHeading = By.XPath("//div[@id='content']//h1[contains(normalize-space(),'Register Account')]");
+    private readonly By SuccessContinueButton = By.CssSelector("#content a.btn.btn-primary");
+    private readonly By EditAccountLink = By.XPath("//div[@id='content']//a[normalize-space()='Edit your account information']");
+    private readonly By EditAccountHeading = By.XPath("//h1[normalize-space()='My Account Information']");
 
     private const string _successRoute = "route=account/success";
     private readonly WebDriverWait ajaxWait;
     private string _lastAlertText = string.Empty;
+    private bool _javaScriptAlertOpened;
 
     public RegisterPage(IWebDriver driver) : base(driver)
     {
@@ -135,8 +142,57 @@ public class RegisterPage : BasePage
             return;
         }
 
-        ajaxWait.Until(d => d.FindElements(AccountCreatedHeading).Count > 0 || CaptureAlert()
-            || d.FindElements(ErrorMessages).Any(e => e.Displayed && e.Text.Length > 0));
+        try
+        {
+            ajaxWait.Until(d => d.FindElements(AccountCreatedHeading).Count > 0 || CaptureAlert()
+                || d.FindElements(ErrorMessages).Any(e => e.Displayed && e.Text.Length > 0));
+        }
+        catch (UnhandledAlertException)
+        {
+            // A value was run as script (PRAC-28 TC-26); WasJavaScriptAlertOpened() reports it.
+            _javaScriptAlertOpened = true;
+        }
+    }
+
+    // True when a JavaScript alert opened after Submit() or is open now. An open alert is
+    // dismissed so the scenario's screenshot can still be taken.
+    public bool WasJavaScriptAlertOpened()
+    {
+        try
+        {
+            driver.SwitchTo().Alert().Dismiss();
+            _javaScriptAlertOpened = true;
+        }
+        catch (NoAlertPresentException)
+        {
+            // No alert open now.
+        }
+
+        return _javaScriptAlertOpened;
+    }
+
+    // From the account success page: "Continue" to My Account, then "Edit your account information".
+    public void OpenEditAccountFromSuccessPage()
+    {
+        var continueButton = wait.Until(d => d.FindElement(SuccessContinueButton));
+        ScrollIntoViewInstantly(continueButton);
+        continueButton.Click();
+        var editLink = wait.Until(d => d.FindElement(EditAccountLink));
+        ScrollIntoViewInstantly(editLink);
+        editLink.Click();
+        wait.Until(d => d.FindElement(EditAccountHeading));
+    }
+
+    // The value of "First Name" or "Last Name" on the account edit page.
+    public string GetEditAccountFieldValue(string fieldLabel)
+    {
+        By locator = fieldLabel switch
+        {
+            "First Name" => FirstNameField,
+            "Last Name" => LastNameField,
+            _ => throw new ArgumentException($"The account edit page check covers \"First Name\" and \"Last Name\", not \"{fieldLabel}\"."),
+        };
+        return wait.Until(d => d.FindElement(locator)).GetDomProperty("value") ?? string.Empty;
     }
 
     public string GetLastAlertText()

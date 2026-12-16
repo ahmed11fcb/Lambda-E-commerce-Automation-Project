@@ -105,3 +105,85 @@ Feature: Product Options
     And user selects "Large (+$20.00)" from the "Size" option
     And user enters "abc" as the quantity
     Then the quantity field should not accept "abc"
+
+  @PRAC-3 @TC-14
+  Scenario: The cart charges the option surcharge in the Unit Price
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user selects "Large (+$20.00)" from the "Size" option
+    And user adds the product to the cart
+    And user opens the shopping cart page
+    Then the cart line of the product should show a Unit Price of "$142.00"
+
+  @PRAC-3 @TC-15
+  Scenario: Two different size options of the same product are kept as separate cart lines
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user selects "Large (+$20.00)" from the "Size" option
+    And user adds the product to the cart
+    And user selects "Small (+$14.00)" from the "Size" option
+    And user adds the product to the cart
+    And user opens the shopping cart page
+    Then the cart should list the product on separate lines with the options "Size: Large" and "Size: Small"
+
+  @PRAC-3 @TC-16
+  Scenario: The same size option added twice is merged into one cart line
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user selects "Large (+$20.00)" from the "Size" option
+    And user enters "1" as the quantity
+    And user adds the product to the cart
+    And user enters "1" as the quantity
+    And user adds the product to the cart
+    And user opens the shopping cart page
+    Then the cart should list the product on a single line with the option "Size: Large" and quantity "2"
+
+  @PRAC-3 @TC-17
+  Scenario: The line Total of an option product added twice is its quantity times its Unit Price
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user selects "Large (+$20.00)" from the "Size" option
+    And user enters "1" as the quantity
+    And user adds the product to the cart
+    And user enters "1" as the quantity
+    And user adds the product to the cart
+    And user opens the shopping cart page
+    Then the cart should list the product on a single line with the option "Size: Large" and quantity "2"
+    And the cart line Total of the product should be its quantity times its Unit Price
+
+  @PRAC-3 @TC-18
+  Scenario: An in stock product does not state its availability as out of stock
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    Then the product availability should not be "Out Of Stock"
+
+  @PRAC-3 @TC-19
+  Scenario: The story's own Apple Cinema 30 product offers a selectable size
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30 product_id=42" product page
+    Then the "Size" option should offer at least one selectable value
+
+  @PRAC-3 @TC-20 @TC-21
+  Scenario Outline: Adding an option product with a zero or negative quantity
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user selects "Large (+$20.00)" from the "Size" option
+    And user enters "<quantity>" as the quantity
+    And user adds the product to the cart
+    And the shopper opens the cart page
+    Then the store's handling of quantity "<quantity>" should match the answer to Open question 7
+
+    Examples:
+      | quantity |
+      | 0        |
+      | -1       |
+
+  @PRAC-3 @TC-22
+  Scenario: The chosen size stays on the cart line after the cart page is refreshed
+    Given user in any page of the website
+    When user navigates to the "Apple Cinema 30" product page
+    And user selects "Large (+$20.00)" from the "Size" option
+    And user adds the product to the cart
+    And user opens the shopping cart page
+    And the shopper refreshes the cart page
+    Then the cart should list the product with the option "Size: Large"

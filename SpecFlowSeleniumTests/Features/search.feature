@@ -100,3 +100,78 @@ Feature: Search
     When user need to search for any product by pressing enter
     Then search results heading should read "Search - iMac"
     And search results should contains results matches "iMac"
+
+  @PRAC-1 @TC-16
+  Scenario: Search with a script-tag keyword shows it as text without running it
+    Given user in any page of the website
+    When user need to search for "<script>alert('qa')</script>"
+    Then no dialog or pop-up should appear
+    And search results heading should read "Search - <script>alert('qa')</script>"
+    And search results should show the no products found message
+
+  @PRAC-1 @TC-17
+  Scenario: Search with an image-onerror keyword shows it as text without running it
+    Given user in any page of the website
+    When user need to search for ""><img src=x onerror=alert('qa')>"
+    Then no dialog or pop-up should appear
+    And search results heading should read "Search - "><img src=x onerror=alert('qa')>"
+    And search results should show the no products found message
+
+  @PRAC-1 @TC-18
+  Scenario: Searching again with search in subcategories ticked for a keyword in a parent category
+    Given user in any page of the website
+    When user need to search for any product with specific category
+    And user checks the search in subcategories checkbox
+    And user searches again from the search criteria panel
+    Then search results should follow the agreed rule for subcategories of the chosen category
+
+  @PRAC-1 @TC-19
+  Scenario: Searching with a keyword of only spaces prompts the user to enter search criteria
+    Given user in any page of the website
+    When user need to search for "   "
+    Then search results page should prompt the user to enter search criteria
+
+  @PRAC-1 @TC-20
+  Scenario: Search by a full product name returns only that product
+    Given user in any page of the website
+    When user need to search for "Sony VAIO"
+    Then search results heading should read "Search - Sony VAIO"
+    And search results should show exactly one product named "Sony VAIO"
+
+  @PRAC-1 @TC-21
+  Scenario: Search with a multi-word keyword follows the agreed matching rule
+    Given user in any page of the website
+    When user need to search for "MacBook Pro"
+    Then search results should follow the agreed matching rule for a multi-word keyword
+
+  @PRAC-1 @TC-22
+  Scenario: The second page of search results keeps the search term
+    Given user in any page of the website
+    When user need to search for "a"
+    And user opens page "2" of the search results
+    Then search results heading should read "Search - a"
+    And every search result on the page should have "a" in its name
+
+  @PRAC-1 @TC-23
+  Scenario: Search with a very long keyword shows the empty state without an error
+    Given user in any page of the website
+    When user need to search for a 304-character keyword
+    Then search results should show the no products found message
+    And search results page should show no server error
+
+  @PRAC-1 @TC-24
+  Scenario: Search works from a product page
+    Given user in any page of the website
+    When user navigates to the "MacBook" product page
+    And user need to search for "iMac"
+    Then search results heading should read "Search - iMac"
+    And search results should contains results matches "iMac"
+
+  @PRAC-1 @TC-25
+  Scenario: Search works from the cart page
+    Given user in any page of the website
+    And the cart is empty
+    When the shopper opens the cart page
+    And user need to search for "iMac"
+    Then search results heading should read "Search - iMac"
+    And search results should contains results matches "iMac"

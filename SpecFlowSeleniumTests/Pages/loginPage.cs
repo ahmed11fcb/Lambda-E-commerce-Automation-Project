@@ -26,12 +26,23 @@ public class LoginPage : BasePage
     // runs of 2026-12-08 and 2026-12-09 (TestRuns/PRAC-29/*/plan.json): visible after login,
     // not visible after a failed one.
     private readonly By LogoutLink = By.CssSelector("#column-right a[href*='route=account/logout']");
+    // Verified live 2026-12-16 (TestCaseRunner inspect): the account column's "Order History" link
+    // opens account/order with the customer_token, and that page's only <h1> reads "Orders" - it
+    // stays signed in after a refresh. The Login page's "Returning Customer" heading is
+    // "#form-login > h2"; its E-Mail Address input is type "text", Password is type "password".
+    // The forgotten-password E-Mail Address input is type "text" too (no browser validation).
+    private readonly By OrderHistoryLink = By.CssSelector("#column-right a[href*='route=account/order']");
+    private readonly By PageHeading = By.TagName("h1");
+    private readonly By ReturningCustomerHeading = By.CssSelector("#form-login > h2");
 
     private const string _accountRoute = "route=account/account";
     private const string _loginRoute = "route=account/login";
+    private const string _orderRoute = "route=account/order";
+    private const string _forgottenRoute = "route=account/forgotten";
     private readonly WebDriverWait ajaxWait;
     private string _lastErrorText = string.Empty;
     private string _lastSuccessText = string.Empty;
+    private bool _javaScriptAlertOpened;
 
     public LoginPage(IWebDriver driver) : base(driver)
     {
@@ -126,6 +137,226 @@ public class LoginPage : BasePage
     public string GetMyAccountHeadingText()
     {
         return wait.Until(d => d.FindElement(MyAccountHeading)).Text;
+    }
+
+    // Clears both fields before typing, so it can be repeated on the same page (Login() appends).
+    // Waits for the account page or a new error alert; the alert of an earlier attempt can still
+    // be on screen, so only an alert that was not there before the click counts. A JavaScript
+    // alert or no outcome at all is left for the step's assertions.
+    public void AttemptLogin(string email, string password)
+    {
+        _lastErrorText = string.Empty;
+        var earlierAlerts = driver.FindElements(ErrorMessage).ToList();
+        TypeInto(EmailField, email);
+        TypeInto(PasswordField, password);
+        ClickLoginButton();
+        try
+        {
+            ajaxWait.Until(d => d.Url.Contains(_accountRoute) || CaptureNewErrorMessage(earlierAlerts));
+        }
+        catch (UnhandledAlertException)
+        {
+            _javaScriptAlertOpened = true;
+        }
+        catch (WebDriverTimeoutException)
+        {
+            // Neither the account page nor an error: the assertions report what is on screen.
+        }
+    }
+
+    // True when a JavaScript alert opened after AttemptLogin() or is open now. An open alert is
+    // dismissed so the scenario's screenshot can still be taken.
+    public bool WasJavaScriptAlertOpened()
+    {
+        try
+        {
+            driver.SwitchTo().Alert().Dismiss();
+            _javaScriptAlertOpened = true;
+        }
+        catch (NoAlertPresentException)
+        {
+            // No alert open now.
+        }
+
+        return _javaScriptAlertOpened;
+    }
+
+    // The error captured by the last submission, without waiting ("" when none was shown).
+    public string GetLastErrorText()
+    {
+        return _lastErrorText;
+    }
+
+    public void TypePassword(string password)
+    {
+        TypeInto(PasswordField, password);
+    }
+
+    public string GetPasswordFieldValue()
+    {
+        return driver.FindElement(PasswordField).GetDomProperty("value") ?? string.Empty;
+    }
+
+    public string GetPasswordFieldType()
+    {
+        return driver.FindElement(PasswordField).GetDomAttribute("type") ?? string.Empty;
+    }
+
+    public void OpenOrderHistory()
+    {
+        var link = wait.Until(d => d.FindElement(OrderHistoryLink));
+        ScrollIntoViewInstantly(link);
+        link.Click();
+        wait.Until(d => d.Url.Contains(_orderRoute) && d.FindElements(PageHeading).Count > 0);
+    }
+
+    public void RefreshPage()
+    {
+        var oldHeading = driver.FindElement(PageHeading);
+        driver.Navigate().Refresh();
+        wait.Until(d =>
+        {
+            try
+            {
+                _ = oldHeading.TagName;
+                return false;
+            }
+            catch (StaleElementReferenceException)
+            {
+                return true;
+            }
+        });
+        wait.Until(d => d.FindElement(PageHeading));
+    }
+
+    public string GetPageHeadingText()
+    {
+        return wait.Until(d => d.FindElement(PageHeading)).Text.Trim();
+    }
+
+    public void LogOutByRoute()
+    {
+        string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
+        driver.Navigate().GoToUrl($"{baseUrl}/index.php?route=account/logout");
+        wait.Until(d => d.Url.Contains("route=account/logout") && d.FindElements(By.Id("content")).Count > 0);
+    }
+
+    public void GoBack()
+    {
+        string before = driver.Url;
+        driver.Navigate().Back();
+        wait.Until(d => d.Url != before);
+    }
+
+    // Signed out, the store answers the account route with the Login page.
+    public void OpenAccountPageByRoute()
+    {
+        string baseUrl = ConfigManager.GetInstance().environmentSetting.Url.TrimEnd('/');
+        driver.Navigate().GoToUrl($"{baseUrl}/index.php?{_accountRoute}");
+        wait.Until(d => d.FindElements(LoginForm).Count > 0 || d.FindElements(MyAccountHeading).Count > 0);
+    }
+
+    // Does not wait, so it can return false.
+    public bool IsReturningCustomerSectionShown()
+    {
+        bool heading = driver.FindElements(ReturningCustomerHeading).Any(e => e.Displayed && e.Text.Contains("Returning Customer"));
+        bool email = driver.FindElements(EmailField).Any(e => e.Displayed);
+        bool password = driver.FindElements(PasswordField).Any(e => e.Displayed);
+        return heading && email && password;
+    }
+
+    // Does not wait, so it can return false.
+    public bool IsMyAccountHeadingShown()
+    {
+        return driver.FindElements(MyAccountHeading).Any(e => e.Displayed);
+    }
+
+    // For requests whose response is not agreed (PRAC-29 TC-20, TC-21): waits for the redirect to
+    // the Login page or an error alert, and records nothing when neither comes.
+    public void TrySubmitForgottenPassword(string email)
+    {
+        _lastErrorText = string.Empty;
+        _lastSuccessText = string.Empty;
+        TypeInto(EmailField, email);
+        var submit = driver.FindElement(ForgottenSubmitButton);
+        ScrollIntoViewInstantly(submit);
+        submit.Click();
+        try
+        {
+            ajaxWait.Until(d => d.Url.Contains(_loginRoute) || CaptureErrorMessage());
+        }
+        catch (WebDriverTimeoutException)
+        {
+            return;
+        }
+
+        if (driver.Url.Contains(_loginRoute))
+        {
+            try
+            {
+                new WebDriverWait(driver, TimeSpan.FromSeconds(5)).Until(d => CaptureSuccessMessage());
+            }
+            catch (WebDriverTimeoutException)
+            {
+                // No confirmation shown.
+            }
+        }
+    }
+
+    public bool IsOnForgottenPasswordPage()
+    {
+        return driver.Url.Contains(_forgottenRoute);
+    }
+
+    // Does not wait, so it can return false.
+    public bool IsSuccessAlertShown()
+    {
+        return driver.FindElements(SuccessMessage).Any(e => e.Displayed && e.Text.Trim().Length > 0);
+    }
+
+    private void ClickLoginButton()
+    {
+        var button = driver.FindElement(LoginButton);
+        ScrollIntoViewInstantly(button);
+        try
+        {
+            button.Click();
+        }
+        catch (ElementClickInterceptedException)
+        {
+            // The alert of an earlier attempt can cover the button until the theme removes it.
+            wait.Until(d =>
+            {
+                try
+                {
+                    d.FindElement(LoginButton).Click();
+                    return true;
+                }
+                catch (ElementClickInterceptedException)
+                {
+                    return false;
+                }
+            });
+        }
+    }
+
+    private bool CaptureNewErrorMessage(IList<IWebElement> earlierAlerts)
+    {
+        IWebElement? alert = driver.FindElements(ErrorMessage).FirstOrDefault(a => !earlierAlerts.Contains(a));
+        if (alert == null)
+        {
+            return false;
+        }
+
+        _lastErrorText = alert.Text.Trim();
+        return _lastErrorText.Length > 0;
+    }
+
+    private void TypeInto(By locator, string text)
+    {
+        var field = wait.Until(d => d.FindElement(locator));
+        field.Clear();
+        field.SendKeys(text);
     }
 
     private bool CaptureSuccessMessage()

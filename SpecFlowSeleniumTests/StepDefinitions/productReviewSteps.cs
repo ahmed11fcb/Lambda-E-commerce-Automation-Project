@@ -1,6 +1,9 @@
 using SpecFlowSeleniumTests.Hooks;
 using TechTalk.SpecFlow;
 
+// PRAC-4 - Product reviews (TestCases/PRAC-4-test-cases.md). Product: Apple Cinema 30" (89).
+// TC-20's signed-in customer is a fresh @example.com account from "user is logged in to the
+// website" (wishlistSteps.cs). TC-23 (keyboard-only rating) is manual-only and has no scenario.
 [Binding]
 public class ProductReviewSteps
 {
@@ -13,7 +16,11 @@ public class ProductReviewSteps
     private const string _reviewTextFiller = "Automated test review. ";
     private const string _reviewPendingApprovalMessage = "Thank you for your review.";
 
+    private const string _reviewTextFieldLabel = "Your Review";
+    private const string _reviewNameFieldLabel = "Your Name";
+
     private ProductOptionsPage? productOptionsPage;
+    private ProductReviewPage? productReviewPage;
 
     // Every review scenario reaches the product page through the "user navigates to the
     // ... product page" binding that ProductOptionsSteps already owns, which holds its own
@@ -22,6 +29,12 @@ public class ProductReviewSteps
     private ProductOptionsPage ProductPage()
     {
         return productOptionsPage ??= new ProductOptionsPage(Hooks.driver);
+    }
+
+    // The review form steps ProductOptionsPage cannot perform (TC-19's append and resubmit).
+    private ProductReviewPage ReviewPage()
+    {
+        return productReviewPage ??= new ProductReviewPage(Hooks.driver);
     }
 
     [When("user opens the review form from the \"Reviews\" tab")]
@@ -48,6 +61,21 @@ public class ProductReviewSteps
         ProductPage().EnterReviewText(BuildTextOfLength(_reviewTextFiller, reviewLength));
     }
 
+    [When("user enters a review text of \"(.*)\" characters with its first \"(.*)\" replaced by \"(.*)\"")]
+    public void UserEntersAReviewTextOfCharactersWithItsFirstReplacedBy(int reviewLength, string original, string replacement)
+    {
+        string reviewText = ReplaceFirst(BuildTextOfLength(_reviewTextFiller, reviewLength), original, replacement);
+
+        Assert.That(reviewText, Has.Length.EqualTo(reviewLength), "the replacement changed the length of the review text");
+        ProductPage().EnterReviewText(reviewText);
+    }
+
+    [When("user appends \"(.*)\" to the review text")]
+    public void UserAppendsToTheReviewText(string text)
+    {
+        ReviewPage().AppendReviewText(text);
+    }
+
     [When("user selects the \"(.*)\" star rating")]
     public void UserSelectsTheStarRating(string ratingValue)
     {
@@ -72,6 +100,12 @@ public class ProductReviewSteps
     public void UserSubmitsTheReview()
     {
         ProductPage().SubmitReview();
+    }
+
+    [When("user submits the corrected review")]
+    public void UserSubmitsTheCorrectedReview()
+    {
+        ReviewPage().SubmitCorrectedReview();
     }
 
     [When("user reloads the product page")]
@@ -105,6 +139,45 @@ public class ProductReviewSteps
     {
         Assert.That(ProductPage().GetReviewFieldErrorMessage(fieldLabel), Is.EqualTo(expectedError),
             $"the \"{fieldLabel}\" field does not show the expected error beneath it");
+    }
+
+    [Then("the corrected review should be confirmed with \"(.*)\"")]
+    public void TheCorrectedReviewShouldBeConfirmedWith(string expectedMessage)
+    {
+        Assert.That(ReviewPage().GetLastSuccessMessage(), Does.Contain(expectedMessage),
+            "no review confirmation appeared after the corrected review was submitted");
+    }
+
+    [Then("the \"(.*)\" review field should show no error")]
+    public void TheReviewFieldShouldShowNoError(string fieldLabel)
+    {
+        Assert.That(ProductPage().GetReviewFieldErrorMessage(fieldLabel), Is.Empty,
+            $"the \"{fieldLabel}\" field still shows an error after it was corrected");
+    }
+
+    [Then("the outcome of the whitespace-only review should be recorded for Open question 10")]
+    public void TheOutcomeOfTheWhitespaceOnlyReviewShouldBeRecordedForOpenQuestion10()
+    {
+        TestContext.Out.WriteLine($"Success notification: \"{ProductPage().GetReviewSuccessMessage()}\"; " +
+            $"\"{_reviewTextFieldLabel}\" error: \"{ProductPage().GetReviewFieldErrorMessage(_reviewTextFieldLabel)}\"");
+
+        // TODO(PRAC-4 Open question 10): whether 25 spaces count toward the 25-character minimum
+        // is not agreed, so neither the length error nor the success notification is asserted.
+        Assert.Ignore("Open question 10: whether a whitespace-only review text counts toward the 25-character minimum is not agreed yet.");
+    }
+
+    [Then("the \"(.*)\" review field should still show \"(.*)\" as plain text")]
+    public void TheReviewFieldShouldStillShowAsPlainText(string fieldLabel, string expectedValue)
+    {
+        string actualValue = fieldLabel == _reviewNameFieldLabel ? ProductPage().GetReviewNameValue() : ProductPage().GetReviewTextValue();
+
+        TestContext.Out.WriteLine($"Success notification: \"{ProductPage().GetReviewSuccessMessage()}\"; " +
+            $"\"{fieldLabel}\" now holds: \"{actualValue}\" (typed: \"{expectedValue}\")");
+
+        // TODO(PRAC-4 Open question 7): TC-26 reads the Name back from a field TC-11 expects to be
+        // cleared after a successful submission. Assert Is.EqualTo(expectedValue) once the team
+        // decides the field keeps its value; redesign the case if it is cleared.
+        Assert.Ignore("Open question 7: whether \"Your Name\" keeps its value after a successful submission is not agreed yet.");
     }
 
     [Then("the review form should show the warning \"(.*)\"")]
@@ -161,6 +234,13 @@ public class ProductReviewSteps
     public void TheReviewCountShouldStillBe(string expectedCount)
     {
         Assert.That(ProductPage().GetReviewCountText(), Does.Contain(expectedCount));
+    }
+
+    private static string ReplaceFirst(string text, string original, string replacement)
+    {
+        int index = text.IndexOf(original, StringComparison.Ordinal);
+
+        return index < 0 ? text : text.Substring(0, index) + replacement + text.Substring(index + original.Length);
     }
 
     private static string BuildTextOfLength(string filler, int length)

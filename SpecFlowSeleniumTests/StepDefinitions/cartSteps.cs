@@ -6,9 +6,13 @@ using TechTalk.SpecFlow;
 // Sony VAIO (product 46) $1,202.00 / $1,000.00. "The item" / "the first item" is MacBook and
 // "the second item" is Sony VAIO; the expected figures are written out in the feature.
 // The named-product steps are shared with PRAC-27 (checkout.feature), which uses iMac (product 41).
+// TC-14 registers a fresh "Qa Cart" account, qa.cart.<guid>@example.com / Qa!Runner2026x.
 [Binding]
 public class CartSteps
 {
+    private const string _cartAccountFirstName = "Qa";
+    private const string _cartAccountLastName = "Cart";
+    private const string _cartAccountPassword = "Qa!Runner2026x";
     private const string _firstProduct = "MacBook";
     private const string _secondProduct = "Sony VAIO";
     private const string _nonNumericQuantity = "abc";
@@ -23,7 +27,12 @@ public class CartSteps
         { "Sony VAIO", 46 }
     };
 
+    private readonly string _cartAccountEmail = $"qa.cart.{Guid.NewGuid():N}@example.com";
+
     private readonly CartPage cartPage;
+    // Quantity submitted by TC-13 / TC-17 / TC-18 and any alert seen while it was applied.
+    private string submittedQuantity = "";
+    private string alertAfterSubmit = "";
     // Captured between typing and clicking "Update" (TC-08): the line is gone after the update.
     private string typedQuantity = "";
     private string typedQuantityInputType = "";
@@ -60,6 +69,27 @@ public class CartSteps
     public void GivenTheShopperHasAddedToTheCartAndIsOnTheCartPage(string productName)
     {
         AddProductsAndOpenCart(productName);
+    }
+
+    [Given("the cart lists \"([^\"]*)\" at a quantity of \"([^\"]*)\" and \"([^\"]*)\" at a quantity of \"([^\"]*)\"")]
+    public void GivenTheCartListsAtAQuantityOfAndAtAQuantityOf(string firstProduct, string firstQuantity, string secondProduct, string secondQuantity)
+    {
+        AddProductsAndOpenCart(firstProduct, secondProduct);
+        SetQuantityIfNeeded(firstProduct, firstQuantity);
+        SetQuantityIfNeeded(secondProduct, secondQuantity);
+        Assert.Multiple(() =>
+        {
+            Assert.That(cartPage.GetQuantity(firstProduct), Is.EqualTo(firstQuantity), $"\"{firstProduct}\" should start at quantity {firstQuantity}");
+            Assert.That(cartPage.GetQuantity(secondProduct), Is.EqualTo(secondQuantity), $"\"{secondProduct}\" should start at quantity {secondQuantity}");
+        });
+    }
+
+    [Given("the shopper is signed in to a newly registered cart account")]
+    public void GivenTheShopperIsSignedInToANewlyRegisteredCartAccount()
+    {
+        var registerPage = new RegisterPage(Hooks.driver);
+        registerPage.NavigateToRegisterPage();
+        registerPage.Register(_cartAccountFirstName, _cartAccountLastName, _cartAccountEmail, _cartAccountPassword);
     }
 
     [Given("the cart is empty")]
@@ -108,6 +138,34 @@ public class CartSteps
     public void WhenTheShopperRemovesFromTheCart(string productName)
     {
         cartPage.RemoveProduct(productName);
+    }
+
+    [When("the shopper submits the quantity \"(.*)\" for an item")]
+    public void WhenTheShopperSubmitsTheQuantityForAnItem(string quantity)
+    {
+        submittedQuantity = quantity;
+        alertAfterSubmit = cartPage.SubmitQuantity(_firstProduct, quantity);
+    }
+
+    [When("the shopper removes \"([^\"]*)\" from the cart, logs out, logs back in and opens the cart page")]
+    public void WhenTheShopperRemovesFromTheCartLogsOutLogsBackInAndOpensTheCartPage(string productName)
+    {
+        cartPage.RemoveProduct(productName);
+        new RegisterPage(Hooks.driver).LogOut();
+        var loginPage = new LoginPage(Hooks.driver);
+        loginPage.NavigateToLoginPage();
+        loginPage.Login(_cartAccountEmail, _cartAccountPassword);
+        Assert.That(Hooks.driver.Url, Does.Contain("route=account/account"),
+            $"Logging back in should succeed: {loginPage.GetErrorMessageText()}");
+        cartPage.OpenCartPage();
+    }
+
+    [When("the shopper removes \"([^\"]*)\" from the cart and returns to the cart page from the home page")]
+    public void WhenTheShopperRemovesFromTheCartAndReturnsToTheCartPageFromTheHomePage(string productName)
+    {
+        cartPage.RemoveProduct(productName);
+        cartPage.OpenHomePage();
+        cartPage.OpenCartPage();
     }
 
     [When("the shopper opens the cart page")]
@@ -273,6 +331,30 @@ public class CartSteps
     public void ThenTheHeaderSummaryReads(string summary)
     {
         Assert.That(cartPage.GetHeaderText(), Does.Contain(summary), "Header cart summary (PRAC-107 while it fails)");
+    }
+
+    [Then("the cart's handling of the quantity is recorded, pending Open question 6")]
+    public void ThenTheCartsHandlingOfTheQuantityIsRecordedPendingOpenQuestion6()
+    {
+        string line = cartPage.HasLine(_firstProduct)
+            ? $"\"{_firstProduct}\" kept at quantity \"{cartPage.GetQuantity(_firstProduct)}\", line Total {cartPage.GetLineTotal(_firstProduct)}"
+            : $"\"{_firstProduct}\" removed";
+        IList<string> messages = cartPage.GetValidationMessages();
+        string observed = $"{line}; Sub-Total {cartPage.GetTotal("Sub-Total") ?? "(none)"}, Total {cartPage.GetTotal("Total") ?? "(none)"}; "
+            + $"validation: {(messages.Count > 0 ? string.Join(" | ", messages) : "(none)")}; "
+            + $"alert: {(alertAfterSubmit.Length > 0 ? alertAfterSubmit : "(none)")}";
+
+        // TODO(PRAC-26 Open question 6): no AC says whether a negative, decimal or space-padded
+        // quantity is rejected, rounded/trimmed or removes the line - assert once the team decides.
+        Assert.Ignore($"Open question 6: expected handling of quantity \"{submittedQuantity}\" is not agreed. Observed: {observed}");
+    }
+
+    private void SetQuantityIfNeeded(string productName, string quantity)
+    {
+        if (cartPage.GetQuantity(productName) != quantity)
+        {
+            cartPage.ChangeQuantity(productName, quantity);
+        }
     }
 
     private void AddProductsAndOpenCart(params string[] productNames)
