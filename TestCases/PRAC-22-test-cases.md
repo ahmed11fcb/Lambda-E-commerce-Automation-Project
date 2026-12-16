@@ -7,7 +7,7 @@
 | Priority | Medium |
 | Feature | Product Compare |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
-| Cases | 12 (7 from AC, 5 inferred) |
+| Cases | 19 (11 from AC, 8 inferred) |
 | Published to Jira | 2026-09-11 — sub-tasks PRAC-76 … PRAC-87 |
 
 > As a shopper, I want to add products to a comparison list and view them side by side,
@@ -51,6 +51,11 @@
 | Table rows `Product`, `Image`, `Price`, `Model`, `Brand`, `Availability`, `Rating`, `Summary`, `Weight`, `Dimensions (L x W x H)` | the attribute rows of the comparison table | verified 2026-09-11 — there is no `Specification` row |
 | `4` | maximum number of products comparable at once | verified — adding a fifth keeps four columns and drops the first added |
 | `Remove` | per-product link in the last row of the table (`route=product/compare&remove=<id>`) | verified |
+| Product pages `index.php?route=product/product&product_id=44`, `=45`, `=46`, `=30` | sources of the product-page adds in `TC-14` and `TC-15` (`TC-19` uses 44) | **needs a live check** — the "Compare this Product" button is verified only on product_id=43 (`TC-04` passes); confirm it on each of these pages, and that product_id=30 is still "Canon EOS 5D" |
+| Mega-nav `AddOns` > `Compare Products` | menu path to the compare page, used by `TC-18` | **needs a live check** — recorded in Open question 1 (2026-12-09) but never exercised by a run |
+| `Product Compare (N)` button in the toast (`#notification-box-top`) | entry point to the compare page, used by `TC-17`; the toast vanishes after about 3 s | **needs a live check** that clicking it opens the compare page — recorded in Open question 1 (2026-12-09), never exercised by a run |
+| `qa.compare.<random>@example.com` / `Test@12345`, First Name `Qa`, Last Name `Compare` | fresh made-up customer account registered at `index.php?route=account/register` for `TC-19`; `<random>` is a new GUID per run | generated per run — never reuse a real address |
+| `index.php?route=account/login` | the login page where `TC-19` signs in to the account above | **needs a live check** — route listed in CLAUDE.md "Live-site facts"; not exercised by a PRAC-22 run |
 
 ## Index
 
@@ -67,7 +72,14 @@
 | TC-10 | [PRAC-85](https://your-domain.atlassian.net/browse/PRAC-85) | Removing a product from the comparison table drops its column | P2 |
 | TC-11 | [PRAC-86](https://your-domain.atlassian.net/browse/PRAC-86) | Keep the comparison table after a refresh of the compare page | P2 |
 | TC-12 | [PRAC-87](https://your-domain.atlassian.net/browse/PRAC-87) | Keep the comparison list after navigating to the homepage and back | P2 |
+| TC-14 | — | Add a fifth product from its product page and keep four columns, dropping the first product added | P2 |
+| TC-15 | — | Compare a laptop and a camera added from their product pages in the same table | P2 |
+| TC-16 | — | Show the empty-state message again after removing the only compared product | P2 |
+| TC-17 | — | Open the compare page from the "Product Compare (1)" button in the add-to-compare toast | P2 |
 | TC-08 | [PRAC-83](https://your-domain.atlassian.net/browse/PRAC-83) | Adding the same product twice leaves one column and the count unchanged | P3 |
+| TC-13 | — | Add the same product twice from its product page and keep one column and a count of 1 | P3 |
+| TC-18 | — | Show the empty-state message when the compare page is opened from the Mega-nav "AddOns > Compare Products" link | P3 |
+| TC-19 | — | Record whether a guest's comparison list is kept after logging in | P3 |
 
 ---
 
@@ -357,6 +369,181 @@ The compare page still shows "MacBook" and "MacBook Air" side by side, and the e
 
 ---
 
+### TC-13 — Add the same product twice from its product page and keep one column and a count of 1
+
+| | |
+|---|---|
+| **ID** | TC-13 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Add the same product twice from its product page and keep one column and a count of 1 |
+| **Preconditions** | Shopper has a fresh session with an empty comparison list and is on the "MacBook" product page (product_id=43) |
+
+**Steps:**
+
+1. Click the "Compare this Product" button on the product page
+2. Click the "Compare this Product" button on the product page again
+3. Open the compare page (`index.php?route=product/compare`)
+
+**Expected Result:**
+
+1. The count still reads "Product Compare (1)" after the second click
+2. The table shows "MacBook" exactly once
+
+*Product-page route for the duplicate check of `TC-08`, which is blocked by PRAC-105.*
+
+---
+
+### TC-14 — Add a fifth product from its product page and keep four columns, dropping the first product added
+
+| | |
+|---|---|
+| **ID** | TC-14 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Add a fifth product from its product page and keep four columns, dropping the first product added |
+| **Preconditions** | Shopper has a fresh session with an empty comparison list |
+
+**Steps:**
+
+1. Open the "MacBook" product page (product_id=43)
+2. Click the "Compare this Product" button on the product page
+3. Open the "MacBook Air" product page (product_id=44)
+4. Click the "Compare this Product" button on the product page
+5. Open the "MacBook Pro" product page (product_id=45)
+6. Click the "Compare this Product" button on the product page
+7. Open the "Sony VAIO" product page (product_id=46)
+8. Click the "Compare this Product" button on the product page
+9. Open the "Canon EOS 5D" product page (product_id=30)
+10. Click the "Compare this Product" button on the product page
+11. Open the compare page (`index.php?route=product/compare`)
+
+**Expected Result:**
+
+1. After step 8 the count reads "Product Compare (4)"
+2. After step 10 the count still reads "Product Compare (4)" — the addition is accepted, not rejected
+3. The table holds exactly four product columns: "MacBook Air", "MacBook Pro", "Sony VAIO" and "Canon EOS 5D"
+4. "MacBook", the first product added, is no longer in the table
+
+*Product-page route for the four-product cap of `TC-09`, which is blocked by PRAC-105. The product pages of 44, 45, 46 and 30 need a live check (Test data).*
+
+---
+
+### TC-15 — Compare a laptop and a camera added from their product pages in the same table
+
+| | |
+|---|---|
+| **ID** | TC-15 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Compare a laptop and a camera added from their product pages in the same table |
+| **Preconditions** | Shopper has a fresh session with an empty comparison list |
+
+**Steps:**
+
+1. Open the "MacBook" product page (product_id=43)
+2. Click the "Compare this Product" button on the product page
+3. Open the "Canon EOS 5D" product page (product_id=30)
+4. Click the "Compare this Product" button on the product page
+5. Open the compare page (`index.php?route=product/compare`)
+
+**Expected Result:**
+
+1. Both "MacBook" and "Canon EOS 5D" are shown as columns of the same table
+2. The table carries a row for each of "Product", "Image", "Price", "Model", "Brand", "Availability", "Rating", "Summary", "Weight" and "Dimensions (L x W x H)", with no warning about mixing categories
+
+*Product-page route for the cross-category check of `TC-07`, which is blocked by PRAC-105. Product_id=30 needs a live check (Test data).*
+
+---
+
+### TC-16 — Show the empty-state message again after removing the only compared product
+
+| | |
+|---|---|
+| **ID** | TC-16 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Show the empty-state message again after removing the only compared product |
+| **Preconditions** | Shopper has a fresh session with only "MacBook" (product_id=43) added to compare from its product page, and is on the compare page (`index.php?route=product/compare`) |
+
+**Steps:**
+
+1. Click "Remove" in the "MacBook" column
+
+**Expected Result:**
+
+1. The compare page reads "You have not chosen any products to compare."
+2. A "Continue" button is shown, and no comparison table is rendered
+
+---
+
+### TC-17 — Open the compare page from the "Product Compare (1)" button in the add-to-compare toast
+
+| | |
+|---|---|
+| **ID** | TC-17 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Open the compare page from the "Product Compare (1)" button in the add-to-compare toast |
+| **Preconditions** | Shopper has a fresh session with an empty comparison list and is on the "MacBook" product page (product_id=43) |
+
+**Steps:**
+
+1. Click the "Compare this Product" button on the product page
+2. Within about 3 seconds, click the "Product Compare (1)" button in the confirmation toast
+
+**Expected Result:**
+
+The compare page opens under the heading "Product Comparison" and lists "MacBook" as its only column.
+
+*The toast vanishes after about 3 s (CLAUDE.md "Live-site facts"); the button's link needs a live check (Test data).*
+
+---
+
+### TC-18 — Show the empty-state message when the compare page is opened from the Mega-nav "AddOns > Compare Products" link
+
+| | |
+|---|---|
+| **ID** | TC-18 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Show the empty-state message when the compare page is opened from the Mega-nav "AddOns > Compare Products" link |
+| **Preconditions** | Shopper has a fresh session, has not added any product to compare, and is on the store homepage |
+
+**Steps:**
+
+1. Open the Mega-nav "AddOns" menu
+2. Click "Compare Products"
+
+**Expected Result:**
+
+The compare page opens under the heading "Product Comparison" and reads "You have not chosen any products to compare."
+
+*The menu path needs a live check (Test data). Which entry point `AC-01` should name is Open question 6.*
+
+---
+
+### TC-19 — Record whether a guest's comparison list is kept after logging in
+
+| | |
+|---|---|
+| **ID** | TC-19 |
+| **Jira** | — |
+| **Feature** | Product Compare |
+| **Summary** | Record whether a guest's comparison list is kept after logging in |
+| **Preconditions** | A customer account `qa.compare.<random>@example.com` / `Test@12345` (First Name "Qa", Last Name "Compare") has been registered at `index.php?route=account/register` and is logged out; in a fresh guest session the shopper has added "MacBook" (product_id=43) and then "MacBook Air" (product_id=44) to compare from their product pages, and no other product |
+
+**Steps:**
+
+1. Log in at `index.php?route=account/login` with `qa.compare.<random>@example.com` / `Test@12345`
+2. Open the compare page (`index.php?route=product/compare`)
+
+**Expected Result:**
+
+Pending Open question 4 - record: whether the compare page still lists "MacBook" and "MacBook Air", or shows "You have not chosen any products to compare."
+
+---
+
 ## Traceability
 
 ```
@@ -372,20 +559,28 @@ TC-09 -> inferred (no AC) - boundary, P2
 TC-10 -> inferred (no AC) - happy path, P2   (the "Remove" control)
 TC-11 -> inferred (no AC) - state, P2
 TC-12 -> inferred (no AC) - state, P2
+TC-13 -> inferred (no AC) - negative, P3   (product-page route for TC-08's duplicate check)
+TC-14 -> inferred (no AC) - boundary, P2   (product-page route for TC-09's four-product cap)
+TC-15 -> AC-03 - data, P2           (product-page route for TC-07's cross-category check)
+TC-16 -> AC-01 - edge, P2           (empty state reached by removing the last product)
+TC-17 -> AC-02 - happy path, P2     (toast "Product Compare (1)" entry point; the toast is where AC-02's count is reported, and it exists only after an add, so it cannot reach AC-01's empty state - Open question 6)
+TC-18 -> AC-01 - happy path, P3     (Mega-nav entry point)
+TC-19 -> inferred (no AC) - state, P3   (guest list after login; expected pending Open question 4)
 ```
 
-Every acceptance criterion is covered by at least one P1 case. TC-08 to TC-12 have no AC
-behind them — the duplicate guard, the four-product cap, the "Remove" control and the
-persistence of the list are all real behaviours of the store that the story never mentions,
-so they are worth raising as gaps in the acceptance criteria rather than as extra tests.
+Every acceptance criterion is covered by at least one P1 case. TC-08 to TC-14 and TC-19 have
+no AC behind them — the duplicate guard and the four-product cap (TC-08, TC-09 and their
+product-page twins TC-13, TC-14), the "Remove" control and the persistence of the list are
+real behaviours of the store that the story does not state. They are tested because the store
+has them, and are raised as gaps in the acceptance criteria (Open questions 3 and 4).
 
 ## Open questions for the team
 
 1. **AC-02's "header Compare count" does not exist.** The header carries a Compare icon
    (`aria-label="Compare"`) that links straight to the compare page, with no number on it,
    and no element on any page renders a compare total. The count the store does report is in
-   the confirmation toast raised by each add — "Product Compare (N)". TC-03, TC-04, TC-08 and
-   TC-09 assert against the toast. Confirm whether the AC should be reworded to the toast, or
+   the confirmation toast raised by each add — "Product Compare (N)". TC-03, TC-04, TC-08,
+   TC-09, TC-13, TC-14 and TC-17 assert against the toast. Confirm whether the AC should be reworded to the toast, or
    whether a header count is genuinely missing and should be raised as a bug.
    *Live site 2026-12-09:* the header no longer carries a Compare icon at all — only Wish List,
    My Account and Cart (filed as [PRAC-104](https://your-domain.atlassian.net/browse/PRAC-104),
@@ -406,6 +601,17 @@ so they are worth raising as gaps in the acceptance criteria rather than as extr
 4. **The comparison list is session-scoped and the story never says so.** It survives
    refreshes and navigation (TC-11, TC-12) but is not tied to an account, so it is lost when
    the session ends and is not shared between devices. Confirm whether that is acceptable.
+   *2026-12-16:* whether a guest's list is kept when the guest logs in is not settled either;
+   `TC-19` records what the store does.
+5. **Is column order part of the requirement?** `TC-11` asserts the table keeps "the same order"
+   after a refresh, and `TC-09` / `TC-14` name the four remaining columns, but `AC-03` only says the
+   products are shown side by side. Confirm whether the column order (order of adding) is
+   required, or whether only the set of products should be asserted.
+6. **Which entry point should `AC-01` name?** Since PRAC-104 removed the header Compare icon,
+   the compare page is reached from the "Product Compare (N)" toast button, the Mega-nav
+   "AddOns > Compare Products" link, or its URL. The toast exists only after an add, so it cannot
+   reach the empty state. Confirm which entry point `AC-01` should name (`TC-01` still clicks the
+   header icon; `TC-18` covers the Mega-nav).
 
 ## Revision 2026-12-09
 
@@ -459,3 +665,31 @@ Review fixes; no site behaviour re-checked. Facts taken from `TestRuns/PRAC-22/2
 - `TC-03`, `TC-07`, `TC-08`, `TC-09` — steps now click "the first" "MacBook" / "MacBook Air" / "MacBook Pro" tile: with "Show" set to 100 the listing also holds later copies with the same names, and the first tile of each name is the original product (Test data, verified 2026-12-09). Expected results unchanged.
 - `TC-07`, `TC-08`, `TC-09` — added the inline "Blocked by PRAC-105" note that `TC-03` already carried.
 - `TC-01`, `TC-12` — added an inline note that the header-icon step (step 1 / step 2) is blocked by PRAC-104. Step kept.
+
+## Revision 2026-12-16
+
+Source: coverage audit (story-coverage-reviewer), 2026-12-16. No site behaviour re-checked; no existing case changed or renumbered.
+
+Cases added (`TC-13`–`TC-19`) — they give the duplicate, cap and cross-category checks a route that is not blocked by PRAC-105, and cover entry points left after PRAC-104:
+
+- `TC-13` — P2, `AC-02` negative: "MacBook" (43) added twice from its product page; same expectation as `TC-08`. (superseded by Review fixes below)
+- `TC-14` — P2, `AC-02`/`AC-03` boundary: five products added from their product pages (43, 44, 45, 46, 30); same expectation as `TC-09`. (superseded by Review fixes below)
+- `TC-15` — P2, `AC-03` data: laptop (43) and camera (30) from their product pages; same expectation as `TC-07`.
+- `TC-16` — P2, `AC-01` edge: removing the only compared product brings back "You have not chosen any products to compare." and "Continue".
+- `TC-17` — P2, `AC-02` entry point: the toast's "Product Compare (1)" button opens the compare page.
+- `TC-18` — P3, `AC-01` entry point: Mega-nav "AddOns > Compare Products" from a fresh session shows the empty state.
+- `TC-19` — P3, state: guest list after logging in; expected result pending Open question 4.
+
+New open questions: 5 (is column order part of the requirement — `TC-11`), 6 (which entry point `AC-01` should name since PRAC-104). Open question 4 gained a 2026-12-16 note for `TC-19`.
+
+Test data: added the product pages of 44, 45, 46 and 30, the Mega-nav path and the toast button, all marked "needs a live check"; added the made-up `qa.compare.<random>@example.com` account for `TC-19`.
+
+Traceability: `TC-13`–`TC-18` are traced to an AC as the audit classified them, although their listing-route twins `TC-08`/`TC-09` are traced as inferred; header count is now 19 (13 from AC, 6 inferred). (superseded by Review fixes below)
+
+Flagged, not changed: `TC-05` expects "$1,202.00" for "MacBook Air" (44), which equals the "Sony VAIO" (46) price in CLAUDE.md "Live-site facts". Re-check the "MacBook Air" price on the live site before the next run; `TC-05` is left as is.
+
+Skipped: none of the seven proposed cases — none duplicates an existing case (each uses a different route or entry point) and each could be specified.
+
+Review fixes (test-case-reviewer, 2026-12-16): `TC-13` and `TC-14` re-traced from `AC-02` / `AC-02`/`AC-03` to inferred, like their listing twins `TC-08`/`TC-09`, so the header reads 19 (11 from AC, 8 inferred) and the Traceability note no longer calls the extra behaviours ones the story "never mentions" while listing only `TC-08`–`TC-12`; `TC-13` P2 → P3 to match `TC-08` (index row moved to the P3 block); steps of `TC-14` (now 11 steps, ER1/ER2 refer to "step 8"/"step 10"), `TC-15` (now 5 steps) and `TC-18` (now 2 steps) split to one action each; Open question 1 now lists `TC-13`, `TC-14` and `TC-17` among the cases that read the count from the toast; `TC-17` kept on `AC-02` with the reason stated in Traceability. Expected results unchanged. Re-review fixes (2026-12-16): test data — the `TC-19` account row now gives the made-up registration names First Name `Qa` / Last Name `Compare`, and a row added for the login page `index.php?route=account/login` (needs a live check); `TC-19` precondition now says the account is registered with those names. The `TC-05` "MacBook Air" $1,202.00 re-check flag is left as is.
+
+Not yet done: `TC-13`–`TC-19` are not automated (no scenario in a `.feature` file) and not published to Jira (no sub-tasks; Jira column "—").

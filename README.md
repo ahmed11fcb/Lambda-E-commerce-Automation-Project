@@ -13,7 +13,7 @@ run against the live site was approved by a person first.
 | | |
 |---|---|
 | User stories covered | 11 (search, filtering, sorting, product options, reviews, compare, cart, checkout, registration, login, wishlist) |
-| Manual test cases designed and reviewed | 142 |
+| Manual test cases designed and reviewed | 262 |
 | Automated scenarios (SpecFlow, incl. outline examples) | 141 |
 | Bug reports written and filed in Jira | 19 |
 | Last full run (2026-12-15) | 64 passed · 69 failed · 8 skipped · 0 broken |
@@ -33,7 +33,7 @@ of one step is the input of the next.
 flowchart LR
     A[Explore site] -->|explore-website-to-jira| B[Jira epics + stories]
     B -->|jira-test-cases| C[TestCases/*.md]
-    C -.->|test-case-reviewer| C
+    C -.->|test-case-reviewer + story-coverage-reviewer| C
     C -->|jira-publish-test-cases| D[Jira sub-tasks]
     C -->|execute-test-cases| E[TestRuns/ evidence]
     E -->|create-bug-report| F[BugReports/ + Jira bugs]
@@ -111,10 +111,16 @@ Subagents are separate Claude instances with their own context and a restricted 
 - **Review subagents:**
   - **`test-case-reviewer`** checks a `TestCases/*.md` file against the `jira-test-cases` skill,
     its test-design reference and `CLAUDE.md`.
+  - **`story-coverage-reviewer`** audits one story's coverage. It reads the acceptance criteria
+    from Jira (read-only) and returns a matrix of which cases cover each AC: positive, negative,
+    edge and boundary, and which are automated. It also checks non-functional aspects where the
+    story makes them relevant (security, usability, accessibility, compatibility, performance),
+    and lists the highest-risk missing cases with test data.
   - **`bug-report-reviewer`** checks bug reports against the template. It confirms that every
     cited evidence file and TC id exists.
 
-  Both are **read-only** (`Read`, `Grep`, `Glob`). They return a verdict with "Must fix" and
+  All three are **read-only**: they get `Read`, `Grep` and `Glob`, and the coverage reviewer also
+  gets two Jira *read* tools. They return a verdict with "Must fix" and
   "Nice to have" findings, each citing the rule it breaks; fixing is a separate step. Several run in
   parallel when reviewing many files.
 - **General-purpose subagents** were spawned for independent work in parallel. Examples: running the

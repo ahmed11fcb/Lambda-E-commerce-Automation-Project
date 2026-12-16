@@ -7,8 +7,8 @@
 | Priority | Medium |
 | Feature | Product Filtering |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
-| Cases | 11 (4 from AC, 7 added) |
-| Published to Jira | 2026-09-11 — sub-tasks PRAC-31 … PRAC-41 |
+| Cases | 29 (4 from AC, 7 added, 18 added 2026-12-16 from the coverage audit) |
+| Published to Jira | 2026-09-11 — sub-tasks PRAC-31 … PRAC-41 (`TC-01`..`TC-11`); `TC-12`..`TC-29` not yet published |
 
 > As a browsing customer, I want to filter listed products by price range, availability, and
 > category sub-types, So that I can narrow down large product catalogs to items matching my
@@ -21,18 +21,26 @@
 | `Laptops` | category with many products (75 total) to filter (`path=18`), from AC-01..AC-04, where it is called "Laptops & Notebooks" | yes — confirmed live 2026-12-09: heading, breadcrumb and category list read "Laptops (75)"; only the browser title still says "Laptops & Notebooks" |
 | 75 | unfiltered product total of `Laptops` (the "Showing" line reads "… of 75") | confirmed live 2026-12-09 ("Showing 1 to 10 of 75 (8 Pages)", PRAC-21 file) |
 | `Price` | sidebar filter: two-handle slider bound to a minimum and a maximum number input; applies when an input is committed (focus leaves it), no "Apply" button | answered 2026-09-11 (Open questions 2 and 3); not re-observable while PRAC-97 is open |
-| `98` / `2000` | catalogue bounds pre-filled in the price minimum / maximum inputs for `Laptops` (`TC-07`) | answered 2026-09-11 (Open question 2) |
-| `500` / `1000` | price range typed into the minimum / maximum inputs (`TC-01`, `TC-03`, `TC-05`) | 2026-12-08: the URL `…&path=18&mz_fp=500-1000` returned "Showing 1 to 7 of 7 (1 Pages)" (PRAC-97 report) |
+| `98` / `2000` | catalogue bounds pre-filled in the price minimum / maximum inputs for `Laptops`: replaced in `TC-01`, `TC-05`, `TC-13`–`TC-19`, `TC-21`–`TC-25`; typed back in `TC-07`; asserted in `TC-20` expected result 2 | answered 2026-09-11 (Open question 2) |
+| `500` / `1000` | price range typed into the minimum / maximum inputs (`TC-01`, `TC-03`, `TC-05`, `TC-07`, `TC-20`) | 2026-12-08: the URL `…&path=18&mz_fp=500-1000` returned "Showing 1 to 7 of 7 (1 Pages)" (PRAC-97 report) |
 | `In stock` / `Out Of Stock` | availability filter checkboxes in the sidebar | yes — exact labels |
 | `Apple` | a manufacturer checkbox filter value in the sidebar | yes — exact label and count badge |
 | `Hewlett-Packard` | second manufacturer checkbox, for `TC-11` | yes — exact label |
-| `Sony` | manufacturer whose single `Laptops` product is in stock, so "Out Of Stock" + "Sony" matches nothing (`TC-04`) | answered 2026-09-11 (Open question 4, Notes from automating) |
+| `Sony` | manufacturer whose single `Laptops` product is in stock, so "Out Of Stock" + "Sony" matches nothing (`TC-04`, `TC-26`) | answered 2026-09-11 (Open question 4, Notes from automating) |
 | `Macs` / `Windows` | sub-category filter checkboxes in the sidebar | yes — exact labels; no case uses them yet (Open question 5) |
 | "Clear Filters" | control AC-03 names to reset all active filters | answered 2026-09-11: the live control is an X icon tooltipped "Clear all" — label decision still open (Open question 1) |
-| `There are no products to list in this category.` | message shown when a filter combination matches nothing (`TC-04`) | answered 2026-09-11 (Open question 4) |
+| `There are no products to list in this category.` | message shown when a filter combination matches nothing (`TC-04`, `TC-26`; recorded if it appears in `TC-13`) | answered 2026-09-11 (Open question 4) |
 | "Availability: Out Of Stock" | product-page availability line checked in `TC-02`, `TC-05` (must not appear) and `TC-08` (must appear) | format evidenced by a PRAC-3 run, not a PRAC-2 run: `TestRuns/PRAC-3/20261208-174905/report.md` (product page text "Availability: Out Of Stock") |
 | "Brand: Apple" | product-page brand line checked in `TC-09` and `TC-11` | format evidenced by a PRAC-3 run, not a PRAC-2 run: `TestRuns/PRAC-3/20261208-174905/report.md` (MacBook Air page text "Brand: Apple") |
 | "Brand: Hewlett-Packard" | product-page brand line checked in `TC-11` | yes — not observed in any run; only the "Brand: <name>" format is evidenced (PRAC-3 run above) |
+| page "2" of the "In stock" results | pagination target in `TC-12`; assumes the "In stock" listing spans more than one page (more than 10 products at the default page size) | needs a live check — the "In stock" total was never recorded |
+| `1000` / `500` | inverted range (minimum above maximum) for `TC-13` | made-up input; behaviour is Open question 7 |
+| `abc` / `-50` / empty / `500.5` | invalid minimum-price inputs for `TC-14`..`TC-17` | made-up inputs; behaviour is Open question 7 |
+| `MacBook` at "$602.00" incl. tax / "$500.00" ex tax | product on the range edges in `TC-18`, `TC-19`, `TC-25` | prices confirmed in CLAUDE.md (product id 43); **needs a live check** that `MacBook` is listed under `Laptops` |
+| `500`-`602` / `501`-`601` / `602`-`602` | edge ranges around the `MacBook` prices (`TC-18`, `TC-19`, `TC-25`) | made-up inputs; which price is filtered and whether bounds are inclusive is Open question 6 |
+| `97` / `0` / `2001` / `99999` | price bounds outside the pre-filled `98` / `2000` (`TC-21`..`TC-24`) | made-up inputs; needs a live check that the inputs accept values outside the slider |
+| `In stock` + `Out Of Stock` together | both availability options checked in `TC-28` | needs a live check that every `Laptops` product has one of these two statuses; combination rule is Open question 8 |
+| `<script>alert(1)</script>` | script payload in the `mz_fp` URL parameter (`TC-29`) | made-up input |
 
 ## Index
 
@@ -42,13 +50,31 @@
 | TC-02 | [PRAC-32](https://your-domain.atlassian.net/browse/PRAC-32) | Checking an availability filter checkbox reloads the grid with matching products | P1 |
 | TC-03 | [PRAC-33](https://your-domain.atlassian.net/browse/PRAC-33) | Clicking "Clear Filters" resets the grid to show all products in the parent category | P1 |
 | TC-04 | [PRAC-34](https://your-domain.atlassian.net/browse/PRAC-34) | A filter combination with zero matching products shows a no-results message | P1 |
+| TC-29 | not published | Ignore a script payload in the price filter URL parameter | P1 |
 | TC-05 | [PRAC-35](https://your-domain.atlassian.net/browse/PRAC-35) | Combining a price range and an availability filter narrows results to products satisfying both | P2 |
 | TC-06 | [PRAC-36](https://your-domain.atlassian.net/browse/PRAC-36) | Manually deselecting every active filter checkbox also resets the grid | P2 |
 | TC-07 | [PRAC-37](https://your-domain.atlassian.net/browse/PRAC-37) | Setting the price range to the full minimum-to-maximum span shows every product in the category | P2 |
 | TC-08 | [PRAC-38](https://your-domain.atlassian.net/browse/PRAC-38) | Filtering by "Out Of Stock" availability returns only out-of-stock products | P2 |
 | TC-09 | [PRAC-39](https://your-domain.atlassian.net/browse/PRAC-39) | Filtering by a manufacturer checkbox returns only that manufacturer's products | P2 |
+| TC-12 | not published | Keep the "In stock" filter applied when moving to page 2 of the results | P2 |
+| TC-13 | not published | Enter an inverted price range (minimum above maximum) | P2 |
+| TC-14 | not published | Enter letters in the minimum price box | P2 |
+| TC-15 | not published | Enter a negative number in the minimum price box | P2 |
+| TC-16 | not published | Leave the minimum price box empty | P2 |
+| TC-17 | not published | Enter a decimal value in the minimum price box | P2 |
+| TC-18 | not published | Filter on a range whose edges equal the MacBook's two prices | P2 |
+| TC-19 | not published | Filter on a range just inside the MacBook's two prices | P2 |
+| TC-20 | not published | Clear every sidebar selection with "Clear Filters" | P2 |
 | TC-10 | [PRAC-40](https://your-domain.atlassian.net/browse/PRAC-40) | Applied filters remain in effect after refreshing the results page | P3 |
 | TC-11 | [PRAC-41](https://your-domain.atlassian.net/browse/PRAC-41) | Selecting a second manufacturer checkbox broadens results to include both manufacturers | P3 |
+| TC-21 | not published | Show every product with a minimum price just below the catalogue bound | P3 |
+| TC-22 | not published | Show every product with a minimum price of zero | P3 |
+| TC-23 | not published | Show every product with a maximum price just above the catalogue bound | P3 |
+| TC-24 | not published | Show every product with a very large maximum price | P3 |
+| TC-25 | not published | Filter on a single-price range equal to the MacBook's price | P3 |
+| TC-26 | not published | Recover from a zero-result filter combination with "Clear Filters" | P3 |
+| TC-27 | not published | Restore the previous filter state with the browser Back button | P3 |
+| TC-28 | not published | Show every product when both availability options are checked | P3 |
 
 ---
 
@@ -300,6 +326,398 @@ The grid shows every product belonging to "Laptops" — the "Showing" line reads
 
 ---
 
+### TC-12 — Keep the "In stock" filter applied when moving to page 2 of the results
+
+| | |
+|---|---|
+| **ID** | TC-12 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Keep the "In stock" filter applied when moving to page 2 of the results |
+| **Preconditions** | The "In stock" filter checkbox is currently applied to the "Laptops" listing, and its results span more than one page |
+
+**Steps:**
+
+1. Note the total in the "Showing" line ("of N")
+2. Click page "2" in the pagination below the product grid
+
+**Expected Result:**
+
+1. The "In stock" checkbox is still shown as checked
+2. The "Showing" line reads the same "of N" total noted in step 1
+
+---
+
+### TC-13 — Enter an inverted price range (minimum above maximum)
+
+| | |
+|---|---|
+| **ID** | TC-13 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Enter an inverted price range (minimum above maximum) |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "1000"
+2. Press the Tab key
+3. Replace "2000" in the price filter's maximum box with "500"
+4. Press the Tab key
+
+**Expected Result:**
+
+Pending Open question 7 - record: the values left in the minimum and maximum boxes after step 4 (kept, swapped or corrected), any validation message, the "Showing" line, and whether the no-results message "There are no products to list in this category." appears.
+
+---
+
+### TC-14 — Enter letters in the minimum price box
+
+| | |
+|---|---|
+| **ID** | TC-14 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Enter letters in the minimum price box |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "abc"
+2. Press the Tab key
+
+**Expected Result:**
+
+1. The "Laptops" category page stays displayed, with no error page or server error text
+2. Pending Open question 7 - record: the value left in the minimum box, any validation message, and the "Showing" line
+
+---
+
+### TC-15 — Enter a negative number in the minimum price box
+
+| | |
+|---|---|
+| **ID** | TC-15 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Enter a negative number in the minimum price box |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "-50"
+2. Press the Tab key
+
+**Expected Result:**
+
+1. The "Laptops" category page stays displayed, with no error page or server error text
+2. Pending Open question 7 - record: the value left in the minimum box, any validation message, and the "Showing" line
+
+---
+
+### TC-16 — Leave the minimum price box empty
+
+| | |
+|---|---|
+| **ID** | TC-16 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Leave the minimum price box empty |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Delete "98" from the price filter's minimum box, leaving it empty
+2. Press the Tab key
+
+**Expected Result:**
+
+1. The "Laptops" category page stays displayed, with no error page or server error text
+2. Pending Open question 7 - record: whether the minimum box stays empty or is refilled (and with what), any validation message, and the "Showing" line
+
+---
+
+### TC-17 — Enter a decimal value in the minimum price box
+
+| | |
+|---|---|
+| **ID** | TC-17 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Enter a decimal value in the minimum price box |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "500.5"
+2. Press the Tab key
+
+**Expected Result:**
+
+1. The "Laptops" category page stays displayed, with no error page or server error text
+2. Pending Open question 7 - record: the value left in the minimum box (kept, rounded or truncated), the `mz_fp` value in the URL, and the "Showing" line
+
+---
+
+### TC-18 — Filter on a range whose edges equal the MacBook's two prices
+
+| | |
+|---|---|
+| **ID** | TC-18 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Filter on a range whose edges equal the MacBook's two prices |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied; "MacBook" ("$602.00" incl. tax, "$500.00" ex tax) is listed in "Laptops" |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "500"
+2. Press the Tab key
+3. Replace "2000" in the price filter's maximum box with "602"
+4. Press the Tab key
+
+**Expected Result:**
+
+Pending Open question 6 - record: whether "MacBook" appears in the grid (with a range of exactly its ex-tax price "500" to its incl.-tax price "602", it is listed if the bounds are inclusive, whichever price is filtered).
+
+---
+
+### TC-19 — Filter on a range just inside the MacBook's two prices
+
+| | |
+|---|---|
+| **ID** | TC-19 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Filter on a range just inside the MacBook's two prices |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied; "MacBook" ("$602.00" incl. tax, "$500.00" ex tax) is listed in "Laptops" |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "501"
+2. Press the Tab key
+3. Replace "2000" in the price filter's maximum box with "601"
+4. Press the Tab key
+
+**Expected Result:**
+
+Pending Open question 6 - record: whether "MacBook" appears in the grid (both of its prices lie outside "501" to "601", so it should be absent whichever price is filtered; record it if it is listed).
+
+---
+
+### TC-20 — Clear every sidebar selection with "Clear Filters"
+
+| | |
+|---|---|
+| **ID** | TC-20 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Clear every sidebar selection with "Clear Filters" |
+| **Preconditions** | The price range "500" to "1000" and the "In stock" filter are currently applied to the "Laptops" listing |
+
+**Steps:**
+
+1. Click the "Clear Filters" control (on 2026-09-11 an X icon tooltipped "Clear all"; label is Open question 1)
+
+**Expected Result:**
+
+1. The "In stock" checkbox is unchecked
+2. The price filter's minimum and maximum boxes show "98" and "2000"
+
+---
+
+### TC-21 — Show every product with a minimum price just below the catalogue bound
+
+| | |
+|---|---|
+| **ID** | TC-21 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Show every product with a minimum price just below the catalogue bound |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "97"
+2. Press the Tab key
+
+**Expected Result:**
+
+The "Showing" line reads "of 75".
+
+---
+
+### TC-22 — Show every product with a minimum price of zero
+
+| | |
+|---|---|
+| **ID** | TC-22 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Show every product with a minimum price of zero |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "0"
+2. Press the Tab key
+
+**Expected Result:**
+
+The "Showing" line reads "of 75".
+
+---
+
+### TC-23 — Show every product with a maximum price just above the catalogue bound
+
+| | |
+|---|---|
+| **ID** | TC-23 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Show every product with a maximum price just above the catalogue bound |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "2000" in the price filter's maximum box with "2001"
+2. Press the Tab key
+
+**Expected Result:**
+
+The "Showing" line reads "of 75".
+
+---
+
+### TC-24 — Show every product with a very large maximum price
+
+| | |
+|---|---|
+| **ID** | TC-24 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Show every product with a very large maximum price |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied |
+
+**Steps:**
+
+1. Replace "2000" in the price filter's maximum box with "99999"
+2. Press the Tab key
+
+**Expected Result:**
+
+The "Showing" line reads "of 75".
+
+---
+
+### TC-25 — Filter on a single-price range equal to the MacBook's price
+
+| | |
+|---|---|
+| **ID** | TC-25 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Filter on a single-price range equal to the MacBook's price |
+| **Preconditions** | Customer is viewing the "Laptops" category page with the left filter sidebar visible and no filters applied; "MacBook" ("$602.00" incl. tax) is listed in "Laptops" |
+
+**Steps:**
+
+1. Replace "98" in the price filter's minimum box with "602"
+2. Press the Tab key
+3. Replace "2000" in the price filter's maximum box with "602"
+4. Press the Tab key
+
+**Expected Result:**
+
+Pending Open question 6 - record: whether "MacBook" appears in the grid (expected only if the filter uses the incl.-tax price and the bounds are inclusive) and the "Showing" line.
+
+---
+
+### TC-26 — Recover from a zero-result filter combination with "Clear Filters"
+
+| | |
+|---|---|
+| **ID** | TC-26 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Recover from a zero-result filter combination with "Clear Filters" |
+| **Preconditions** | The "Out Of Stock" and "Sony" filter checkboxes are currently applied to the "Laptops" listing, and the grid shows "There are no products to list in this category." |
+
+**Steps:**
+
+1. Click the "Clear Filters" control (on 2026-09-11 an X icon tooltipped "Clear all"; label is Open question 1)
+
+**Expected Result:**
+
+1. "There are no products to list in this category." is no longer shown
+2. The "Showing" line reads "of 75"
+
+---
+
+### TC-27 — Restore the previous filter state with the browser Back button
+
+| | |
+|---|---|
+| **ID** | TC-27 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Restore the previous filter state with the browser Back button |
+| **Preconditions** | The "Apple" filter checkbox is currently applied to the "Laptops" listing |
+
+**Steps:**
+
+1. Note the total in the "Showing" line ("of N")
+2. Check the "In stock" checkbox
+3. Press the browser Back button
+
+**Expected Result:**
+
+Pending Open question 9 - record: which page or state Back returns to; if it returns to the "Laptops" listing, whether only "Apple" is checked ("In stock" unchecked) and whether the "Showing" line reads the "of N" total noted in step 1.
+
+---
+
+### TC-28 — Show every product when both availability options are checked
+
+| | |
+|---|---|
+| **ID** | TC-28 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Show every product when both availability options are checked |
+| **Preconditions** | Customer is viewing the "Laptops" category sidebar with no filters applied |
+
+**Steps:**
+
+1. Check the "In stock" checkbox
+2. Check the "Out Of Stock" checkbox
+
+**Expected Result:**
+
+Pending Open question 8 - record: the "Showing" line total after step 2. It reads "of 75" only if options within one filter group combine with OR (as `TC-11` assumes) and every "Laptops" product is either "In stock" or "Out Of Stock" (not yet checked live).
+
+---
+
+### TC-29 — Ignore a script payload in the price filter URL parameter
+
+| | |
+|---|---|
+| **ID** | TC-29 |
+| **Jira** | not published |
+| **Feature** | Product Filtering |
+| **Summary** | Ignore a script payload in the price filter URL parameter |
+| **Preconditions** | None |
+
+**Steps:**
+
+1. Open `https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=18&mz_fp=<script>alert(1)</script>` in the browser
+
+**Expected Result:**
+
+1. No JavaScript alert dialog appears
+2. Neither the price filter's minimum box nor its maximum box contains `<script>`
+
+---
+
 ## Traceability
 
 - `TC-01` -> `AC-01` - happy path, P1
@@ -313,9 +731,27 @@ The grid shows every product belonging to "Laptops" — the "Showing" line reads
 - `TC-09` -> inferred (no AC) - data, P2
 - `TC-10` -> inferred (no AC) - state, P3
 - `TC-11` -> inferred (no AC) - data, P3
+- `TC-12` -> inferred (no AC) - state, P2 (filter kept across pagination)
+- `TC-13` -> `AC-01` - negative, P2 (inverted range; Open question 7)
+- `TC-14` -> `AC-01` - negative, P2 (letters; Open question 7)
+- `TC-15` -> `AC-01` - negative, P2 (negative number; Open question 7)
+- `TC-16` -> `AC-01` - negative, P2 (empty input; Open question 7)
+- `TC-17` -> `AC-01` - negative, P2 (decimal input; Open question 7)
+- `TC-18` -> `AC-01` - boundary, P2 (range edges on the product's prices; Open question 6)
+- `TC-19` -> `AC-01` - boundary, P2 (just inside the product's prices; Open question 6)
+- `TC-20` -> `AC-03` - happy path, P2 ("all selections cleared" clause)
+- `TC-21` -> `AC-01` - boundary, P3 (minimum just below the catalogue bound)
+- `TC-22` -> `AC-01` - boundary, P3 (minimum zero)
+- `TC-23` -> `AC-01` - boundary, P3 (maximum just above the catalogue bound)
+- `TC-24` -> `AC-01` - boundary, P3 (very large maximum)
+- `TC-25` -> `AC-01` - boundary, P3 (single-price range; Open question 6)
+- `TC-26` -> `AC-04` + `AC-03` - state, P3 (reset from the zero-result state)
+- `TC-27` -> inferred (no AC) - state, P3 (browser Back; Open question 9)
+- `TC-28` -> `AC-02` - edge, P3 (both availability options; pending Open question 8)
+- `TC-29` -> inferred (no AC) - non-functional (security), P1 (aligned with PRAC-1's security cases `TC-16` / `TC-17`)
 - Category sub-types (`Macs` / `Windows`) -> no AC and no case - see Open question 5
 
-Every acceptance criterion is covered by at least one P1 case. The four `inferred` cases
+Every acceptance criterion is covered by at least one P1 case. The seven `inferred` cases
 are not required by the story — raise them with the team, since they may be gaps in the
 acceptance criteria rather than extra tests.
 
@@ -324,7 +760,7 @@ acceptance criteria rather than extra tests.
 Questions 1–4 were **answered on 2026-09-11** by inspecting the live category page
 (`index.php?route=product/category&path=18`) directly while automating these cases; each
 answer is recorded under its question, and only question 1 still needs a team decision.
-Question 5 was added on 2026-12-14 and is still open.
+Question 5 was added on 2026-12-14 and questions 6–10 on 2026-12-16; all are still open.
 
 **Live site on 2026-12-09:** the category page (now headed "Laptops") renders **no filter
 sidebar at all** — no Filter card, no "Clear all" X, no price slider or `mz_fp` inputs, no
@@ -354,6 +790,27 @@ re-observed through the UI until that is fixed; they describe the site as of 202
    group on 2026-09-11 (see the superseded question 1 below) and the category list shows
    "- Macs (75)" and "- Windows (75)" under "Laptops". Should an AC be added for sub-category
    filtering, and what should checking "Macs" show? No case is written until the team answers.
+6. *(open, added 2026-12-16)* **Which price does `AC-01` filter on, and are the bounds
+   inclusive?** A product has an incl.-tax price, an ex-tax price and possibly a special price
+   (e.g. `MacBook`: "$602.00" incl. tax, "$500.00" ex tax). `AC-01` says only "within the
+   range". Affects `TC-18`, `TC-19`, `TC-25` (and the edges of `TC-01`, `TC-05`).
+7. *(open, added 2026-12-16)* **What should happen with an inverted or invalid price range?**
+   Minimum above maximum (`1000` / `500`), letters (`abc`), a negative number (`-50`), an empty
+   box, or a decimal (`500.5`): reject with a message, correct/swap the values, or ignore the
+   input? `AC-01` assumes a valid range. Affects `TC-13`..`TC-17`.
+8. *(open, added 2026-12-16)* **How do filters combine?** The existing cases assume OR within
+   one group (`TC-11`: two manufacturers broaden the results) and AND across groups (`TC-04`,
+   `TC-05`), and `TC-28` assumes the same, but no AC states it. Please confirm. `TC-28`'s
+   "of 75" also assumes every "Laptops" product is either "In stock" or "Out Of Stock"
+   (no third status such as "Pre-Order" or "2-3 Days"); please confirm that too, or a live
+   check must. `TC-28` is pending until then.
+9. *(open, added 2026-12-16)* **Does each filter change add a browser history entry?** Filters
+   apply in place without an "Apply" button (Open question 3), so it is not settled whether the
+   Back button returns to the previous filter state or leaves the listing. Affects `TC-27`.
+10. *(open, added 2026-12-16, for the feature-file owner)* **The `productListing.feature`
+    header does not match PRAC-2's story text.** It adds "and sort or paginate the results",
+    which is not in PRAC-2's As-a/I-want line. Either the header is trimmed to the story
+    verbatim, or sorting/pagination belongs to a different story and is tested there.
 
 ## Notes from automating these cases
 
@@ -434,3 +891,23 @@ Review fixes: the answers to Open questions 2–4 are now used in the cases. No 
 - `TC-07` — precondition: the range "500" to "1000" is now applied first, and the steps replace those values with "98" / "2000", so the case no longer types the pre-filled bounds into boxes already holding them (a trivial pass). ER reworded to match `TC-03`/`TC-06` ("Showing" line reads "of 75").
 - Test data — added the product-page strings the cases assert: "Availability: Out Of Stock" (`TC-02`, `TC-05`, `TC-08`), "Brand: Apple" (`TC-09`, `TC-11`) and "Brand: Hewlett-Packard" (`TC-11`); their format is evidenced by run `TestRuns/PRAC-3/20261208-174905/report.md`, not by a PRAC-2 run ("Brand: Hewlett-Packard" itself was not observed).
 - Open questions — reworded the garbled intro sentence (questions 1–4 answered 2026-09-11, only question 1 needs a decision; question 5 open).
+
+## Revision 2026-12-16
+
+Source: coverage audit (story-coverage-reviewer), 2026-12-16. Cases were added only; no existing case was rewritten or renumbered. **PRAC-97 (no filter sidebar) still blocks every case on the live site**; the new cases keep the story's expectations like the existing ones. `TC-12`..`TC-29` are **not yet automated** (no scenario in `productListing.feature`) and **not yet published to Jira**.
+
+- Added `TC-12` (P2, state) — "In stock" kept on page 2 with the same "of N" total.
+- Added `TC-13` (P2, negative `AC-01`) — inverted range `1000` / `500`; expected pending Open question 7.
+- Added `TC-14`..`TC-17` (P2, negative `AC-01`) — one case per invalid minimum value (`abc`, `-50`, empty, `500.5`), so a failure points to one value. ER1 (no error page) is settled; ER2 is pending Open question 7.
+- Added `TC-18` / `TC-19` (P2, boundary `AC-01`) — ranges `500`-`602` and `501`-`601` around the `MacBook` prices; pending Open question 6.
+- Added `TC-20` (P2, `AC-03`) — the "all selections cleared" clause: after "Clear Filters", "In stock" is unchecked and the price boxes show "98" / "2000". `TC-03` expected result 1 already says "All filter selections are cleared" but not how to observe it; `TC-20` makes that result observable (`TC-06` checks only the "of 75" total). It was added as a separate case instead of rewriting them. Recommended: once the team agrees, give `TC-06` the same checkbox check (the price boxes are not touched in `TC-06`).
+- Added `TC-21`..`TC-24` (P3, boundary `AC-01`) — bounds outside the slider, one per value (`97`, `0`, `2001`, `99999`), the other bound left at its pre-filled value; "of 75".
+- Added `TC-25` (P3, boundary `AC-01`) — single-price range `602`-`602`; pending Open question 6.
+- Added `TC-26` (P3, `AC-04` + `AC-03`) — "Clear Filters" from the zero-result state ("Out Of Stock" + "Sony").
+- Added `TC-27` (P3, state) — browser Back after "Apple" then "In stock". The audit's expected result (only "Apple" checked) is not settled, since filters apply in place, so it is pending new Open question 9.
+- Added `TC-28` (P3, edge `AC-02`) — both availability options checked; pending Open question 8 (see review fixes below).
+- Added `TC-29` (P1 after review, non-functional security) — script payload in `mz_fp`; no alert, no markup in the price boxes.
+- Open questions — added 6 (which price `AC-01` filters on; inclusive bounds), 7 (inverted/invalid ranges), 8 (OR within a group, AND across groups), 9 (browser Back and filter history; not in the audit list, needed for `TC-27`), 10 (`productListing.feature` header adds "sort or paginate", not in PRAC-2's story text; for the feature-file owner).
+- Test data — added rows for the pagination target, the inverted and invalid inputs, `MacBook` and its edge ranges, the out-of-slider bounds and the script payload. Marked "needs a live check": that the "In stock" results span more than one page, that `MacBook` is listed under `Laptops`, and that the inputs accept values outside the slider.
+- Skipped: nothing from the audit list. The ten proposed cases became 18 because multi-value proposals (invalid inputs, out-of-slider bounds, edge ranges) were split into one case per value.
+- Review fixes (test-case-reviewer, 2026-12-16): Index reordered P1, P2, P3 (ids ascending within each). `TC-28` expected result made "Pending Open question 8 - record: …" (it relied on the unconfirmed OR-within-group rule and on every product being "In stock" or "Out Of Stock"); Open question 8 and Test data extended with that stock-status assumption. `TC-20` bullet above corrected: `TC-03` ER1 already states "All filter selections are cleared"; `TC-20` makes it observable. `TC-20` / `TC-26` steps now point to Open question 1 ("Clear all" label). `TC-29` raised P3 → P1 to match PRAC-1's security cases (`TC-16` / `TC-17`). Re-review fixes (2026-12-16): `TC-29` expected result 2 puts `<script>` in backticks; Test data "Used as" lists checked against the case bodies — `98` / `2000` now lists `TC-01`, `TC-05`, `TC-07`, `TC-13`–`TC-25` (asserted in `TC-20`), `500` / `1000` adds `TC-07` and `TC-20`, `Sony` adds `TC-26`, and the no-results message adds `TC-26` and `TC-13`.

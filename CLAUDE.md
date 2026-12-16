@@ -14,7 +14,7 @@ manual test cases, then SpecFlow scenarios, then runs with evidence, bug reports
 | `TestRuns/<KEY>/<stamp>/` | Evidence from manual-case runs (plan.json, screenshots, recordings, report.md) |
 | `BugReports/<KEY>/BUG-NN-*.md` | Bug reports; `BugReports/README.md` maps them to Jira keys |
 | `.claude/skills/` | One skill per workflow step (see "Working on a user story") |
-| `.claude/agents/` | Read-only review subagents: `test-case-reviewer`, `bug-report-reviewer` |
+| `.claude/agents/` | Read-only review subagents: `test-case-reviewer`, `story-coverage-reviewer`, `bug-report-reviewer` |
 | `evals/` | Token-budget evals for the skills |
 
 ## Working on a user story from scratch
@@ -34,7 +34,12 @@ Follow these steps in order. Each step has a skill; use it rather than improvisi
 | 8 | Review the new C# code | `review-and-fix` | Formatting, naming and logic fixes |
 
 After step 1 and step 4, review the output with the subagents in `.claude/agents/`:
-`test-case-reviewer` for `TestCases/*.md` and `bug-report-reviewer` for `BugReports/**/BUG-*.md`.
+- `test-case-reviewer` checks that the cases in `TestCases/*.md` are well written.
+- `story-coverage-reviewer` checks that they fully cover the story. Give it one story key; it
+  checks ACs, positive, negative, edge, boundary and non-functional coverage, and which cases are
+  automated.
+- `bug-report-reviewer` checks `BugReports/**/BUG-*.md`.
+
 They only report; fixing is a separate step.
 
 Rules for the whole flow:

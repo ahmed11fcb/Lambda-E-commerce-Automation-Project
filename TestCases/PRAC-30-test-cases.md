@@ -7,7 +7,7 @@
 | Priority | Medium |
 | Feature | Wishlist |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
-| Cases | 16 (9 from AC, 7 inferred) — none of this story's cases is published to Jira yet (checked 2026-12-14) |
+| Cases | 22 (13 from AC, 9 inferred) — none of this story's cases is published to Jira yet (checked 2026-12-14); `TC-17`–`TC-22` added 2026-12-16 |
 
 > As a shopper, I want to save products to a wishlist, So that I can find and buy them
 > again later without re-searching.
@@ -16,21 +16,27 @@
 
 | Value | Used as | Confirm on the live store |
 |---|---|---|
-| `iMac` (product page `index.php?route=product/product&product_id=41`) | product added from the category listing page `index.php?route=product/category&path=18` (`TC-01`, `TC-14`) and from its product page as setup or step (`TC-03`–`TC-07`, `TC-09`, `TC-11`–`TC-13`, `TC-16`) | confirmed — product exists (id 41) |
-| `MacBook` (product page `product_id=43`) | product added from a **product detail** page (`TC-02`, `TC-15`) | confirmed — product exists (id 43) |
+| `iMac` (product page `index.php?route=product/product&product_id=41`) | product added from the category listing page `index.php?route=product/category&path=18` (`TC-01`, `TC-14`) and from its product page as setup or step (`TC-03`–`TC-07`, `TC-09`, `TC-11`–`TC-13`, `TC-16`–`TC-22`) | confirmed — product exists (id 41) |
+| `MacBook` (product page `product_id=43`) | product added from a **product detail** page (`TC-02`, `TC-15`; set-up of `TC-17`, `TC-18`) | confirmed — product exists (id 43) |
 | `Add to Wish List` | heart button clicked to save a product | confirmed on the product page; listing tiles have no such button ([PRAC-105](https://your-domain.atlassian.net/browse/PRAC-105)) |
-| `Add to Cart` | button in a Wishlist row (`TC-04`) | confirmed — passed 2026-12-08 and SpecFlow run 2026-12-14 |
+| `Add to Cart` | button in a Wishlist row (`TC-04`, `TC-19`) | confirmed — passed 2026-12-08 and SpecFlow run 2026-12-14 |
 | header heart icon (link `a[title='Wish List']`) | how `TC-03`, `TC-08` and `TC-10` open the Wishlist page — the route the runs used and the one [PRAC-111](https://your-domain.atlassian.net/browse/PRAC-111) concerns | confirmed — `TestRuns/PRAC-30/20261208-174905/plan.json` |
-| `Remove` | per-row button that removes a Wishlist item (`TC-05`, `TC-06`, `TC-13`) | confirmed 2026-12-09 (Open question 2 answered) |
+| `Remove` | per-row button that removes a Wishlist item (`TC-05`, `TC-06`, `TC-13`, `TC-17`) | confirmed 2026-12-09 (Open question 2 answered) |
 | header Wishlist count format (e.g. "Wishlist (1)") | assertion text for count updates (`TC-06`, `TC-14`–`TC-16`) | **open** — the header heart shows no count (Open question 4) |
-| `"Success: You have added iMac to your wish list!"` | confirmation after adding iMac (`TC-01`; set-up of `TC-03`–`TC-07`, `TC-11`–`TC-13`, `TC-16`) | partly — SpecFlow run 2026-12-14: the set-up step asserted the toast contains "You have added iMac to your wish list" and passed (`TC-07`, `TC-11`, `TC-12`); the "Success: " prefix and "!" were not asserted for iMac |
-| `"Success: You have added MacBook to your wish list!"` | confirmation after adding MacBook (`TC-02`) | confirmed — SpecFlow run 2026-12-14 |
+| `"Success: You have added iMac to your wish list!"` | confirmation after adding iMac (`TC-01`; set-up of `TC-03`–`TC-07`, `TC-11`–`TC-13`, `TC-16`–`TC-20`, `TC-22`) | partly — SpecFlow run 2026-12-14: the set-up step asserted the toast contains "You have added iMac to your wish list" and passed (`TC-07`, `TC-11`, `TC-12`); the "Success: " prefix and "!" were not asserted for iMac |
+| `"Success: You have added MacBook to your wish list!"` | confirmation after adding MacBook (`TC-02`; set-up of `TC-17`, `TC-18`) | confirmed — SpecFlow run 2026-12-14 |
 | `"Success: You have added iMac to your shopping cart!"` | confirmation after Add to Cart from the Wishlist (`TC-04`) | confirmed — SpecFlow run 2026-12-14 |
-| `"You must login or create an account to save iMac to your wish list!"` | message shown to a guest (`TC-09`) | confirmed — SpecFlow run 2026-12-14 |
-| `route=account/login` | address of the page a guest lands on after opening the Wishlist from the header heart (`TC-10`) | confirmed — SpecFlow run 2026-12-14 |
-| `"Your wish list is empty."` | empty-wishlist message (`TC-08`, `TC-13`) | confirmed 2026-12-09 over HTTP (Open question 3 answered) |
-| a freshly registered account per case — First Name "Qa", Last Name "Runner", e-mail `qa.runner.prac30.<random>.tcNN@example.com` (`<random>` = new random string per run, `NN` = case number), password `Qa!Runner2026x` (values from `TestRuns/PRAC-30/20261208-174905/plan.json`; the SpecFlow suite uses its own `qa.wishlist.<guid>@example.com` / `QaSpecflow#2026`) | the signed-in shopper in every case except `TC-09` and `TC-10` | none needed — register at `index.php?route=account/register` in the precondition (Open question 5 answered) |
-| guest (not signed in) session | preconditions for `TC-09`, `TC-10` | confirmed — SpecFlow run 2026-12-14 (Open question 1) |
+| `"You must login or create an account to save iMac to your wish list!"` | message shown to a guest (`TC-09`; also shown at step 1 of `TC-21`, not asserted there) | confirmed — SpecFlow run 2026-12-14 |
+| `route=account/login` | address of the page a guest lands on after opening the Wishlist from the header heart (`TC-10`); Login page opened directly at step 2 of `TC-20` and `TC-21` | confirmed — SpecFlow run 2026-12-14 |
+| Login form: "E-Mail Address" and "Password" fields, "Login" button; a successful login opens the "My Account" page | how `TC-20` and `TC-21` log in and reach My Account | confirmed 2026-12-09 — `TestCases/PRAC-29-test-cases.md` `TC-01` and its Test data |
+| `"Your wish list is empty."` | empty-wishlist message (`TC-08`, `TC-13`, `TC-20`; possible outcome of `TC-21`) | confirmed 2026-12-09 over HTTP (Open question 3 answered) |
+| a freshly registered account per case — First Name "Qa", Last Name "Runner", e-mail `qa.runner.prac30.<random>.tcNN@example.com` (`<random>` = new random string per run, `NN` = case number), password `Qa!Runner2026x` (values from `TestRuns/PRAC-30/20261208-174905/plan.json`; the SpecFlow suite uses its own `qa.wishlist.<guid>@example.com` / `QaSpecflow#2026`) | the signed-in shopper in every case except `TC-09` and `TC-10` (guests) and `TC-20` (two accounts, see below); in `TC-21` the account is registered and logged out in the precondition, then logged in at steps 2–5 | none needed — register at `index.php?route=account/register` in the precondition (Open question 5 answered) |
+| guest (not signed in) session | preconditions for `TC-09`, `TC-10`, `TC-21` (`TC-21` then logs in to its own freshly registered account) | confirmed — SpecFlow run 2026-12-14 (Open question 1) |
+| two freshly registered accounts, A `qa.runner.prac30.<random>.tc20a@example.com` and B `qa.runner.prac30.<random>.tc20b@example.com`, both First Name "Qa", Last Name "Runner", password `Qa!Runner2026x` | data-isolation check (`TC-20`): A saves "iMac", B logs in at steps 2–5 | none needed — both registered in the precondition |
+| `index.php?route=account/logout` | logout route opened at step 1 of `TC-11` and `TC-20` | verified (CLAUDE.md "Useful routes") |
+| My Account > "Wish List" link (carries `customer_token`) | how `TC-11`, `TC-18`, `TC-20`, `TC-21` open the Wishlist page | **needs a live check** — CLAUDE.md names the token-carrying link `a[href*='route=account/wishlist'][href*='customer_token']` |
+| shopping cart page `index.php?route=checkout/cart`, an "iMac" line with quantity "1" | assertion after Add to Cart from the Wishlist (`TC-19`) | **needs a live check** — how the cart page shows the line and quantity |
+| product name "iMac" as a link in its Wishlist row, opening an address that contains `product_id=41` | navigation from the Wishlist (`TC-22`) | **needs a live check** — that the row's name is a link to the product page |
 
 Preconditions that say "on the Wishlist page" reach it through the confirmation's "Wish List (N)"
 link or My Account > "Wish List" — those links carry the session token. The header heart icon
@@ -44,6 +50,7 @@ logs a signed-in shopper out ([PRAC-111](https://your-domain.atlassian.net/brows
 | `TC-03` | List the products the shopper has saved on the Wishlist page | P1 |
 | `TC-09` | Tell a guest who clicks "Add to Wish List" on a product page to log in, and save nothing | P1 |
 | `TC-10` | Send a guest who opens the Wishlist page to the login page | P1 |
+| `TC-17` | Keep the other saved products listed when one of several is removed (not in Jira yet) | P1 |
 | `TC-02` | Add a product to the wishlist from the product detail page and see a confirmation | P2 |
 | `TC-04` | Add a saved product to the cart from the Wishlist page | P2 |
 | `TC-05` | Remove a saved product from the Wishlist page | P2 |
@@ -54,6 +61,11 @@ logs a signed-in shopper out ([PRAC-111](https://your-domain.atlassian.net/brows
 | `TC-14` | Increase the header Wishlist count by one when adding a product from a product listing page (not in Jira yet) | P2 |
 | `TC-15` | Increase the header Wishlist count by one when adding a product from the product detail page (not in Jira yet) | P2 |
 | `TC-16` | Keep the header Wishlist count unchanged when the same product is added a second time (not in Jira yet) | P2 |
+| `TC-18` | List every product the shopper has saved on the Wishlist page (not in Jira yet) | P2 |
+| `TC-19` | Put a saved product in the shopping cart when "Add to Cart" is clicked on the Wishlist page (not in Jira yet) | P2 |
+| `TC-20` | Keep one account's saved products out of another account's wishlist (not in Jira yet) | P2 |
+| `TC-21` | Record what a guest's "Add to Wish List" click leaves in the wishlist after logging in (not in Jira yet) | P2 |
+| `TC-22` | Open a saved product's page from its Wishlist row (not in Jira yet) | P2 |
 | `TC-12` | Keep the wishlist contents after refreshing the page | P3 |
 | `TC-13` | Return the wishlist to the empty state when the last saved product is removed | P3 |
 
@@ -266,7 +278,7 @@ list. (Live behaviour; the team still has to confirm it is the intended `AC-03` 
 
 **Steps:**
 
-1. Log out
+1. Open `index.php?route=account/logout`
 2. Log back in with the same e-mail address (`qa.runner.prac30.<random>.tc11@example.com`) and password "Qa!Runner2026x"
 3. Click "Wish List" on the My Account page
 
@@ -377,6 +389,146 @@ The header Wishlist count stays at 1 — see Open question 4 for the format.
 
 ---
 
+### TC-17 — Keep the other saved products listed when one of several is removed
+
+*Not in Jira yet — added by the coverage audit on 2026-12-16.*
+
+*Known bug: "Remove" currently logs the shopper out and breaks the list ([PRAC-112](https://your-domain.atlassian.net/browse/PRAC-112)); check a failure here against that bug first.*
+
+| | |
+|---|---|
+| **ID** | TC-17 |
+| **Feature** | Wishlist |
+| **Summary** | Keep the other saved products listed when one of several is removed |
+| **Preconditions** | Shopper is signed in to a freshly registered account (see Test data), has added "iMac" and then "MacBook" to the wishlist from their product pages, and is on the Wishlist page with both "iMac" and "MacBook" listed there |
+
+**Steps:**
+
+1. Click "Remove" on the "iMac" row of the Wishlist page
+
+**Expected Result:**
+
+"MacBook" still appears on the Wishlist page.
+
+---
+
+### TC-18 — List every product the shopper has saved on the Wishlist page
+
+*Not in Jira yet — added by the coverage audit on 2026-12-16.*
+
+| | |
+|---|---|
+| **ID** | TC-18 |
+| **Feature** | Wishlist |
+| **Summary** | List every product the shopper has saved on the Wishlist page |
+| **Preconditions** | Shopper is signed in to a freshly registered account (see Test data), has added "iMac" and then "MacBook" to the wishlist from their product pages, and is on the My Account page |
+
+**Steps:**
+
+1. Click "Wish List" on the My Account page
+
+**Expected Result:**
+
+Both "iMac" and "MacBook" are listed on the Wishlist page.
+
+---
+
+### TC-19 — Put a saved product in the shopping cart when "Add to Cart" is clicked on the Wishlist page
+
+*Not in Jira yet — added by the coverage audit on 2026-12-16.*
+
+| | |
+|---|---|
+| **ID** | TC-19 |
+| **Feature** | Wishlist |
+| **Summary** | Put a saved product in the shopping cart when "Add to Cart" is clicked on the Wishlist page |
+| **Preconditions** | Shopper is signed in to a freshly registered account (see Test data), so the cart is empty, has added "iMac" to the wishlist from its product page, and is on the Wishlist page with "iMac" listed there |
+
+**Steps:**
+
+1. Click "Add to Cart" next to "iMac" on the Wishlist page
+2. Open the shopping cart page `index.php?route=checkout/cart`
+
+**Expected Result:**
+
+After step 2, the cart shows one "iMac" line with quantity "1".
+
+---
+
+### TC-20 — Keep one account's saved products out of another account's wishlist
+
+*Not in Jira yet — added by the coverage audit on 2026-12-16.*
+
+| | |
+|---|---|
+| **ID** | TC-20 |
+| **Feature** | Wishlist |
+| **Summary** | Keep one account's saved products out of another account's wishlist |
+| **Preconditions** | Two freshly registered accounts exist (see Test data): account B (`qa.runner.prac30.<random>.tc20b@example.com`) was registered first, has never added a product to the wishlist, and was logged out; the shopper is then signed in to account A (`qa.runner.prac30.<random>.tc20a@example.com`) and has added "iMac" to A's wishlist from its product page |
+
+**Steps:**
+
+1. Open `index.php?route=account/logout`
+2. Open the Login page `index.php?route=account/login`
+3. Enter account B's e-mail address (`qa.runner.prac30.<random>.tc20b@example.com`) in the "E-Mail Address" field
+4. Enter "Qa!Runner2026x" in the "Password" field
+5. Click the "Login" button
+6. Click "Wish List" on the My Account page
+
+**Expected Result:**
+
+After step 6, account B's Wishlist page shows "Your wish list is empty.".
+
+---
+
+### TC-21 — Record what a guest's "Add to Wish List" click leaves in the wishlist after logging in
+
+*Not in Jira yet — added by the coverage audit on 2026-12-16.*
+
+| | |
+|---|---|
+| **ID** | TC-21 |
+| **Feature** | Wishlist |
+| **Summary** | Record what a guest's "Add to Wish List" click leaves in the wishlist after logging in |
+| **Preconditions** | A freshly registered account (see Test data) exists and has never added a product to the wishlist; the shopper has logged out of it, is **not** signed in, and is viewing the "iMac" product page (`index.php?route=product/product&product_id=41`) |
+
+**Steps:**
+
+1. Click "Add to Wish List"
+2. Open the Login page `index.php?route=account/login`
+3. Enter that account's e-mail address (`qa.runner.prac30.<random>.tc21@example.com`) in the "E-Mail Address" field
+4. Enter "Qa!Runner2026x" in the "Password" field
+5. Click the "Login" button
+6. Click "Wish List" on the My Account page
+
+**Expected Result:**
+
+Pending Open question 1 - record: after step 6, whether "iMac" is listed on the Wishlist page or
+the page shows "Your wish list is empty.".
+
+---
+
+### TC-22 — Open a saved product's page from its Wishlist row
+
+*Not in Jira yet — added by the coverage audit on 2026-12-16.*
+
+| | |
+|---|---|
+| **ID** | TC-22 |
+| **Feature** | Wishlist |
+| **Summary** | Open a saved product's page from its Wishlist row |
+| **Preconditions** | Shopper is signed in to a freshly registered account (see Test data), has added "iMac" to the wishlist from its product page, and is on the Wishlist page with "iMac" listed there |
+
+**Steps:**
+
+1. Click the product name "iMac" in its Wishlist row
+
+**Expected Result:**
+
+The "iMac" product page opens (address contains `product_id=41`).
+
+---
+
 ## Traceability
 
 ```
@@ -396,10 +548,16 @@ TC-13 -> inferred (no AC) - boundary, P3
 TC-14 -> AC-01 - happy path (header count), P2  (not in Jira yet; Open question 4)
 TC-15 -> AC-01 - data variation (header count), P2  (not in Jira yet; Open question 4)
 TC-16 -> inferred (no AC) - negative/idempotence (header count), P2  (not in Jira yet; Open question 4)
+TC-17 -> AC-02 - boundary (remove one of many; PRAC-112), P1  (not in Jira yet)
+TC-18 -> AC-02 - data variation (several saved products), P2  (not in Jira yet; row contents - Open question 7)
+TC-19 -> AC-02 - happy path (add-to-cart result in the cart), P2  (not in Jira yet; Open question 6)
+TC-20 -> inferred (no AC) - security/data isolation between accounts, P2  (not in Jira yet)
+TC-21 -> AC-03 - negative (guest add, then log in), P2  (not in Jira yet; expected pending Open question 1)
+TC-22 -> inferred (story "so that I can find and buy them again") - navigation, P2  (not in Jira yet)
 ```
 
-Every acceptance criterion is covered by at least one P1 case. The seven `inferred` cases
-(`TC-06`, `TC-07`, `TC-08`, `TC-11`, `TC-12`, `TC-13`, `TC-16`) are not required by the story —
+Every acceptance criterion is covered by at least one P1 case. The nine `inferred` cases
+(`TC-06`, `TC-07`, `TC-08`, `TC-11`, `TC-12`, `TC-13`, `TC-16`, `TC-20`, `TC-22`) are not required by the story —
 raise them with the team, since they may be gaps in the acceptance criteria themselves rather
 than extra tests.
 
@@ -423,6 +581,9 @@ than extra tests.
    is sent to `route=account/login` (`TC-10` passed). `TC-09` and `TC-10` now assert this live
    behaviour. Still open: the team has to confirm it is the intended `AC-03` behaviour (not a guest
    wishlist).
+   *2026-12-16:* `TC-21` (guest clicks "Add to Wish List", then logs in) depends on this question:
+   should the product the guest tried to save be in the account's wishlist after login, or should
+   the wishlist stay empty? Its Expected Result is pending this answer and only records what happens.
 2. **Answered — the "remove from wishlist" control.** Originally: is it a text link, an
    icon-only button, or a column of checkboxes with a bulk "Remove" action?
    *Live site 2026-12-09:* each row of the Wishlist page has its own red "Remove" button
@@ -452,6 +613,15 @@ than extra tests.
    `TC-11`–`TC-16`), not only `TC-11`. No provisioned account is needed: the runs register a fresh
    made-up `@example.com` account per case in the precondition (runner run executed 2026-12-08,
    e.g. `qa.runner.prac30.<rnd>.tcNN@example.com`). The preconditions and Test data now say so.
+6. **Does a product stay in the wishlist after "Add to Cart" from the Wishlist page?** `AC-02`
+   offers an add-to-cart option but does not say whether the product then leaves the wishlist
+   (moved) or stays there (copied). `TC-04` and `TC-19` check only the confirmation and the cart,
+   not the wishlist afterwards. Once the team decides, add a case that checks the Wishlist page
+   after "Add to Cart". *(Raised by the coverage audit, 2026-12-16.)*
+7. **What must a Wishlist row show?** `AC-02` says the saved products are listed but not which
+   details each row carries (name, price, stock status, image). `TC-03`, `TC-18` and the other
+   cases check only the product name. Confirm the required row contents so they can be tested.
+   *(Raised by the coverage audit, 2026-12-16.)*
 
 ## Revision 2026-12-09
 
@@ -519,3 +689,31 @@ File-level changes:
 - `TC-03`, `TC-08`, `TC-10` — "Open the Wishlist page" now names the route: the heart icon ("Wish List") in the header — what the runs did (`plan.json`) and what PRAC-111 concerns.
 - `TC-01`, `TC-14` — precondition names the listing page used by the runs, `index.php?route=product/category&path=18` (from `plan.json`).
 - Test data: added the header heart icon row; the five confirmation/guest messages and `route=account/login`, each with its source (SpecFlow run 2026-12-14; the iMac add-to-wishlist text is only partly confirmed — the run asserted "You have added iMac to your wish list"); the account row now gives the exact password `Qa!Runner2026x` and the generated address pattern `qa.runner.prac30.<random>.tcNN@example.com` (verified in `plan.json`); the iMac row names the category URL.
+
+## Revision 2026-12-16
+
+Source: coverage audit (story-coverage-reviewer), 2026-12-16. No TC id was renumbered or
+deleted; existing cases are unchanged.
+
+Cases added (not yet automated in `wishlist.feature` and not yet published to Jira):
+
+- `TC-17` (P1, `AC-02`) — remove "iMac" when "MacBook" is also saved; "MacBook" must stay listed. `TC-05` uses a single item, and PRAC-112 says Remove breaks the list.
+- `TC-18` (P2, `AC-02`) — two saved products, both listed (opened from My Account > "Wish List").
+- `TC-19` (P2, `AC-02`) — "Add to Cart" from the Wishlist puts one "iMac" (quantity "1") in the cart; `TC-04` checks only the confirmation.
+- `TC-20` (P2, inferred) — data isolation: account B's wishlist does not show account A's "iMac". The audit proposed `qa.wishlist.a.<random>@example.com` / `qa.wishlist.b.<random>@example.com`; the case uses this file's account pattern (`...tc20a` / `...tc20b`) instead.
+- `TC-21` (P2, `AC-03`) — guest clicks "Add to Wish List", then logs in; expected result pending Open question 1 (guest wishlist).
+- `TC-22` (P2, inferred from the story's "so that") — clicking the product name in a Wishlist row opens the product page (`product_id=41`).
+
+New open questions: 6 (does a product stay in the wishlist after "Add to Cart"), 7 (what a Wishlist row must show).
+
+Skipped / narrowed:
+
+- The audit's `TC-22` said "click its name or image". Only the name is checked (one thing per case); clicking the image can be added as its own case if the team wants it, after Open question 7 settles whether a row shows an image.
+- No proposed case was dropped as a duplicate.
+
+Review fixes:
+
+- Test-case-reviewer, 2026-12-16: `TC-18` precondition now ends on the My Account page; `TC-20` registers both accounts in the precondition (B first, then logged out) and switches to B in one-action steps (open Login page, e-mail, password, Login) that end on My Account, so "After step 6"; `TC-21` step 2 split the same way (opens `index.php?route=account/login`), "After step 6"; `TC-17` notes PRAC-112; Open question 1 has a dated note for `TC-21`; Test data "Used as" lists updated (iMac/MacBook/guest toasts, login route, account rows) and a Login-form row added (source: PRAC-29 `TC-01`). Re-review fixes (2026-12-16): `TC-11` and `TC-20` step 1 "Log out" now opens `index.php?route=account/logout`, with a Test data row for that route; this list now has its own "Review fixes:" lead-in so it is not read as part of "Skipped / narrowed"; the My Account > "Wish List" row keeps "needs a live check", since the repo does not show that this link is the token-carrying one CLAUDE.md names. No case added, removed or renumbered.
+
+File-level changes: header case count, Index, Traceability (and the list of `inferred` cases)
+and Test data updated for `TC-17`–`TC-22`; new Test data rows are marked "needs a live check".

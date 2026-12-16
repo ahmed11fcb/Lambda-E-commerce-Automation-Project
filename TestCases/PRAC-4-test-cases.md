@@ -8,7 +8,7 @@
 | Feature | Product Reviews |
 | Epic | [PRAC-23](https://your-domain.atlassian.net/browse/PRAC-23) — Product Detail & Reviews |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
-| Cases | 16 (3 from AC, 10 added, 3 split on 2026-12-14 — `TC-14`, `TC-15`, `TC-16` not in Jira yet) |
+| Cases | 26 (18 from AC, 8 inferred) — `TC-14` to `TC-26` not in Jira yet |
 | Published to Jira | 2026-09-11 — sub-tasks PRAC-53 … PRAC-65 (revised 2026-12-09, see Revision) |
 
 > As a verified or returning customer, I want to write a text review and give a 1-to-5 star
@@ -33,7 +33,7 @@
 | `Apple Cinema 30"` — **product_id=89** (`index.php?route=product/product&product_id=89`) | the product under test; the same product PRAC-3 uses, so one page object covers both | verified 2026-09-11 |
 | `Write a review` | heading of the review form (`#form-review`), inside the "Reviews" tab; the "Write a review" link beside the review count opens that tab | verified 2026-12-09 |
 | `CONTINUE` | the label of the form's submit button (`#button-review`, markup "Continue") | verified 2026-12-09 — matches AC-01 |
-| `QA Bot` | the Name value for every valid case (6 characters, inside the 3–25 rule) | verified |
+| `QA Bot` | the Name value (6 characters, inside the 3–25 rule) in `TC-01` to `TC-07`, `TC-09` to `TC-11`, `TC-14`, `TC-15` and `TC-17` to `TC-22`; `TC-24`, `TC-25` and `TC-26` use their own Name values below, and `TC-08`, `TC-13` and `TC-23` enter no Name | verified |
 | `Automated test review. Please ignore this entry.` | the standard valid review text (48 characters) | verified — accepted |
 | `Automated QA test review.` | review text of **exactly 25 characters**, the lower boundary | verified — accepted |
 | `Automated QA test review` | review text of **exactly 24 characters**, one below the boundary | verified — rejected |
@@ -48,6 +48,15 @@
 | `Warning: Please select a review rating!` | exact missing-rating error text | verified 2026-09-11 — on 2026-12-09 no message is shown at all (PRAC-102) |
 | `Review Name must be between 3 and 25 characters!` | exact name-length error text, shown beneath the "Your Name" field | verified 2026-12-09 — this rule is not in any AC |
 | `Be the first to write a review for this product.` | the Reviews list text, which does not change after a submission | verified 2026-12-09 |
+| 25 spaces (`"                         "`) | review text made only of whitespace, 25 characters long (`TC-17`) | needs a live check — expected result pending Open question 10 |
+| empty review text (`""`) | the "Your Review" field left empty (`TC-18`) | needs a live check |
+| `qa.review.<random>@example.com`, First Name `QA`, Last Name `Reviewer`, password `QaReview#2026` | a fresh account registered at `index.php?route=account/register` for the signed-in case (`TC-20`); `<random>` is a new GUID per run | needs a live check |
+| `Automated QA tést review.` | 25-character review text containing one multibyte character (`é`, 2 bytes in UTF-8, so 26 bytes) (`TC-21`) | needs a live check |
+| the 1000-character text above with its first `e` replaced by `é` (it starts `Automatéd test review. Automated test review. …`) | 1000 characters, 1001 bytes in UTF-8 (`TC-22`) | needs a live check |
+| `QAB` | 3-character Name, the lower Name limit (`TC-24`) | needs a live check |
+| `QA Bot Automated Name 25c` | 25-character Name, the upper Name limit (`TC-25`): "QA" 2 + space 1 + "Bot" 3 + space 1 + "Automated" 9 + space 1 + "Name" 4 + space 1 + "25c" 3 = 25 | needs a live check |
+| `<b>QA</b> Bot` (13 characters) | Name containing HTML markup, read back from the "Your Name" field after submitting (`TC-26`) | needs a live check |
+| `<i>Automated test review</i> please ignore.` (43 characters) | review text entered alongside the HTML Name so the form can be submitted (`TC-26`); not read back, because the field is cleared after a submission | needs a live check |
 
 ## Index
 
@@ -66,9 +75,19 @@
 | TC-14 | not in Jira yet | A 3-star rating is accepted | P2 |
 | TC-15 | not in Jira yet | A 5-star rating is accepted | P2 |
 | TC-11 | [PRAC-63](https://your-domain.atlassian.net/browse/PRAC-63) | A successful submission clears the name, review text and star rating | P2 |
+| TC-17 | not in Jira yet | Submit a review text of 25 spaces | P2 |
+| TC-18 | not in Jira yet | Reject an empty review text with the length warning | P2 |
+| TC-19 | not in Jira yet | Correct a too-short review text and resubmit it successfully | P2 |
+| TC-20 | not in Jira yet | Submit a review while signed in to a customer account | P2 |
+| TC-21 | not in Jira yet | Accept a 25-character review text containing a multibyte character | P2 |
+| TC-22 | not in Jira yet | Accept a 1000-character review text containing a multibyte character | P2 |
 | TC-12 | [PRAC-64](https://your-domain.atlassian.net/browse/PRAC-64) | A 2-character Name is rejected with the name length warning | P3 |
 | TC-16 | not in Jira yet | A 26-character Name is rejected with the name length warning | P3 |
 | TC-13 | [PRAC-65](https://your-domain.atlassian.net/browse/PRAC-65) | The missing-rating warning masks the review-text warning when both are invalid | P3 |
+| TC-23 | not in Jira yet | Select a star rating using only the keyboard (manual-only) | P3 |
+| TC-24 | not in Jira yet | Accept a 3-character Name | P3 |
+| TC-25 | not in Jira yet | Accept a 25-character Name | P3 |
+| TC-26 | not in Jira yet | Show HTML markup typed into the Name as plain text after submitting, not rendered (pending Open question 7) | P3 |
 
 ---
 
@@ -489,6 +508,283 @@ the "Your Name" field.
 
 ---
 
+### TC-17 — Submit a review text of 25 spaces
+
+| | |
+|---|---|
+| **ID** | TC-17 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Submit a review text of 25 spaces |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QA Bot" in the "Your Name" field
+2. Enter 25 space characters, and nothing else, in the "Your Review" field
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+
+**Expected Result:**
+
+Pending Open question 10 - record: whether the red validation message "Review Text must be
+between 25 and 1000 characters!" appears beneath the "Your Review" field, or the success
+notification "Thank you for your review. It has been submitted to the webmaster for approval."
+appears instead.
+
+---
+
+### TC-18 — Reject an empty review text with the length warning
+
+| | |
+|---|---|
+| **ID** | TC-18 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Reject an empty review text with the length warning |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QA Bot" in the "Your Name" field
+2. Leave the "Your Review" field empty
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+
+**Expected Result:**
+
+1. The red validation message "Review Text must be between 25 and 1000 characters!" appears
+   directly beneath the "Your Review" field
+2. No success message is shown — the review is not submitted
+
+---
+
+### TC-19 — Correct a too-short review text and resubmit it successfully
+
+| | |
+|---|---|
+| **ID** | TC-19 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Correct a too-short review text and resubmit it successfully |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QA Bot" in the "Your Name" field
+2. Enter "Automated QA test review" — 24 characters — in the "Your Review" field
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+5. Type "." at the end of the "Your Review" field so it reads "Automated QA test review." — 25 characters
+6. Click the "CONTINUE" button
+
+**Expected Result:**
+
+1. After step 4, the red validation message "Review Text must be between 25 and 1000 characters!"
+   appears beneath the "Your Review" field (the starting point for this check)
+2. After step 6, the validation message is no longer shown and the notification "Thank you for your
+   review. It has been submitted to the webmaster for approval." appears
+
+---
+
+### TC-20 — Submit a review while signed in to a customer account
+
+| | |
+|---|---|
+| **ID** | TC-20 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Submit a review while signed in to a customer account |
+| **Preconditions** | A fresh account was registered at `index.php?route=account/register` with First Name "QA", Last Name "Reviewer", E-Mail `qa.review.<random>@example.com` (new random value per run) and password "QaReview#2026", and the customer is signed in to it; the customer is on the `Apple Cinema 30"` product page (product_id=89) and has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Clear the "Your Name" field
+2. Enter "QA Bot" in the "Your Name" field
+3. Enter "Automated test review. Please ignore this entry." in the "Your Review" field
+4. Select the 5-star rating
+5. Click the "CONTINUE" button
+
+**Expected Result:**
+
+The green notification "Thank you for your review. It has been submitted to the webmaster for
+approval." appears at the top right of the page — a signed-in (returning) customer can submit a
+review, as `AC-01` describes. (Whether anonymous visitors should also be allowed is Open question 8.)
+
+---
+
+### TC-21 — Accept a 25-character review text containing a multibyte character
+
+| | |
+|---|---|
+| **ID** | TC-21 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Accept a 25-character review text containing a multibyte character |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QA Bot" in the "Your Name" field
+2. Enter "Automated QA tést review." — exactly 25 characters, one of them "é" — in the "Your Review" field
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+
+**Expected Result:**
+
+The success notification "Thank you for your review. It has been submitted to the webmaster for
+approval." is shown — `AC-02` limits the text in characters, so "é" counts as one character, not
+as its two UTF-8 bytes.
+
+---
+
+### TC-22 — Accept a 1000-character review text containing a multibyte character
+
+| | |
+|---|---|
+| **ID** | TC-22 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Accept a 1000-character review text containing a multibyte character |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QA Bot" in the "Your Name" field
+2. Enter the 1000-character review text built by repeating "Automated test review. " and
+   trimming to length, with its first "e" replaced by "é" so it starts "Automatéd test review. "
+   (see Test data), in the "Your Review" field
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+
+**Expected Result:**
+
+The success notification "Thank you for your review. It has been submitted to the webmaster for
+approval." is shown — the text is 1000 characters (1001 bytes), inside `AC-02`'s inclusive limit.
+
+---
+
+### TC-23 — Select a star rating using only the keyboard (manual-only)
+
+| | |
+|---|---|
+| **ID** | TC-23 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Select a star rating using only the keyboard (manual-only) |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link), with no star rating selected |
+
+**Steps:**
+
+1. Click in the "Your Name" field (from here on, use only the keyboard)
+2. Press Tab until the focus reaches the star rating controls
+3. Press the Right Arrow key until the focus is on the 4-star rating control
+4. Press Space
+5. Read the star rating controls
+
+**Expected Result:**
+
+Pending Open question 12 — the story does not ask for keyboard-only use, so whether this is in
+scope (and which keys should work) is not agreed. If the team confirms it is in scope:
+
+1. After step 2, the focus visibly lands on the star rating controls
+2. After step 5, the 4-star rating is shown as selected
+
+Manual-only: the rating radios are hidden with `display: none` and painted by their labels (see
+Notes from automating), so automation clicks the labels and cannot judge whether the controls
+are reachable and visibly focused from the keyboard. Nothing is submitted, so this case writes no
+review.
+
+---
+
+### TC-24 — Accept a 3-character Name
+
+| | |
+|---|---|
+| **ID** | TC-24 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Accept a 3-character Name |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QAB" — 3 characters — in the "Your Name" field
+2. Enter "Automated test review. Please ignore this entry." in the "Your Review" field
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+
+**Expected Result:**
+
+The success notification "Thank you for your review. It has been submitted to the webmaster for
+approval." is shown — 3 is the inclusive lower limit the store's own message states ("between 3
+and 25 characters"); the rule itself is in no AC (Open question 9).
+
+---
+
+### TC-25 — Accept a 25-character Name
+
+| | |
+|---|---|
+| **ID** | TC-25 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Accept a 25-character Name |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter "QA Bot Automated Name 25c" — 25 characters — in the "Your Name" field
+2. Enter "Automated test review. Please ignore this entry." in the "Your Review" field
+3. Select the 5-star rating
+4. Click the "CONTINUE" button
+
+**Expected Result:**
+
+The success notification "Thank you for your review. It has been submitted to the webmaster for
+approval." is shown — 25 is the inclusive upper limit the store's own message states; the rule
+itself is in no AC (Open question 9).
+
+---
+
+### TC-26 — Show HTML markup typed into the Name as plain text after submitting, not rendered (pending Open question 7)
+
+| | |
+|---|---|
+| **ID** | TC-26 |
+| **Jira** | not in Jira yet (added 2026-12-16) |
+| **Feature** | Product Reviews |
+| **Summary** | Show HTML markup typed into the Name as plain text after submitting, not rendered (pending Open question 7) |
+| **Preconditions** | Customer is on the `Apple Cinema 30"` product page (product_id=89), has opened the "Write a review" form in the "Reviews" tab (via the "Write a review" link) |
+
+**Steps:**
+
+1. Enter `"<b>QA</b> Bot"` in the "Your Name" field
+2. Enter `"<i>Automated test review</i> please ignore."` in the "Your Review" field
+3. Select the 3-star rating
+4. Click the "CONTINUE" button
+5. Read the "Your Name" field in the "Write a review" form
+
+**Expected Result:**
+
+Pending Open question 7 — this case reads the Name back from the "Your Name" field after a
+successful submission, so it relies on the field keeping its value. That is what the live store
+did on 2026-12-09, but `TC-11` expects the field to be cleared, and which behaviour is intended is
+not agreed. If the team decides the field keeps its value:
+
+1. After step 5, the "Your Name" field shows the literal characters `"<b>QA</b> Bot"` — the tags are
+   shown as typed, not applied as bold text, and not stripped.
+
+If the team decides the field is cleared, there is nothing left to read back and this case must
+be redesigned; no other read-back point is assumed here.
+
+The "Your Name" field is the only place the input can be shown back: the success notification
+does not echo the input, the "Your Review" field is cleared, and the review itself is held for moderation (`TC-04`). How the
+stored review renders once approved cannot be checked without the store's admin console and is
+out of scope here.
+
+---
+
 ## Traceability
 
 ```
@@ -508,14 +804,27 @@ TC-11 -> AC-01 - state (form reset after success), P2
 TC-12 -> inferred (no AC) - boundary (2 characters), P3
 TC-16 -> inferred (no AC) - boundary (26 characters; split from TC-12 2026-12-14), P3
 TC-13 -> inferred (no AC) - error precedence, P3
+TC-17 -> AC-02 - edge (whitespace-only text; pending Open question 10; added 2026-12-16), P2
+TC-18 -> AC-02 - negative (empty review text; added 2026-12-16), P2
+TC-19 -> AC-02 - state / usability (error clears after correcting and resubmitting; added 2026-12-16), P2
+TC-20 -> AC-01 - role (signed-in returning customer; added 2026-12-16), P2
+TC-21 -> AC-02 - boundary (25 characters with a multibyte character; added 2026-12-16), P2
+TC-22 -> AC-02 - boundary (1000 characters with a multibyte character; added 2026-12-16), P2
+TC-23 -> inferred (no AC) - non-functional, accessibility, manual-only (pending Open question 12; added 2026-12-16), P3
+TC-24 -> inferred (no AC) - boundary (3-character Name, inside; added 2026-12-16), P3
+TC-25 -> inferred (no AC) - boundary (25-character Name, inside; added 2026-12-16), P3
+TC-26 -> inferred (no AC) - non-functional, security (HTML in the Name not rendered; pending Open question 7; added 2026-12-16), P3
 ```
 
-Every acceptance criterion is covered by at least one P1 case. TC-08, TC-12, TC-16 and TC-13 have no
-AC behind them — the Name field's 3-to-25 character rule and the single-alert precedence are
-real, verified behaviours the story never describes, so raise them with the team as gaps in
-the acceptance criteria rather than assuming they are in scope.
+Every acceptance criterion is covered by at least one P1 case. TC-08, TC-12, TC-16, TC-13 and
+TC-23 to TC-26 have no AC behind them. The Name field's 3-to-25 character rule (TC-08, TC-12,
+TC-16, TC-24, TC-25) and the single-alert precedence (TC-13) are real, verified behaviours the
+story never describes; keyboard-only rating selection (TC-23) and HTML markup in the Name
+(TC-26) are inferred non-functional checks. Raise them with the team as gaps in the acceptance
+criteria rather than assuming they are in scope.
 
-No case here is manual-only. Reviewer moderation — an admin approving a pending review so it
+`TC-23` is the only manual-only case (keyboard-only rating selection; see its note). The story
+does not ask for keyboard-only use, so `TC-23` is pending Open question 12. Reviewer moderation — an admin approving a pending review so it
 becomes publicly visible — is out of this story's scope and would need the store's admin
 console, so it is deliberately not covered.
 
@@ -581,6 +890,31 @@ notes); question 3 still needs a decision for the rating message.
    its value.** Review text and rating are cleared, but the name stays (the page script only
    resets the text and the radios). No AC requires a reset, so this may be intended. `TC-11`
    still expects all three fields to be cleared and is left unchanged until the team decides.
+   `TC-26` (added 2026-12-16) reads its HTML Name back from that field after submitting, so it
+   relies on the field keeping its value and is pending this decision too.
+8. *(open — raised 2026-12-16)* **Who may write a review?** The story says "a verified or
+   returning customer", but the form is shown to anonymous visitors and accepts their reviews
+   (see Defects to raise separately, item 2). Should anonymous visitors be blocked, should only
+   signed-in customers be allowed, and does "verified" mean a customer who bought the product?
+   `TC-20` covers a signed-in customer; no case asserts that an anonymous visitor is refused
+   until this is decided.
+9. *(open — raised 2026-12-16)* **The Name field is not in any AC.** The live store requires a
+   Name of 3 to 25 characters ("Review Name must be between 3 and 25 characters!"), but no
+   acceptance criterion mentions the field, that it is required, or its limits. Should the AC
+   be extended to state the rule? `TC-08`, `TC-12`, `TC-16`, `TC-24` and `TC-25` test it as
+   inferred behaviour meanwhile.
+10. *(open — raised 2026-12-16)* **Does whitespace count toward the 25 characters?** `AC-02`
+    counts characters but does not say whether leading/trailing or whitespace-only text counts.
+    Should a review of 25 spaces be accepted or rejected with "Review Text must be between 25
+    and 1000 characters!"? `TC-17` records what the store does until this is decided.
+11. *(open — raised 2026-12-16)* **May one customer review the same product more than once?**
+    No AC says. The form currently accepts repeated submissions (Defects to raise separately,
+    item 2). No case was written for this until the team decides the expected behaviour.
+12. *(open — raised 2026-12-16)* **Is keyboard-only use of the review form in scope?** The story
+    and its ACs say nothing about keyboard access, and the rating radios are hidden
+    (`display: none`) and painted by their labels, so they may not be reachable with Tab at all.
+    Should a customer be able to pick a star rating with the keyboard alone, and with which keys
+    (Tab, arrow keys, Space)? `TC-23` is kept as inferred and pending this decision.
 
 ## Notes from verifying these cases
 
@@ -611,11 +945,13 @@ notes); question 3 still needs a decision for the rating message.
 - **The review list is in an inactive tab pane.** Selenium reads no text from a hidden
   element, so `GetReviewListText` opens the "Reviews" tab before reading — which is also what
   the tester in TC-04 does.
-- **Every accepted scenario writes a real review to the shared store.** Eight of the sixteen
-  cases submit successfully (`TC-01`, `TC-04`, `TC-05`, `TC-06`, `TC-10`, `TC-11`, `TC-14` and
-  `TC-15`), so one full run leaves eight reviews in the webmaster's moderation queue. That is
-  the main reason the ratings are covered by three cases — `TC-10` (1 star), `TC-14` (3 stars)
-  and `TC-15` (5 stars) — rather than all five.
+- **Every accepted scenario writes a real review to the shared store.** Of `TC-01` to `TC-16`
+  (the cases written before 2026-12-16), eight submit successfully (`TC-01`, `TC-04`, `TC-05`,
+  `TC-06`, `TC-10`, `TC-11`, `TC-14` and `TC-15`), so one run of them leaves eight reviews in the
+  webmaster's moderation queue. That is the main reason the ratings are covered by three cases —
+  `TC-10` (1 star), `TC-14` (3 stars) and `TC-15` (5 stars) — rather than all five. The cases
+  added on 2026-12-16 are not automated yet; once they are, `TC-19` to `TC-22` and `TC-24` to
+  `TC-26` (and `TC-17`, depending on Open question 10) each add one more review to the queue.
 - **The scenarios have not been run.** `dotnet build` regenerates the Gherkin and compiles the
   bindings, but it cannot tell an unbound step from a bound one. Each of the 24 distinct step
   lines was checked against the binding set and resolves to exactly one definition; that is
@@ -694,3 +1030,46 @@ Added (not in Jira yet):
 - `TC-16` — A 26-character Name is rejected with the name length warning (P3, inferred).
 
 Needs a live check: none — every input and result above comes from the 2026-12-08 / 2026-12-09 runs.
+
+## Revision 2026-12-16
+
+Source: coverage audit (story-coverage-reviewer), 2026-12-16. No live run; no existing case was
+renumbered or changed.
+
+Added (not in Jira yet, not yet automated — no SpecFlow scenario exists for any of them):
+
+- `TC-17` — Submit a review text of 25 spaces (P2, `AC-02`, edge; expected result pending Open question 10).
+- `TC-18` — Reject an empty review text with the length warning (P2, `AC-02`, negative).
+- `TC-19` — Correct a too-short review text and resubmit it successfully (P2, `AC-02`, state / usability).
+- `TC-20` — Submit a review while signed in to a customer account (P2, `AC-01`, role).
+- `TC-21` — Accept a 25-character review text containing a multibyte character (P2, `AC-02`, boundary).
+- `TC-22` — Accept a 1000-character review text containing a multibyte character (P2, `AC-02`, boundary). The audit's multibyte item was split in two, one value per case.
+- `TC-23` — Select a star rating using only the keyboard (P3, inferred, accessibility, manual-only).
+- `TC-24` — Accept a 3-character Name (P3, inferred, boundary).
+- `TC-25` — Accept a 25-character Name (P3, inferred, boundary). The audit's Name-boundary item was split in two, one value per case.
+- `TC-26` — Show HTML markup in the Name and review text as plain text, not rendered (P3, inferred, security). (superseded by Review fixes below)
+
+New open questions: 8 (who may review: "verified or returning customer" vs the anonymous form),
+9 (Name field required and its 3-25 limit are in no AC), 10 (whether whitespace counts toward the
+25 characters), 11 (whether one customer may review the same product more than once), 12 (whether
+keyboard-only use of the review form is in scope).
+
+Other changes:
+
+- Test data — new values for `TC-17` to `TC-26`, all marked "needs a live check".
+- Index, Traceability and header case count (16 → 26) updated.
+- Traceability note — "No case here is manual-only" replaced: `TC-23` is manual-only.
+- Review fixes (test-case-reviewer, 2026-12-16): header count restated as "26 (18 from AC, 8 inferred)"; `TC-20` step 1 split into "Clear" and "Enter" (now 5 steps); `TC-23` steps split into one action each with exact keys, and the case marked pending new Open question 12 (keyboard-only use is not in the story; still inferred); `TC-26` now reads back one place only, the "Your Name" field (summary narrowed to the Name, "no browser dialog" dropped, test-data row split); "Notes from automating" no longer says "Eight of the sixteen cases" and now counts the 2026-12-16 cases (including `TC-20`), which supersedes the "Not updated" note below. Re-review fixes (2026-12-16): `TC-26` marked pending Open question 7 (it reads the Name back from a field `TC-11` expects to be cleared) in its summary, expected result, Index and Traceability, and Open question 7 now names it; Traceability note now lists `TC-23` to `TC-26` among the cases with no AC; `TC-23` Index summary made identical to its case summary; `QA Bot` test-data row now names the cases that use it; "New open questions" now lists 8 to 12; the superseded "Not updated" note struck through.
+
+Skipped: no case was written for Open question 11 (repeat reviews) or for refusing an anonymous
+visitor (Open question 8), because the expected behaviour cannot be specified until the team
+answers. No audit item duplicated an existing case.
+
+~~Not updated: "Notes from automating" still describes the 16 automated-era cases; the new cases add
+more accepted submissions (`TC-19` to `TC-22`, `TC-24` to `TC-26`, and `TC-17` depending on Open
+question 10), each of which writes a review to the shared store's moderation queue.~~ (superseded
+by Review fixes above: "Notes from automating" now counts these cases.)
+
+Recommendation (no change made): `TC-15` (5 stars) has no SpecFlow scenario — the `TC-10` / `TC-14`
+outline covers ratings 1 and 3 only — and duplicates `TC-01`. Retire `TC-15`, or add the `@TC-15`
+tag to the scenario that covers 5 stars (`TC-01`'s), so the ids stay in sync.
