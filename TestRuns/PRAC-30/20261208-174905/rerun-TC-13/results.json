@@ -1,0 +1,54 @@
+{
+  "story": "PRAC-30",
+  "source": "TestCases/PRAC-30-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T11:20:20.7575271+02:00",
+  "finished": "2026-12-09T11:20:53.1325088+02:00",
+  "cases": [
+    {
+      "id": "TC-13",
+      "title": "Removing the last saved product returns the wishlist to the empty state",
+      "verdict": "Failed",
+      "durationSeconds": 32.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \u0022iMac\u0022 is the only product listed there",
+          "status": "done",
+          "screenshot": "TC-13/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Use the remove option next to \u0022iMac\u0022 on the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-13/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "My Wishlist",
+          "expected": "The Wishlist page shows the empty-wishlist message from TC-08.",
+          "actual": "My Wishlist",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content #wishlist",
+          "value": "Your wish list is empty.",
+          "expected": "The Wishlist page shows the empty-wishlist message from TC-08.",
+          "actual": "Home Special HOT Blog Mega Menu AddOns FEATURED",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-13/final.png",
+      "video": "TC-13/recording.avi",
+      "consoleLog": "TC-13/console.log",
+      "networkLog": "TC-13/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    }
+  ]
+}

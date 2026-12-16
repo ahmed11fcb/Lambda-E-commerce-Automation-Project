@@ -1,0 +1,176 @@
+{
+  "story": "PRAC-1",
+  "source": "TestCases/PRAC-1-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  // Header search box = form.pg-search input[name="search"]; results-page tiles = .product-thumb h4.title a (SearchResultsPage.cs)
+  // "8" = number of iMac tiles observed for TC-01 (inspect 2026-12-08); used where a case says "same results as TC-01"
+  "cases": [
+    { "id": "TC-01", "jira": "PRAC-5", "title": "Search by keyword returns matching products",
+      "steps": [
+        { "text": "Enter \"iMac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" } ] },
+        { "text": "Leave the category dropdown on \"All Categories\"", "actions": [] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "route=product/search", "expected": "1. The search results page opens" },
+        { "check": "textEquals", "target": { "css": "h1" }, "value": "Search - iMac", "expected": "2. The page heading reads \"Search - iMac\"" },
+        { "check": "countAtLeast", "target": { "css": ".product-thumb h4.title a" }, "value": "1", "expected": "3. Every product tile shown has \"iMac\" in its name (at least one tile)" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "iMac", "expected": "3. Every product tile shown has \"iMac\" in its name" }
+      ] },
+    { "id": "TC-02", "jira": "PRAC-6", "title": "Search by keyword with a category returns only products in that category",
+      "steps": [
+        { "text": "Open the \"All Categories\" dropdown", "actions": [ { "action": "click", "target": { "css": "button.pg-cat-btn" } }, { "action": "wait", "value": "1000" } ] },
+        { "text": "Select \"Laptops & Notebooks\"", "actions": [ { "action": "click", "target": { "xpath": "//div[contains(@class,'pg-search-cat')]//a[normalize-space(.)='Laptops & Notebooks']" } } ] },
+        { "text": "Enter \"MacBook\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "MacBook" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "route=product/search", "expected": "1. The search results page opens" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "MacBook", "expected": "2. Every product shown has \"MacBook\" in its name" },
+        { "check": "urlContains", "value": "category_id=", "expected": "2./3. Results are restricted to \"Laptops & Notebooks\" (category filter applied)" }
+      ] },
+    { "id": "TC-03", "jira": "PRAC-7", "title": "Search with a keyword matching no products shows the empty-state message",
+      "steps": [
+        { "text": "Enter \"zzznonexistentproduct123\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "zzznonexistentproduct123" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "There is no product that matches the search criteria.", "expected": "1. The results page shows \"There is no product that matches the search criteria.\"" },
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "0", "expected": "2. No product tiles are displayed" }
+      ] },
+    { "id": "TC-04", "jira": "PRAC-8", "title": "Empty search submission prompts the user to enter search criteria",
+      "steps": [
+        { "text": "Leave the header search box empty", "actions": [] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "route=product/search", "expected": "1. The search results page loads" },
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "0", "expected": "3. The full product catalogue is not listed" }
+      ] },
+    { "id": "TC-05", "jira": "PRAC-9", "title": "Empty results page offers the option to search in subcategories",
+      "steps": [
+        { "text": "Precondition: User has run a search that returned no products (TC-03)", "actions": [
+          { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "zzznonexistentproduct123" },
+          { "action": "click", "target": { "css": "button.pg-search-btn" } } ] },
+        { "text": "Read the empty-results area of the search results page", "actions": [ { "action": "scroll", "target": { "css": "#content h2" } } ] },
+        { "text": "Locate the option to search in subcategories", "actions": [ { "action": "waitFor", "target": { "css": "#input-sub-category" } } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "There is no product that matches the search criteria.", "expected": "1. (context) the empty-state message is shown" },
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Search in subcategories", "expected": "1. A \"Search in subcategories\" option is offered alongside the empty-state message" },
+        { "check": "visible", "target": { "css": "#input-sub-category:not([disabled])" }, "expected": "2. The option is selectable" }
+      ] },
+    { "id": "TC-06", "jira": "PRAC-10", "title": "Search works from a store page other than the home page",
+      "steps": [
+        { "text": "Click \"Blog\" in the top navigation bar", "actions": [ { "action": "click", "target": { "text": "Blog", "tag": "a" } } ] },
+        { "text": "Enter \"iMac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "h1" }, "value": "Search - iMac", "expected": "1. The search results page opens with results matching \"iMac\"" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "iMac", "expected": "1. The search results page opens with results matching \"iMac\"" },
+        { "check": "countEquals", "target": { "css": ".product-thumb h4.title a" }, "value": "8", "expected": "2. The results are identical to searching from the home page (TC-01: 8 iMac tiles)" }
+      ] },
+    { "id": "TC-07", "jira": "PRAC-11", "title": "Keyword filtered by a category it does not belong to returns no results",
+      "steps": [
+        { "text": "Open the \"All Categories\" dropdown", "actions": [ { "action": "click", "target": { "css": "button.pg-cat-btn" } }, { "action": "wait", "value": "1000" } ] },
+        { "text": "Select \"Laptops & Notebooks\"", "actions": [ { "action": "click", "target": { "xpath": "//div[contains(@class,'pg-search-cat')]//a[normalize-space(.)='Laptops & Notebooks']" } } ] },
+        { "text": "Enter \"iPhone\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iPhone" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "There is no product that matches the search criteria.", "expected": "1. The results page shows \"There is no product that matches the search criteria.\"" },
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "0", "expected": "2. No product tiles are displayed" }
+      ] },
+    { "id": "TC-08", "jira": "PRAC-12", "title": "Search is case-insensitive",
+      "steps": [
+        { "text": "Enter \"imac\" (all lowercase) in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "imac" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "iMac", "expected": "The results are the same set of products returned for \"iMac\" in TC-01" },
+        { "check": "countEquals", "target": { "css": ".product-thumb h4.title a" }, "value": "8", "expected": "The results are the same set of products returned for \"iMac\" in TC-01 (8 tiles)" }
+      ] },
+    { "id": "TC-09", "jira": "PRAC-13", "title": "Partial keyword returns every product whose name contains it",
+      "steps": [
+        { "text": "Enter \"Mac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "Mac" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "visible", "target": { "xpath": "//div[contains(@class,'product-thumb')]//h4//a[normalize-space(.)='iMac']" }, "expected": "1. The results include \"iMac\"" },
+        { "check": "visible", "target": { "xpath": "//div[contains(@class,'product-thumb')]//h4//a[starts-with(normalize-space(.),'MacBook')]" }, "expected": "1. The results include the \"MacBook\" products" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "Mac", "expected": "2. Every tile shown has \"Mac\" somewhere in its name" }
+      ] },
+    { "id": "TC-10", "jira": "PRAC-14", "title": "Search term is retained in the search box on the results page",
+      "steps": [
+        { "text": "Enter \"iMac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] },
+        { "text": "Look at the header search box on the results page", "actions": [ { "action": "waitFor", "target": { "css": "form.pg-search input[name=\"search\"]" } } ] }
+      ],
+      "checks": [
+        { "check": "valueEquals", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac", "expected": "The header search box on the results page still contains \"iMac\"" }
+      ] },
+    { "id": "TC-11", "jira": "PRAC-15", "title": "Selecting \"All Categories\" searches across every category",
+      "steps": [
+        { "text": "Open the \"All Categories\" dropdown", "actions": [ { "action": "click", "target": { "css": "button.pg-cat-btn" } }, { "action": "wait", "value": "1000" } ] },
+        { "text": "Select \"All Categories\"", "actions": [ { "action": "click", "target": { "xpath": "//div[contains(@class,'pg-search-cat')]//a[normalize-space(.)='All Categories']" } } ] },
+        { "text": "Enter \"iMac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".product-thumb h4.title a" }, "value": "8", "expected": "1. The results match TC-01 exactly (8 iMac tiles)" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "iMac", "expected": "1. The results match TC-01 exactly" },
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "There is no product that matches", "expected": "2. No category restriction is applied" }
+      ] },
+    { "id": "TC-12", "jira": "PRAC-16", "title": "Leading and trailing spaces in the keyword are ignored",
+      "steps": [
+        { "text": "Enter \"  iMac  \" (two spaces before and after the word) in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "  iMac  " } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".product-thumb h4.title a" }, "value": "8", "expected": "1. The results are the same set of products returned for \"iMac\" in TC-01 (8 tiles)" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "iMac", "expected": "1. The results are the same set of products returned for \"iMac\" in TC-01" },
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "There is no product that matches the search criteria.", "expected": "2. The empty-state message is not shown" }
+      ] },
+    { "id": "TC-13", "jira": "PRAC-17", "title": "Search with only special characters shows the empty state without an error",
+      "steps": [
+        { "text": "Enter \"@#$%&\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "@#$%&" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "There is no product that matches the search criteria.", "expected": "1. The results page shows \"There is no product that matches the search criteria.\"" },
+        { "check": "textNotContains", "value": "Fatal error", "expected": "2. No server error or stack trace is displayed" },
+        { "check": "textNotContains", "value": "Stack trace", "expected": "2. No server error or stack trace is displayed" },
+        { "check": "textNotContains", "value": "Exception", "expected": "2. No server error or stack trace is displayed" }
+      ] },
+    { "id": "TC-14", "jira": "PRAC-18", "title": "Refreshing the results page keeps the same results",
+      "steps": [
+        { "text": "Precondition: User has searched for \"iMac\" and is on the search results page", "actions": [
+          { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" },
+          { "action": "click", "target": { "css": "button.pg-search-btn" } },
+          { "action": "waitFor", "target": { "css": ".product-thumb h4.title a" } } ] },
+        { "text": "Refresh the browser page", "actions": [ { "action": "refresh" } ] },
+        { "text": "Compare the results with what was shown before the refresh", "actions": [ { "action": "waitFor", "target": { "css": ".product-thumb h4.title a" } } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".product-thumb h4.title a" }, "value": "8", "expected": "1. The same products are listed in the same order (8 iMac tiles, compare step-01 vs step-03)" },
+        { "check": "allTextContain", "target": { "css": ".product-thumb h4.title a" }, "value": "iMac", "expected": "1. The same products are listed in the same order" },
+        { "check": "textEquals", "target": { "css": "h1" }, "value": "Search - iMac", "expected": "2. The page heading still reads \"Search - iMac\"" },
+        { "check": "urlContains", "value": "search=iMac", "expected": "3. No form re-submission warning appears (GET results URL reloaded)" }
+      ] },
+    { "id": "TC-15", "jira": "PRAC-19", "title": "Pressing Enter in the search box submits the search",
+      "steps": [
+        { "text": "Enter \"iMac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" } ] },
+        { "text": "Press the Enter key", "actions": [ { "action": "press", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "Enter" } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "route=product/search", "expected": "The search results page opens" },
+        { "check": "textEquals", "target": { "css": "h1" }, "value": "Search - iMac", "expected": "The search results page opens with the same results as clicking Search in TC-01" },
+        { "check": "countEquals", "target": { "css": ".product-thumb h4.title a" }, "value": "8", "expected": "The same results as clicking the \"Search\" button in TC-01 (8 iMac tiles)" }
+      ] }
+  ]
+}

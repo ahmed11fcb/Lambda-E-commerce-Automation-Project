@@ -1,0 +1,44 @@
+{
+  "story": "PRAC-28-probe2-20261209",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome", "headless": true, "video": true, "logs": true,
+  "cases": [
+    { "id": "P-01", "title": "Probe: all fields filled, Privacy Policy toggle left off (immediate check)",
+      "steps": [
+        { "text": "fill", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.q01x125441521@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" } ] },
+        { "text": "submit", "actions": [ { "action": "click", "target": { "css": "#content button.btn.btn-primary" } } ] }
+      ],
+      "checks": [ { "check": "textContains", "target": { "css": "#alert" }, "value": "zzzz-probe", "expected": "alert dump" } ] },
+    { "id": "P-03", "title": "Probe: duplicate e-mail (immediate check)",
+      "steps": [
+        { "text": "create", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.q03x125441521@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" },
+          { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "#content button.btn.btn-primary" } },
+          { "action": "waitFor", "target": { "css": "h1" } },
+          { "action": "wait", "value": "3000" } ] },
+        { "text": "logout and reopen", "actions": [
+          { "action": "goto", "value": "index.php?route=account/logout" },
+          { "action": "goto", "value": "index.php?route=account/register" } ] },
+        { "text": "again", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.q03x125441521@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" },
+          { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "#content button.btn.btn-primary" } } ] }
+      ],
+      "checks": [ { "check": "textContains", "target": { "css": "#alert" }, "value": "zzzz-probe", "expected": "alert dump" },
+                  { "check": "textContains", "target": { "css": "#error-email" }, "value": "zzzz-probe", "expected": "email error dump" } ] }
+  ]
+}

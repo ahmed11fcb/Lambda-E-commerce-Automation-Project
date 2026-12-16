@@ -1,0 +1,166 @@
+{
+  "story": "PRAC-22",
+  "source": "TestCases/PRAC-22-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T16:57:56.9692189+02:00",
+  "finished": "2026-12-09T17:05:31.2702195+02:00",
+  "cases": [
+    {
+      "id": "TC-02",
+      "title": "\u0022Continue\u0022 on the empty compare page returns the shopper to the homepage",
+      "jira": "PRAC-77",
+      "verdict": "Passed",
+      "durationSeconds": 15.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the empty compare page reached in TC-01",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Continue\u0022 button",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "?route=common/home\u0026language=en-gb",
+          "expected": "The store homepage opens \u2014 the browser lands on \u0060?route=common/home\u0026language=en-gb\u0060.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=common/home\u0026language=en-gb",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 6
+    },
+    {
+      "id": "TC-03",
+      "title": "Adding two products from the product listing page adds both and reports a count of 2",
+      "jira": "PRAC-78",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 34.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with \u0022Show\u0022 set to \u0022100\u0022, so all 75 products are on one page, and an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on the \u0022MacBook\u0022 tile",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Products from different categories are compared in the same table as same-category ones",
+      "jira": "PRAC-82",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 55.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with \u0022Show\u0022 set to \u0022100\u0022, so all 75 products are on one page, and an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on the \u0022MacBook\u0022 tile (a laptop)",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Adding the same product twice leaves one column and the count unchanged",
+      "jira": "PRAC-83",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 47.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with \u0022Show\u0022 set to \u0022100\u0022, so all 75 products are on one page, and an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on the \u0022MacBook\u0022 tile",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-08/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Adding a fifth product keeps four columns and drops the first product added",
+      "jira": "PRAC-84",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 70.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with \u0022Show\u0022 set to \u0022100\u0022, so all 75 products are on one page, and an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on \u0022MacBook\u0022, then \u0022MacBook Air\u0022, then \u0022MacBook Pro\u0022, then \u0022Sony VAIO\u0022",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[   3.6s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png)
+[   3.7s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png)
+[   3.9s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png)
+[   9.1s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png)
+[   9.1s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png)
+[   9.2s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png)

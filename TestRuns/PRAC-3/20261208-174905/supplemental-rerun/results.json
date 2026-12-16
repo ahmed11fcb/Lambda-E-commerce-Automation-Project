@@ -1,0 +1,300 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md - supplemental exploratory checks using the live option variants (not test-case verdicts)",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:16:53.5738205+02:00",
+  "finished": "2026-12-08T18:22:59.3118349+02:00",
+  "cases": [
+    {
+      "id": "SUP-03",
+      "title": "(supplemental to TC-03/AC-03) Live \u0027Large\u0027 variant: does the main price update on option change?",
+      "verdict": "Failed",
+      "durationSeconds": 52.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Read the base price on product_id=89",
+          "status": "done",
+          "screenshot": "SUP-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select the live \u0022Large (\u002B$20.00)\u0022 variant from the Size dropdown",
+          "status": "done",
+          "screenshot": "SUP-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$122.00",
+          "expected": "AC-03: the displayed main product price updates dynamically to reflect the surcharge (no longer $122.00)",
+          "actual": "$122.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$142.00",
+          "expected": "Label arithmetic: $122.00 \u002B $20.00 = $142.00",
+          "actual": "$122.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "SUP-03/final.png",
+      "video": "SUP-03/recording.avi",
+      "consoleLog": "SUP-03/console.log",
+      "networkLog": "SUP-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "SUP-07",
+      "title": "(supplemental to TC-07/AC-03) Live price-reducing variant",
+      "verdict": "Failed",
+      "durationSeconds": 49.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Select the live \u0022Small (-$15.20)\u0022 variant from the Size dropdown",
+          "status": "done",
+          "screenshot": "SUP-07/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$122.00",
+          "expected": "AC-03: the displayed price updates (no longer $122.00)",
+          "actual": "$122.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$106.80",
+          "expected": "Label arithmetic: $122.00 - $15.20 = $106.80",
+          "actual": "$122.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "SUP-07/final.png",
+      "video": "SUP-07/recording.avi",
+      "consoleLog": "SUP-07/console.log",
+      "networkLog": "SUP-07/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "SUP-01",
+      "title": "(supplemental to TC-01/TC-10) Live Large variant added to cart; cart records Size and charges the labelled surcharge",
+      "verdict": "Failed",
+      "durationSeconds": 50.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Select the live \u0022Large (\u002B$20.00)\u0022 variant",
+          "status": "done",
+          "screenshot": "SUP-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave quantity at its default and click Add to Cart",
+          "status": "done",
+          "screenshot": "SUP-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the shopping cart page",
+          "status": "done",
+          "screenshot": "SUP-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#shopping-cart",
+          "value": "Apple Cinema 30\u0022",
+          "expected": "(context, TC-01 intent) the cart lists Apple Cinema 30\u0022",
+          "actual": "\u2026IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL Apple Cinema 30\u0022 - Model: Product 15 - Size: Large - Rew\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#shopping-cart",
+          "value": "Size: Large",
+          "expected": "(context, TC-10 intent) the line item records Size: Large",
+          "actual": "\u2026 Apple Cinema 30\u0022 - Model: Product 15 - Size: Large - Reward Points: 200 $140.00 $278.00 Su\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[4]",
+          "value": "$142.00",
+          "expected": "Unit price = base $122.00 \u002B labelled surcharge $20.00 = $142.00",
+          "actual": "$140.00",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[5]",
+          "value": "$284.00",
+          "expected": "Line total = quantity 2 x unit price",
+          "actual": "$278.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "SUP-01/final.png",
+      "video": "SUP-01/recording.avi",
+      "consoleLog": "SUP-01/console.log",
+      "networkLog": "SUP-01/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    },
+    {
+      "id": "SUP-01b",
+      "title": "(supplemental) Live Small (\u002B$14.00) variant: cart unit price matches the dropdown label",
+      "verdict": "Failed",
+      "durationSeconds": 118.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Select the live \u0022Small (\u002B$14.00)\u0022 variant",
+          "status": "done",
+          "screenshot": "SUP-01b/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click Add to Cart",
+          "status": "done",
+          "screenshot": "SUP-01b/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the shopping cart page",
+          "status": "done",
+          "screenshot": "SUP-01b/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[4]",
+          "value": "$136.00",
+          "expected": "Unit price = base $122.00 \u002B labelled surcharge $14.00 = $136.00",
+          "actual": "$134.00",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[5]",
+          "value": "$272.00",
+          "expected": "Line total = quantity 2 x unit price = $272.00",
+          "actual": "$266.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "SUP-01b/final.png",
+      "video": "SUP-01b/recording.avi",
+      "consoleLog": "SUP-01b/console.log",
+      "networkLog": "SUP-01b/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    },
+    {
+      "id": "SUP-11",
+      "title": "(supplemental to TC-11) Quantity field with the live Large variant selected",
+      "verdict": "Failed",
+      "durationSeconds": 45.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Select the live \u0022Large (\u002B$20.00)\u0022 variant",
+          "status": "done",
+          "screenshot": "SUP-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Clear the quantity field",
+          "status": "done",
+          "screenshot": "SUP-11/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Type \u0022abc\u0022 into the quantity field",
+          "status": "done",
+          "screenshot": "SUP-11/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#input-quantity",
+          "value": "",
+          "expected": "TC-11: the field does not hold \u0022abc\u0022 and is left empty",
+          "actual": "abc",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "SUP-11/final.png",
+      "video": "SUP-11/recording.avi",
+      "consoleLog": "SUP-11/console.log",
+      "networkLog": "SUP-11/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "SUP-05",
+      "title": "(supplemental to TC-04/TC-05) Out-of-stock MacBook Air: add to cart and view the cart",
+      "verdict": "Failed",
+      "durationSeconds": 49.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open MacBook Air (product_id=44)",
+          "status": "done",
+          "screenshot": "SUP-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click Add to Cart",
+          "status": "done",
+          "screenshot": "SUP-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the shopping cart page",
+          "status": "done",
+          "screenshot": "SUP-05/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//a[normalize-space()=\u0027MacBook Air\u0027]",
+          "value": "0",
+          "expected": "AC-04: out-of-stock product is blocked or flagged \u2014 (context) does it reach the cart?",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "not available in the desired quantity or not in stock",
+          "expected": "(context) if it is in the cart, the cart flags the stock problem",
+          "actual": "Products marked with *** are not available in the desired quantity or not in stock! Shopping Cart (0.00kg) IMAGE PRODUCT Q\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "SUP-05/final.png",
+      "video": "SUP-05/recording.avi",
+      "consoleLog": "SUP-05/console.log",
+      "networkLog": "SUP-05/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    }
+  ]
+}

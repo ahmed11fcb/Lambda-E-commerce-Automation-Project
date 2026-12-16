@@ -1,0 +1,18 @@
+{
+  "story": "PRAC-28-probe3-20261209",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome", "headless": true, "video": false, "logs": true,
+  "cases": [
+    { "id": "P-06", "title": "Probe: submit empty form with Privacy Policy toggle on, read inline messages",
+      "steps": [
+        { "text": "agree", "actions": [ { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } }, { "action": "click", "target": { "css": "input[name=\"agree\"]" } } ] },
+        { "text": "submit", "actions": [ { "action": "click", "target": { "css": "#content button.btn.btn-primary" } }, { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#error-firstname" }, "value": "zzzz", "expected": "first" },
+        { "check": "textContains", "target": { "css": "#error-lastname" }, "value": "zzzz", "expected": "last" },
+        { "check": "textContains", "target": { "css": "#error-email" }, "value": "zzzz", "expected": "email" },
+        { "check": "textContains", "target": { "css": "#error-password" }, "value": "zzzz", "expected": "password" } ] }
+  ]
+}

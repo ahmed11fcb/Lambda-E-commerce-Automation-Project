@@ -1,0 +1,164 @@
+{
+  "story": "PRAC-28 (repro)",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:17:16.3486617+02:00",
+  "finished": "2026-12-08T18:21:24.2994199+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Registering with all required fields and an accepted Privacy Policy creates the account",
+      "verdict": "Error",
+      "note": "The HTTP request to the remote WebDriver server for URL http://localhost:64856/session/2e5281836c291e036c64c7d5be7a3931/url timed out after 60 seconds.",
+      "durationSeconds": 70.4,
+      "steps": [],
+      "checks": [],
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-03",
+      "title": "A telephone number without a country code shows the validation message",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 30.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-03/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-08",
+      "title": "Missing Telephone blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 42.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values, leaving Telephone empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-08/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "BUG-01",
+      "title": "Register Account form has no Telephone field",
+      "verdict": "Failed",
+      "durationSeconds": 36.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+          "status": "done",
+          "screenshot": "BUG-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Scroll through the form to the Privacy Policy toggle",
+          "status": "done",
+          "screenshot": "BUG-01/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "text=\u0022Telephone\u0022 (input)",
+          "expected": "AC-01/AC-03: the form has a Telephone field",
+          "actual": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content form",
+          "value": "Telephone",
+          "expected": "AC-01/AC-03: a \u0027Telephone\u0027 label is shown on the form",
+          "actual": "Your Personal Details First Name Last Name E-Mail Your Password Password Newsletter Subscribe I have read and agree to the Privacy Policy Continue",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content form input[type=text], #content form input[type=email], #content form input[type=password], #content form input[type=tel]",
+          "value": "4",
+          "expected": "(context) the form has exactly 4 text inputs: First Name, Last Name, E-Mail, Password",
+          "actual": "4",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-01/final.png",
+      "video": "BUG-01/recording.avi",
+      "consoleLog": "BUG-01/console.log",
+      "networkLog": "BUG-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "BUG-02",
+      "title": "Register Account form has no Password Confirm field",
+      "verdict": "Failed",
+      "durationSeconds": 68,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+          "status": "done",
+          "screenshot": "BUG-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Scroll to the \u0027Your Password\u0027 section",
+          "status": "done",
+          "screenshot": "BUG-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "text=\u0022Password Confirm\u0022 (input)",
+          "expected": "AC-01: the form has a Password Confirm field",
+          "actual": "No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content form input[type=password]",
+          "value": "1",
+          "expected": "(context) the form has exactly 1 password input",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-02/final.png",
+      "video": "BUG-02/recording.avi",
+      "consoleLog": "BUG-02/console.log",
+      "networkLog": "BUG-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

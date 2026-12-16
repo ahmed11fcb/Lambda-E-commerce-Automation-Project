@@ -1,0 +1,73 @@
+{
+  "story": "PRAC-28-probe-20261209",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome", "headless": true, "video": false, "logs": true,
+  "cases": [
+    { "id": "P-01", "title": "Probe: all fields filled, Privacy Policy toggle left off",
+      "steps": [
+        { "text": "fill", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.p01x2432211895@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" } ] },
+        { "text": "submit", "actions": [ { "action": "click", "target": { "css": "#content button.btn.btn-primary" } }, { "action": "wait", "value": "3000" } ] }
+      ],
+      "checks": [ { "check": "textContains", "target": { "css": ".alert" }, "value": "zzzz-probe", "expected": "alert dump" },
+                  { "check": "textContains", "target": { "css": "h1" }, "value": "zzzz-probe", "expected": "h1 dump" } ] },
+    { "id": "P-02", "title": "Probe: malformed e-mail",
+      "steps": [
+        { "text": "fill", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "testuser.example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" },
+          { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "input[name=\"agree\"]" } } ] },
+        { "text": "submit", "actions": [ { "action": "click", "target": { "css": "#content button.btn.btn-primary" } }, { "action": "wait", "value": "3000" } ] }
+      ],
+      "checks": [ { "check": "textContains", "target": { "xpath": "//input[@id='input-email']/following-sibling::*[1]" }, "value": "zzzz-probe", "expected": "email feedback dump" },
+                  { "check": "textContains", "target": { "css": "h1" }, "value": "zzzz-probe", "expected": "h1 dump" } ] },
+    { "id": "P-03", "title": "Probe: duplicate e-mail",
+      "steps": [
+        { "text": "create", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.p03x2432211895@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" },
+          { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "#content button.btn.btn-primary" } },
+          { "action": "wait", "value": "3000" },
+          { "action": "goto", "value": "index.php?route=account/logout" },
+          { "action": "goto", "value": "index.php?route=account/register" } ] },
+        { "text": "again", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.p03x2432211895@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "SecurePass123!" },
+          { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "#content button.btn.btn-primary" } },
+          { "action": "wait", "value": "3000" } ] }
+      ],
+      "checks": [ { "check": "textContains", "target": { "css": ".alert" }, "value": "zzzz-probe", "expected": "alert dump" },
+                  { "check": "textContains", "target": { "xpath": "//input[@id='input-email']/following-sibling::*[1]" }, "value": "zzzz-probe", "expected": "email feedback dump" } ] },
+    { "id": "P-04", "title": "Probe: one-character password",
+      "steps": [
+        { "text": "fill", "actions": [
+          { "action": "type", "target": { "css": "#input-firstname" }, "value": "John" },
+          { "action": "type", "target": { "css": "#input-lastname" }, "value": "Smith" },
+          { "action": "type", "target": { "css": "#input-email" }, "value": "qa.runner.prac28.p04x2432211895@example.com" },
+          { "action": "type", "target": { "css": "#input-password" }, "value": "a" },
+          { "action": "scroll", "target": { "css": "input[name=\"agree\"]" } },
+          { "action": "click", "target": { "css": "input[name=\"agree\"]" } } ] },
+        { "text": "submit", "actions": [ { "action": "click", "target": { "css": "#content button.btn.btn-primary" } }, { "action": "wait", "value": "3000" } ] }
+      ],
+      "checks": [ { "check": "textContains", "target": { "xpath": "//input[@id='input-password']/following-sibling::*[1]" }, "value": "zzzz-probe", "expected": "password feedback dump" } ] },
+    { "id": "P-05", "title": "Probe: newsletter toggle default",
+      "steps": [ { "text": "look", "actions": [ { "action": "scroll", "target": { "css": "#input-newsletter" } } ] } ],
+      "checks": [ { "check": "countEquals", "target": { "css": "#input-newsletter:checked" }, "value": "0", "expected": "toggle off by default" },
+                  { "check": "countEquals", "target": { "css": "input[name='agree']:checked" }, "value": "0", "expected": "privacy off by default" } ] }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  // 2026-12-09 revised: case text synced to TestCases (category "Laptops", labels "Sort By"/"Show"); actions/locators unchanged.
+  // Locators reused from SpecFlowSeleniumTests/Pages/productListingPage.cs (filter sidebar scoped to #mz-filter-0).
+  // Live inspect on 2026-12-08: #mz-filter-0 / any mz-filter element / input[name^='mz_fp'] are absent from the category page.
+  "story": "PRAC-2",
+  "source": "TestCases/PRAC-2-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-01", "jira": "PRAC-31", "title": "Adjusting the price slider range updates the grid to only products within that range",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category page with the left filter sidebar visible",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Adjust the price filter's minimum boundary upward",
+          "actions": [ { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "500" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Adjust the price filter's maximum boundary downward",
+          "actions": [ { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "1000" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        // ER1 (no full page reload) and ER2 (every price within 500-1000) are judged from screenshots / price read-out in review.
+        { "check": "urlContains", "value": "mz_fp=500-1000", "expected": "1. The product grid updates without a full page reload (context: the applied range is reflected)" }
+      ]
+    },
+    {
+      "id": "TC-02", "jira": "PRAC-32", "title": "Checking an availability filter checkbox reloads the grid with matching products",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category sidebar with no filters applied",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Check the \"In stock\" checkbox in the sidebar",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='In stock']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "Out Of Stock", "expected": "Every product shown in the grid is marked as in stock, and the grid no longer shows any out-of-stock product." }
+      ]
+    },
+    {
+      "id": "TC-03", "jira": "PRAC-33", "title": "Clicking \"Clear Filters\" resets the grid to show all products in the parent category",
+      "steps": [
+        { "text": "Precondition: A price range and an \"In stock\" filter are currently applied to the \"Laptops\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "500" },
+                       { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "1000" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" },
+                       { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='In stock']" } },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Click the \"Clear Filters\" control",
+          "actions": [ { "action": "click", "target": { "css": "#mz-filter-0 [data-mz-reset='all']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "notVisible", "target": { "css": "#mz-filter-0 [data-mz-reset='all']" }, "expected": "1. All filter selections are cleared" },
+        { "check": "textContains", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "of 75", "expected": "2. The grid shows every product belonging to \"Laptops\"" }
+      ]
+    },
+    {
+      "id": "TC-04", "jira": "PRAC-34", "title": "A filter combination with zero matching products shows a no-results message",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category page with the left filter sidebar visible",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Set the price filter to a narrow range that matches no product",
+          "actions": [ { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "99" },
+                       { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "100" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Check the \"Out Of Stock\" availability checkbox",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Out Of Stock']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "There are no products to list in this category.", "expected": "1. The grid shows a message indicating no products match the current filter criteria" },
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "0", "expected": "2. No product tiles are displayed" }
+      ]
+    },
+    {
+      "id": "TC-05", "jira": "PRAC-35", "title": "Combining a price range and an availability filter narrows results to products satisfying both",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category page with the left filter sidebar visible",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Set the price filter to a range that matches several products",
+          "actions": [ { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "100" },
+                       { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "500" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Check the \"In stock\" checkbox",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='In stock']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        // price-within-range half judged from the price read-out in review
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "Out Of Stock", "expected": "Every product shown falls within the selected price range and is marked in stock; no product missing either condition appears." }
+      ]
+    },
+    {
+      "id": "TC-06", "jira": "PRAC-36", "title": "Manually deselecting every active filter checkbox also resets the grid",
+      "steps": [
+        { "text": "Precondition: The \"In stock\" and \"Apple\" filter checkboxes are currently applied to the \"Laptops\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='In stock']" } },
+                       { "action": "wait", "value": "2000" },
+                       { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Apple']" } },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Uncheck the \"In stock\" checkbox",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='In stock']" } },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Uncheck the \"Apple\" checkbox",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Apple']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "of 75", "expected": "The grid shows every product belonging to \"Laptops\", the same set shown before any filter was applied." }
+      ]
+    },
+    {
+      "id": "TC-07", "jira": "PRAC-37", "title": "Setting the price range to the full minimum-to-maximum span shows every product in the category",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category page with the left filter sidebar visible",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Set the price filter's minimum boundary to the lowest available value",
+          "actions": [ { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "98" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[min]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Set the price filter's maximum boundary to the highest available value",
+          "actions": [ { "action": "type", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "2000" },
+                       { "action": "press", "target": { "css": "#mz-filter-0 input[name='mz_fp[max]']" }, "value": "Tab" },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "of 75", "expected": "The grid shows the same full set of products as before any price filter was applied." }
+      ]
+    },
+    {
+      "id": "TC-08", "jira": "PRAC-38", "title": "Filtering by \"Out Of Stock\" availability returns only out-of-stock products",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category sidebar with no filters applied",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Check the \"Out Of Stock\" checkbox in the sidebar",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Out Of Stock']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "In Stock", "expected": "Every product shown in the grid is marked as out of stock, and no in-stock product appears." }
+      ]
+    },
+    {
+      "id": "TC-09", "jira": "PRAC-39", "title": "Filtering by a manufacturer checkbox returns only that manufacturer's products",
+      "steps": [
+        { "text": "Precondition: Customer is viewing the \"Laptops\" category sidebar with no filters applied",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Check the \"Apple\" manufacturer checkbox in the sidebar",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Apple']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        // manufacturer is not rendered on a tile; judged in review
+        { "check": "countAtLeast", "target": { "css": ".product-thumb" }, "value": "1", "expected": "Every product shown in the grid is made by \"Apple\", and no product from another manufacturer appears. (context: grid not empty)" }
+      ]
+    },
+    {
+      "id": "TC-10", "jira": "PRAC-40", "title": "Applied filters remain in effect after refreshing the results page",
+      "steps": [
+        { "text": "Precondition: The \"In stock\" filter checkbox is currently applied to the \"Laptops\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='In stock']" } },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Refresh the browser page",
+          "actions": [ { "action": "refresh" } ] }
+      ],
+      "checks": [
+        { "check": "visible", "target": { "css": "#mz-filter-0 [data-mz-reset='all']" }, "expected": "1. The \"In stock\" checkbox is still shown as checked (an active filter keeps the Clear all control shown)" },
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "Out Of Stock", "expected": "2. The grid still shows only in-stock products" }
+      ]
+    },
+    {
+      "id": "TC-11", "jira": "PRAC-41", "title": "Selecting a second manufacturer checkbox broadens results to include both manufacturers",
+      "steps": [
+        { "text": "Precondition: The \"Apple\" manufacturer checkbox is currently applied to the \"Laptops\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Apple']" } },
+                       { "action": "wait", "value": "2000" } ] },
+        { "text": "Additionally check the \"Hewlett-Packard\" manufacturer checkbox",
+          "actions": [ { "action": "click", "target": { "xpath": "//div[@id='mz-filter-0']//div[contains(@class,'mz-filter-value')]//label[normalize-space()='Hewlett-Packard']" } },
+                       { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "countAtLeast", "target": { "css": ".product-thumb" }, "value": "1", "expected": "The grid shows products from both \"Apple\" and \"Hewlett-Packard\", and no product from any other manufacturer appears. (context: grid not empty)" }
+      ]
+    }
+  ]
+}

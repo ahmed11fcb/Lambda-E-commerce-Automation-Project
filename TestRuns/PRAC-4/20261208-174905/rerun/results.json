@@ -1,0 +1,72 @@
+{
+  "story": "PRAC-4",
+  "source": "TestCases/PRAC-4-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:17:23.968763+02:00",
+  "finished": "2026-12-08T18:18:27.5326661+02:00",
+  "cases": [
+    {
+      "id": "TC-13",
+      "title": "The missing-rating warning masks the review-text warning when both are invalid",
+      "jira": "PRAC-65",
+      "verdict": "Failed",
+      "durationSeconds": 63.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-13/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the \u0022Your Name\u0022 field empty",
+          "status": "done",
+          "screenshot": "TC-13/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022x\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-13/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Leave every star rating control unselected",
+          "status": "done",
+          "screenshot": "TC-13/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-13/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[contains(@class,\u0027alert-danger\u0027) or contains(@class,\u0027invalid-feedback\u0027) or contains(@class,\u0027text-danger\u0027)][normalize-space()!=\u0027\u0027]",
+          "value": "1",
+          "expected": "1. Exactly one alert is shown, not three",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "value": "Warning: Please select a review rating!",
+          "expected": "2. That alert reads \u0022Warning: Please select a review rating!\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-13/final.png",
+      "video": "TC-13/recording.avi",
+      "consoleLog": "TC-13/console.log",
+      "networkLog": "TC-13/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

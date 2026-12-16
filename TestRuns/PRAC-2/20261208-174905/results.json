@@ -1,0 +1,301 @@
+{
+  "story": "PRAC-2",
+  "source": "TestCases/PRAC-2-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:22:58.5586304+02:00",
+  "finished": "2026-12-08T18:33:20.2657117+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Adjusting the price slider range updates the grid to only products within that range",
+      "jira": "PRAC-31",
+      "verdict": "Error",
+      "note": "The HTTP request to the remote WebDriver server for URL http://localhost:58585/session/7b3f2f159bfeec9030975cd0bb5e2d1c/url timed out after 60 seconds.",
+      "durationSeconds": 77.2,
+      "steps": [],
+      "checks": [],
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Checking an availability filter checkbox reloads the grid with matching products",
+      "jira": "PRAC-32",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027In stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 98,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category sidebar with no filters applied",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Check the \u0022In stock\u0022 checkbox in the sidebar",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027In stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 5,
+      "networkFailures": 5
+    },
+    {
+      "id": "TC-03",
+      "title": "Clicking \u0022Clear Filters\u0022 resets the grid to show all products in the parent category",
+      "jira": "PRAC-33",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 71.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A price range and an \u0022In stock\u0022 filter are currently applied to the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "error",
+          "error": "No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-03/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "A filter combination with zero matching products shows a no-results message",
+      "jira": "PRAC-34",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 69.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page with the left filter sidebar visible",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Set the price filter to a narrow range that matches no product",
+          "status": "error",
+          "error": "No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Combining a price range and an availability filter narrows results to products satisfying both",
+      "jira": "PRAC-35",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 65.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page with the left filter sidebar visible",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Set the price filter to a range that matches several products",
+          "status": "error",
+          "error": "No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-05/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Manually deselecting every active filter checkbox also resets the grid",
+      "jira": "PRAC-36",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027In stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 57.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The \u0022In stock\u0022 and \u0022Apple\u0022 filter checkboxes are currently applied to the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027In stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-06/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Setting the price range to the full minimum-to-maximum span shows every product in the category",
+      "jira": "PRAC-37",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 35.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page with the left filter sidebar visible",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Set the price filter\u0027s minimum boundary to the lowest available value",
+          "status": "error",
+          "error": "No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Filtering by \u0022Out Of Stock\u0022 availability returns only out-of-stock products",
+      "jira": "PRAC-38",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027Out Of Stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 25.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category sidebar with no filters applied",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Check the \u0022Out Of Stock\u0022 checkbox in the sidebar",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027Out Of Stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-08/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Filtering by a manufacturer checkbox returns only that manufacturer\u0027s products",
+      "jira": "PRAC-39",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027Apple\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 44,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category sidebar with no filters applied",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Check the \u0022Apple\u0022 manufacturer checkbox in the sidebar",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027Apple\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "Applied filters remain in effect after refreshing the results page",
+      "jira": "PRAC-40",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027In stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 37.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The \u0022In stock\u0022 filter checkbox is currently applied to the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027In stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-10/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-11",
+      "title": "Selecting a second manufacturer checkbox broadens results to include both manufacturers",
+      "jira": "PRAC-41",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027Apple\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 39.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The \u0022Apple\u0022 manufacturer checkbox is currently applied to the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027mz-filter-0\u0027]//div[contains(@class,\u0027mz-filter-value\u0027)]//label[normalize-space()=\u0027Apple\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-11/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

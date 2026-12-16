@@ -1,0 +1,48 @@
+using SpecFlowSeleniumTests.Hooks;
+using TechTalk.SpecFlow;
+
+// No namespace. No `using NUnit.Framework` — it is global via the csproj.
+[Binding]
+public class <Name>Steps
+{
+    private const string _<dataName> = "<value>";
+
+    <PageName>Page <pageName>Page;
+
+    [Given("<given step text, matching the feature file exactly>")]
+    public void <GivenStepTextAsPascalCase>()
+    {
+        // The hook already navigated here; construct the page object and assert where we are.
+        <pageName>Page = new <PageName>Page(Hooks.driver);
+
+        Assert.That(Hooks.driver.Url, Does.Contain("ecommerce-playground.lambdatest"));
+    }
+
+    [When("<when step text>")]
+    public void <WhenStepTextAsPascalCase>()
+    {
+        <pageName>Page.<ActionMethod>(_<dataName>);
+    }
+
+    // Parameterised step for a Scenario Outline: "<input>" in the feature binds to the argument.
+    [When("user <action> with \"(.*)\"")]
+    public void User<Action>With(string input)
+    {
+        <pageName>Page.<ActionMethod>(input);
+    }
+
+    [Then("<then step text>")]
+    public void <ThenStepTextAsPascalCase>()
+    {
+        Assert.That(<pageName>Page.<QueryMethod>(), Does.Contain(_<dataName>));
+    }
+
+    // Blocked case: the team has not settled the expected behaviour. Do not assert it.
+    [Then("<then step text for a blocked case>")]
+    public void <ThenStepTextAsPascalCase>Blocked()
+    {
+        // TODO(<JIRA-KEY> <AC-ID>): <what the AC says> vs <what the site actually does>
+        // - confirm intended behavior with the team.
+        Assert.Ignore("Open question <N>: <the observed contradiction>.");
+    }
+}

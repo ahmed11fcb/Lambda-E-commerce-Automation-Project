@@ -1,0 +1,115 @@
+{
+  "story": "PRAC-27",
+  "source": "TestCases/PRAC-27-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T16:54:56.4629619+02:00",
+  "finished": "2026-12-09T16:55:47.7472523+02:00",
+  "cases": [
+    {
+      "id": "TC-03",
+      "title": "Clicking \u0022Continue Shopping\u0022 from the cart page returns the shopper to the homepage",
+      "verdict": "Passed",
+      "durationSeconds": 23.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The shopper is on the cart page with at least one item in the cart",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "On the cart page, click \u0022Continue Shopping\u0022",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=common/home",
+          "expected": "The homepage loads",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=common/home\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "titleContains",
+          "value": "Your Store",
+          "expected": "The homepage loads",
+          "actual": "Your Store",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 7,
+      "networkFailures": 6
+    },
+    {
+      "id": "TC-04",
+      "title": "Cart contents are preserved after clicking \u0022Continue Shopping\u0022 from the cart page",
+      "verdict": "Passed",
+      "durationSeconds": 26.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The shopper has at least one item in the cart and is on the cart page",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Note the item(s) currently listed in the cart",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Continue Shopping\u0022",
+          "status": "done",
+          "screenshot": "TC-04/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "From the homepage, open the cart again",
+          "status": "done",
+          "screenshot": "TC-04/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=#content table tbody tr input[name=\u0022quantity\u0022]",
+          "value": "1",
+          "expected": "The same item(s) are still listed in the cart (1 line)",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027content\u0027]//table//td//a[normalize-space(.)=\u0027iMac\u0027]",
+          "expected": "The same item(s) (iMac) are still listed in the cart",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=input[name=\u0022quantity\u0022]",
+          "value": "1",
+          "expected": "...with the same quantities (1)",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 8,
+      "networkFailures": 6
+    }
+  ]
+}

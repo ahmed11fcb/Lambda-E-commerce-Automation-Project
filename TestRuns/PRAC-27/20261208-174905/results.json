@@ -1,0 +1,52 @@
+{
+  "story": "PRAC-27",
+  "source": "TestCases/PRAC-27-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:24:05.7211021+02:00",
+  "finished": "2026-12-08T18:25:38.3636701+02:00",
+  "cases": [
+    {
+      "id": "TC-03",
+      "title": "Clicking \u0022Continue\u0022 from the cart page returns the shopper to the homepage",
+      "verdict": "Passed",
+      "durationSeconds": 92.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The shopper is on the cart page with at least one item in the cart",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "On the cart page, click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=common/home",
+          "expected": "The homepage loads",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=common/home\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "titleContains",
+          "value": "Your Store",
+          "expected": "The homepage loads",
+          "actual": "Your Store",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 7,
+      "networkFailures": 6
+    }
+  ]
+}

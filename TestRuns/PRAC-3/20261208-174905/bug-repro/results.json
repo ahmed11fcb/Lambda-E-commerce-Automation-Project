@@ -1,0 +1,261 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md - bug reproduction (TC-03, TC-04, TC-05, TC-07..TC-11 \u002B supplemental)",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:23:06.8822251+02:00",
+  "finished": "2026-12-08T18:27:28.3749959+02:00",
+  "cases": [
+    {
+      "id": "BUG-01",
+      "title": "Main price does not update when a Size option with a surcharge is selected",
+      "verdict": "Failed",
+      "durationSeconds": 30,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open Apple Cinema 30\u0022 (product_id=89) and read the main price",
+          "status": "done",
+          "screenshot": "BUG-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 in the Size dropdown",
+          "status": "done",
+          "screenshot": "BUG-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Scroll back to the main price and observe it",
+          "status": "done",
+          "screenshot": "BUG-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$122.00",
+          "expected": "AC-03 / TC-03: the main price updates to include the surcharge (no longer $122.00)",
+          "actual": "$122.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-01/final.png",
+      "video": "BUG-01/recording.avi",
+      "consoleLog": "BUG-01/console.log",
+      "networkLog": "BUG-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "BUG-02",
+      "title": "Size option label surcharge differs from the surcharge charged in the cart",
+      "verdict": "Failed",
+      "durationSeconds": 42.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open Apple Cinema 30\u0022 (product_id=89); base price $122.00",
+          "status": "done",
+          "screenshot": "BUG-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 in the Size dropdown",
+          "status": "done",
+          "screenshot": "BUG-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click Add to Cart (default quantity 2)",
+          "status": "done",
+          "screenshot": "BUG-02/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the shopping cart and read the unit price",
+          "status": "done",
+          "screenshot": "BUG-02/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[4]",
+          "value": "$142.00",
+          "expected": "Unit price = $122.00 \u002B labelled $20.00 = $142.00",
+          "actual": "$140.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-02/final.png",
+      "video": "BUG-02/recording.avi",
+      "consoleLog": "BUG-02/console.log",
+      "networkLog": "BUG-02/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    },
+    {
+      "id": "BUG-03",
+      "title": "Cart line total is not quantity x unit price",
+      "verdict": "Failed",
+      "durationSeconds": 77.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open Apple Cinema 30\u0022 (product_id=89)",
+          "status": "done",
+          "screenshot": "BUG-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Small (\u002B$14.00)\u0022 in the Size dropdown",
+          "status": "done",
+          "screenshot": "BUG-03/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click Add to Cart (default quantity 2)",
+          "status": "done",
+          "screenshot": "BUG-03/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the shopping cart",
+          "status": "done",
+          "screenshot": "BUG-03/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]//input[@type=\u0027text\u0027]",
+          "value": "2",
+          "expected": "(context) the line quantity is 2",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[4]",
+          "value": "$134.00",
+          "expected": "(context) the unit price shown",
+          "actual": "$134.00",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//tbody/tr[1]/td[5]",
+          "value": "$268.00",
+          "expected": "Line total = 2 x $134.00 = $268.00",
+          "actual": "$266.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-03/final.png",
+      "video": "BUG-03/recording.avi",
+      "consoleLog": "BUG-03/console.log",
+      "networkLog": "BUG-03/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    },
+    {
+      "id": "BUG-04",
+      "title": "Out-of-stock product page has no badge and Add to Cart stays enabled and unflagged",
+      "verdict": "Failed",
+      "durationSeconds": 73.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open MacBook Air (product_id=44)",
+          "status": "done",
+          "screenshot": "BUG-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Read the availability line",
+          "status": "done",
+          "screenshot": "BUG-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click Add to Cart",
+          "status": "done",
+          "screenshot": "BUG-04/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the shopping cart",
+          "status": "done",
+          "screenshot": "BUG-04/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "xpath=//*[contains(@class,\u0027badge\u0027)][contains(normalize-space(),\u0027Out Of Stock\u0027)]",
+          "expected": "AC-04 / TC-04: an out-of-stock badge is displayed",
+          "actual": "No visible element for xpath=//*[contains(@class,\u0027badge\u0027)][contains(normalize-space(),\u0027Out Of Stock\u0027)] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[@id=\u0027shopping-cart\u0027]//a[normalize-space()=\u0027MacBook Air\u0027]",
+          "value": "0",
+          "expected": "AC-04: primary purchase action disabled or flagged \u2014 (context) the product did not reach the cart",
+          "actual": "1",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-04/final.png",
+      "video": "BUG-04/recording.avi",
+      "consoleLog": "BUG-04/console.log",
+      "networkLog": "BUG-04/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    },
+    {
+      "id": "BUG-05",
+      "title": "Quantity field accepts letters",
+      "verdict": "Failed",
+      "durationSeconds": 37.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open Apple Cinema 30\u0022 (product_id=89) and select \u0022Large (\u002B$20.00)\u0022",
+          "status": "done",
+          "screenshot": "BUG-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Clear the quantity field",
+          "status": "done",
+          "screenshot": "BUG-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Type \u0022abc\u0022 into the quantity field",
+          "status": "done",
+          "screenshot": "BUG-05/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#input-quantity",
+          "value": "",
+          "expected": "TC-11: the field rejects letters and is left empty",
+          "actual": "abc",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-05/final.png",
+      "video": "BUG-05/recording.avi",
+      "consoleLog": "BUG-05/console.log",
+      "networkLog": "BUG-05/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "story": "PRAC-2",
+  "source": "TestCases/PRAC-2-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:39:32.8710768+02:00",
+  "finished": "2026-12-08T18:40:23.5479376+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Adjusting the price slider range updates the grid to only products within that range",
+      "jira": "PRAC-31",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 50.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page with the left filter sidebar visible",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Adjust the price filter\u0027s minimum boundary upward",
+          "status": "error",
+          "error": "No visible element for css=#mz-filter-0 input[name=\u0027mz_fp[min]\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-01/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

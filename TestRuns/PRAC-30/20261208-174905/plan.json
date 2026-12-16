@@ -1,0 +1,1391 @@
+{
+  "story": "PRAC-30",
+  "source": "TestCases/PRAC-30-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Adding a product to the wishlist from a product listing page adds it and updates the header Wishlist count",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in and is viewing a product listing page containing \"iMac\"",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc01@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/category&path=18"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Add to Wish List\" for \"iMac\"",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='iMac']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='iMac']]//*[@aria-label='Add to Wish List' or @title='Add to Wish List' or @data-bs-original-title='Add to Wish List']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][normalize-space(.)!='']"
+          },
+          "value": "Success: You have added iMac to your wish list",
+          "expected": "1. A confirmation that \"iMac\" was added to the wishlist is shown"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "header a[title='Wish List']"
+          },
+          "value": "1",
+          "expected": "2. The header Wishlist count increases by one (fresh account: 0 -> 1)"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Adding a product to the wishlist from the product detail page adds it and updates the header Wishlist count",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in and is viewing the product detail page for \"MacBook\"",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc02@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Add to Wish List\" on the product detail page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][normalize-space(.)!='']"
+          },
+          "value": "Success: You have added MacBook to your wish list",
+          "expected": "1. A confirmation that \"MacBook\" was added to the wishlist is shown"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "header a[title='Wish List']"
+          },
+          "value": "1",
+          "expected": "2. The header Wishlist count increases by one (fresh account: 0 -> 1)"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "Wishlist page lists the products the shopper has saved",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in and has already added \"iMac\" to the wishlist (TC-01)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc03@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Open the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "header a[title='Wish List']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//div[@id='wishlist']//td/a[normalize-space()='iMac']"
+          },
+          "expected": "\"iMac\" is listed on the Wishlist page."
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Wishlist page offers the option to add a saved product to the cart",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \"iMac\" is listed there",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc04@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Add to Cart\" next to \"iMac\" on the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[@id='wishlist']//tr[.//a[normalize-space()='iMac']]//button[normalize-space()='Add to Cart']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][normalize-space(.)!='']"
+          },
+          "value": "Success: You have added iMac to your shopping cart",
+          "expected": "\"iMac\" is added to the shopping cart."
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Wishlist page offers the option to remove a saved product",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \"iMac\" is listed there — see Open question 2 for the exact remove control",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc05@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Use the remove option next to \"iMac\" on the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[@id='wishlist']//tr[.//a[normalize-space()='iMac']]//a[normalize-space()='Remove']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "h1"
+          },
+          "value": "My Wishlist",
+          "expected": "\"iMac\" no longer appears on the Wishlist page. (still on the Wishlist page)"
+        },
+        {
+          "check": "notVisible",
+          "target": {
+            "xpath": "//div[@id='wishlist']//td/a[normalize-space()='iMac']"
+          },
+          "expected": "\"iMac\" no longer appears on the Wishlist page."
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Removing a product from the wishlist updates the header Wishlist count",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \"iMac\" is listed there",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc06@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Use the remove option next to \"iMac\" on the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[@id='wishlist']//tr[.//a[normalize-space()='iMac']]//a[normalize-space()='Remove']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "header a[title='Wish List']"
+          },
+          "value": "0",
+          "expected": "The header Wishlist count decreases by one (1 -> 0)."
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Adding the same product to the wishlist twice does not create a duplicate entry",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in and has already added \"iMac\" to the wishlist (TC-01)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc07@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "wait",
+              "value": "11000"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Add to Wish List\" for \"iMac\" again, from the same or a different page",
+          "actions": [
+            {
+              "action": "refresh"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "screenshot",
+              "value": "second-add-toast.png"
+            }
+          ]
+        },
+        {
+          "text": "Verification: open the Wishlist page via the confirmation's \"Wish List\" link",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//div[@id='wishlist']//td/a[normalize-space()='iMac']"
+          },
+          "value": "1",
+          "expected": "\"iMac\" still appears exactly once on the Wishlist page"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "header a[title='Wish List']"
+          },
+          "value": "1",
+          "expected": "... and the header Wishlist count does not increase a second time (stays 1)"
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Wishlist page with no saved products shows an empty-state message",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in and has never added a product to the wishlist",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc08@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            }
+          ]
+        },
+        {
+          "text": "Open the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "header a[title='Wish List']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "h1"
+          },
+          "value": "My Wishlist",
+          "expected": "The page shows an empty-wishlist message instead of a product list (on the Wishlist page)"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "Your wish list is empty.",
+          "expected": "The page shows an empty-wishlist message instead of a product list — wording captured live: \"Your wish list is empty.\""
+        }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Guest clicking \"Add to Wish List\" is not silently allowed to save a product",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is not logged in and is viewing a product listing or product detail page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Add to Wish List\" for a product",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][normalize-space(.)!='']"
+          },
+          "value": "You must login or create an account to save iMac to your wish list",
+          "expected": "The shopper is prompted to log in (or is redirected to the login page) instead of the product being silently saved — Needs verification, OQ1"
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Guest opening the Wishlist page is not shown a normal saved-items list",
+      "steps": [
+        {
+          "text": "Open the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "header a[title='Wish List']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The shopper is prompted to log in (or is redirected to the login page)"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": "#wishlist"
+          },
+          "value": "0",
+          "expected": "... instead of seeing a saved-items list"
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Wishlist contents persist after logging out and back in",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in to a registered test account and has already added \"iMac\" to the wishlist (TC-01)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc11@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Log out",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/logout"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Logout')]"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Log back in with the same account",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/login"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc11@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Login",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "a[href*='route=account/wishlist'][href*='customer_token']"
+              },
+              "value": "30000"
+            }
+          ]
+        },
+        {
+          "text": "Verification: open the Wishlist page from the My Account page's \"Wish List\" link",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "a[href*='route=account/wishlist'][href*='customer_token']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//div[@id='wishlist']//td/a[normalize-space()='iMac']"
+          },
+          "expected": "\"iMac\" still appears on the Wishlist page."
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "Wishlist contents persist after refreshing the page",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in and is on the Wishlist page with \"iMac\" listed there",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc12@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Refresh the browser page",
+          "actions": [
+            {
+              "action": "refresh"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "h1"
+          },
+          "value": "My Wishlist",
+          "expected": "\"iMac\" still appears on the Wishlist page after the refresh."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//div[@id='wishlist']//td/a[normalize-space()='iMac']"
+          },
+          "expected": "\"iMac\" still appears on the Wishlist page after the refresh."
+        }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Removing the last saved product returns the wishlist to the empty state",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \"iMac\" is the only product listed there",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "Qa"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Runner"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac30.g9ha7izm.tc13@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "Qa!Runner2026x"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name='agree']"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "text": "Continue",
+                "tag": "button"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[contains(normalize-space(.),'Your Account Has Been Created')]"
+              },
+              "value": "30000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=41"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Add to Wish List']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              },
+              "value": "20000"
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//a[contains(@class,'btn-secondary') and contains(normalize-space(.),'Wish List')]"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//h1[normalize-space()='My Wishlist']"
+              },
+              "value": "20000"
+            }
+          ]
+        },
+        {
+          "text": "Use the remove option next to \"iMac\" on the Wishlist page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[@id='wishlist']//tr[.//a[normalize-space()='iMac']]//a[normalize-space()='Remove']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "h1"
+          },
+          "value": "My Wishlist",
+          "expected": "The Wishlist page shows the empty-wishlist message from TC-08."
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content #wishlist"
+          },
+          "value": "Your wish list is empty.",
+          "expected": "The Wishlist page shows the empty-wishlist message from TC-08."
+        }
+      ]
+    }
+  ]
+}

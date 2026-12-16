@@ -1,0 +1,53 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:22:59.8573681+02:00",
+  "finished": "2026-12-08T18:24:11.8910468+02:00",
+  "cases": [
+    {
+      "id": "TC-04",
+      "title": "An out-of-stock product shows an \u0022Out Of Stock\u0022 availability badge",
+      "jira": "PRAC-45",
+      "verdict": "Failed",
+      "durationSeconds": 72,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0060MacBook Air\u0060 product page (product_id=44)",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Read the product\u0027s stated availability",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Availability: Out Of Stock",
+          "expected": "The availability line reads \u0022Out Of Stock\u0022",
+          "actual": "\u2026uct Code: Product 17 Reward Points: 700 Availability: Out Of Stock 0 reviews / Write a review $1,202.00 Ex\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//*[contains(@class,\u0027badge\u0027)][normalize-space()=\u0027Out Of Stock\u0027]",
+          "expected": "... and is rendered as a highlighted badge rather than plain text.",
+          "actual": "No visible element for xpath=//*[contains(@class,\u0027badge\u0027)][normalize-space()=\u0027Out Of Stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

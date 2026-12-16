@@ -1,0 +1,60 @@
+{
+  "story": "PRAC-4",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:11:02.2463635+02:00",
+  "finished": "2026-12-08T18:11:37.3902891+02:00",
+  "cases": [
+    {
+      "id": "Q1",
+      "title": "no rating quick capture",
+      "verdict": "Failed",
+      "durationSeconds": 35.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "open",
+          "status": "done",
+          "screenshot": "Q1/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "click",
+          "status": "done",
+          "screenshot": "Q1/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//*[contains(normalize-space(.),\u0027review rating\u0027) and not(*)]",
+          "value": "1",
+          "expected": "(context) a rating message exists anywhere in DOM",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=#error-rating, [id^=\u0027error-rating\u0027]",
+          "value": "1",
+          "expected": "(context) a rating error container exists",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027alert\u0027 or contains(@class,\u0027toast-container\u0027) or @id=\u0027notification-box-top\u0027][1]",
+          "value": "rating",
+          "expected": "(context) alert container",
+          "actual": "",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "Q1/final.png",
+      "consoleLog": "Q1/console.log",
+      "networkLog": "Q1/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

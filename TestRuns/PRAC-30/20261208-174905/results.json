@@ -1,0 +1,483 @@
+{
+  "story": "PRAC-30",
+  "source": "TestCases/PRAC-30-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:53:02.4012469+02:00",
+  "finished": "2026-12-09T11:18:53.5178854+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Adding a product to the wishlist from a product listing page adds it and updates the header Wishlist count",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027iMac\u0027]]//*[@aria-label=\u0027Add to Wish List\u0027 or @title=\u0027Add to Wish List\u0027 or @data-bs-original-title=\u0027Add to Wish List\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/do\u2026",
+      "durationSeconds": 31.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and is viewing a product listing page containing \u0022iMac\u0022",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Add to Wish List\u0022 for \u0022iMac\u0022",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027iMac\u0027]]//*[@aria-label=\u0027Add to Wish List\u0027 or @title=\u0027Add to Wish List\u0027 or @data-bs-original-title=\u0027Add to Wish List\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/do\u2026",
+          "screenshot": "TC-01/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Adding a product to the wishlist from the product detail page adds it and updates the header Wishlist count",
+      "verdict": "Failed",
+      "durationSeconds": 31.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and is viewing the product detail page for \u0022MacBook\u0022",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Add to Wish List\u0022 on the product detail page",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027notification-box-top\u0027 or @id=\u0027notification-box-bottom\u0027 or @id=\u0027alert\u0027][normalize-space(.)!=\u0027\u0027]",
+          "value": "Success: You have added MacBook to your wish list",
+          "expected": "1. A confirmation that \u0022MacBook\u0022 was added to the wishlist is shown",
+          "actual": "Wish List (1) Success: You have added MacBook to your wish list ! Wish List (1)",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=header a[title=\u0027Wish List\u0027]",
+          "value": "1",
+          "expected": "2. The header Wishlist count increases by one (fresh account: 0 -\u003E 1)",
+          "actual": "",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Wishlist page lists the products the shopper has saved",
+      "verdict": "Failed",
+      "durationSeconds": 38.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and has already added \u0022iMac\u0022 to the wishlist (TC-01)",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "expected": "\u0022iMac\u0022 is listed on the Wishlist page.",
+          "actual": "No visible element for xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027iMac\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "Wishlist page offers the option to add a saved product to the cart",
+      "verdict": "Passed",
+      "durationSeconds": 30.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \u0022iMac\u0022 is listed there",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Add to Cart\u0022 next to \u0022iMac\u0022 on the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027notification-box-top\u0027 or @id=\u0027notification-box-bottom\u0027 or @id=\u0027alert\u0027][normalize-space(.)!=\u0027\u0027]",
+          "value": "Success: You have added iMac to your shopping cart",
+          "expected": "\u0022iMac\u0022 is added to the shopping cart.",
+          "actual": "1 item(s) - $170.00 Success: You have added iMac to your shopping cart ! View Cart Checkout",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Wishlist page offers the option to remove a saved product",
+      "verdict": "Passed",
+      "durationSeconds": 30.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \u0022iMac\u0022 is listed there \u2014 see Open question 2 for the exact remove control",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Use the remove option next to \u0022iMac\u0022 on the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "My Wishlist",
+          "expected": "\u0022iMac\u0022 no longer appears on the Wishlist page. (still on the Wishlist page)",
+          "actual": "My Wishlist",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "expected": "\u0022iMac\u0022 no longer appears on the Wishlist page.",
+          "actual": "not visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Removing a product from the wishlist updates the header Wishlist count",
+      "verdict": "Failed",
+      "durationSeconds": 36.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in, is on the Wishlist page, and \u0022iMac\u0022 is listed there",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Use the remove option next to \u0022iMac\u0022 on the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=header a[title=\u0027Wish List\u0027]",
+          "value": "0",
+          "expected": "The header Wishlist count decreases by one (1 -\u003E 0).",
+          "actual": "",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Adding the same product to the wishlist twice does not create a duplicate entry",
+      "verdict": "Failed",
+      "durationSeconds": 51,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and has already added \u0022iMac\u0022 to the wishlist (TC-01)",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Add to Wish List\u0022 for \u0022iMac\u0022 again, from the same or a different page",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Verification: open the Wishlist page via the confirmation\u0027s \u0022Wish List\u0022 link",
+          "status": "done",
+          "screenshot": "TC-07/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "value": "1",
+          "expected": "\u0022iMac\u0022 still appears exactly once on the Wishlist page",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=header a[title=\u0027Wish List\u0027]",
+          "value": "1",
+          "expected": "... and the header Wishlist count does not increase a second time (stays 1)",
+          "actual": "",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Wishlist page with no saved products shows an empty-state message",
+      "verdict": "Failed",
+      "durationSeconds": 35.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and has never added a product to the wishlist",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-08/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "My Wishlist",
+          "expected": "The page shows an empty-wishlist message instead of a product list (on the Wishlist page)",
+          "actual": "No visible element for css=h1 after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your wish list is empty.",
+          "expected": "The page shows an empty-wishlist message instead of a product list \u2014 wording captured live: \u0022Your wish list is empty.\u0022",
+          "actual": "New Customer Register Account By creating an account you will be able to shop faster, be up to date on an order\u0027s status, and keep track of the orders you have previously made. Continue Returning Customer I am a returning customer E-Mail Address Password Forgotten Password Login",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Guest clicking \u0022Add to Wish List\u0022 is not silently allowed to save a product",
+      "verdict": "Failed",
+      "durationSeconds": 27.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is not logged in and is viewing a product listing or product detail page",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Add to Wish List\u0022 for a product",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027notification-box-top\u0027 or @id=\u0027notification-box-bottom\u0027 or @id=\u0027alert\u0027][normalize-space(.)!=\u0027\u0027]",
+          "value": "You must login or create an account to save iMac to your wish list",
+          "expected": "The shopper is prompted to log in (or is redirected to the login page) instead of the product being silently saved \u2014 Needs verification, OQ1",
+          "actual": "No visible element for xpath=//*[@id=\u0027notification-box-top\u0027 or @id=\u0027notification-box-bottom\u0027 or @id=\u0027alert\u0027][normalize-space(.)!=\u0027\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "Guest opening the Wishlist page is not shown a normal saved-items list",
+      "verdict": "Passed",
+      "durationSeconds": 14.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Wishlist page",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The shopper is prompted to log in (or is redirected to the login page)",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#wishlist",
+          "value": "0",
+          "expected": "... instead of seeing a saved-items list",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-11",
+      "title": "Wishlist contents persist after logging out and back in",
+      "verdict": "Passed",
+      "durationSeconds": 48.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in to a registered test account and has already added \u0022iMac\u0022 to the wishlist (TC-01)",
+          "status": "done",
+          "screenshot": "TC-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Log out",
+          "status": "done",
+          "screenshot": "TC-11/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Log back in with the same account",
+          "status": "done",
+          "screenshot": "TC-11/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Verification: open the Wishlist page from the My Account page\u0027s \u0022Wish List\u0022 link",
+          "status": "done",
+          "screenshot": "TC-11/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "expected": "\u0022iMac\u0022 still appears on the Wishlist page.",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-12",
+      "title": "Wishlist contents persist after refreshing the page",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: invalid session id: session deleted as the browser has closed the connection",
+      "durationSeconds": 2004.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and is on the Wishlist page with \u0022iMac\u0022 listed there",
+          "status": "error",
+          "error": "invalid session id: session deleted as the browser has closed the connection",
+          "screenshot": "TC-12/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-13",
+      "title": "Removing the last saved product returns the wishlist to the empty state",
+      "verdict": "Error",
+      "note": "invalid session id: session deleted as the browser has closed the connection",
+      "durationSeconds": 56773.4,
+      "steps": [],
+      "checks": [],
+      "consoleLog": "TC-13/console.log",
+      "networkLog": "TC-13/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

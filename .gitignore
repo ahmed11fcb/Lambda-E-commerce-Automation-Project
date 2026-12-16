@@ -1,0 +1,29 @@
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Test results and generated reports (rebuilt on every run)
+SpecFlowSeleniumTests/TestResults/
+SpecFlowSeleniumTests/allure-report/
+allure-results/
+*.trx
+
+# SpecFlow generates these from the .feature files at build time
+*.feature.cs
+
+# Screen recordings: about 1.2 GB in total. The recordings that back each bug are attached to its Jira issue.
+*.avi
+
+# Raw console logs from local runs (they contain machine paths)
+TestRuns/**/console-run.txt
+TestRuns/**/run.log
+
+# Token-usage ledgers built from local Claude Code session transcripts
+evals/results/
+
+# Local secrets and per-user Claude Code settings
+.env
+.claude/settings.local.json

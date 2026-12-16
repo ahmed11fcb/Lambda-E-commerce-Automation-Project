@@ -1,0 +1,64 @@
+{
+  "story": "PRAC-4",
+  "source": "TestCases/PRAC-4-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:31:39.9098763+02:00",
+  "finished": "2026-12-08T18:31:59.4624913+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Submitting a valid name, review text and star rating shows the pending-approval confirmation",
+      "jira": "PRAC-53",
+      "verdict": "Passed",
+      "durationSeconds": 19.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-01/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-01/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for your review. It has been submitted to the webmaster for approval.",
+          "expected": "A green success alert appears directly beneath the \u0022Write a review\u0022 heading reading \u0022Thank you for your review. It has been submitted to the webmaster for approval.\u0022",
+          "actual": "\u2026ummy website for Web Automation Testing Thank you for your review. It has been submitted to the webmaster for approval.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

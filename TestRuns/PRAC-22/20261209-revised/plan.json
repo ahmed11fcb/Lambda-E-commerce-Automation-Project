@@ -1,0 +1,1232 @@
+{
+  "story": "PRAC-22",
+  "source": "TestCases/PRAC-22-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-01",
+      "jira": "PRAC-76",
+      "title": "Compare page shows the empty-state message when no products have been added",
+      "steps": [
+        {
+          "text": "Click the Compare icon in the store header",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "header a[aria-label='Compare'], header a[title='Compare'], header a[aria-label='Product Compare']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "h1"
+          },
+          "value": "Product Comparison",
+          "expected": "1. The compare page opens under the heading \"Product Comparison\""
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "You have not chosen any products to compare.",
+          "expected": "2. The page reads \"You have not chosen any products to compare.\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//div[@id='content']//a[normalize-space()='Continue']"
+          },
+          "expected": "3. A \"Continue\" button is shown, and no comparison table is rendered"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": "#content table"
+          },
+          "value": "0",
+          "expected": "3. A \"Continue\" button is shown, and no comparison table is rendered"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "jira": "PRAC-77",
+      "title": "\"Continue\" on the empty compare page returns the shopper to the homepage",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is on the empty compare page reached in TC-01",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Continue\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[@id='content']//a[normalize-space()='Continue']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "?route=common/home&language=en-gb",
+          "expected": "The store homepage opens — the browser lands on `?route=common/home&language=en-gb`."
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "jira": "PRAC-78",
+      "title": "Adding two products from the product listing page adds both and reports a count of 2",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is on the \"Laptops & Notebooks\" listing page (path=18) with \"Show\" set to \"100\", so all 75 products are on one page, and an empty comparison list",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/category&path=18&limit=100"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on the \"MacBook\" tile",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Success: You have added MacBook to your product comparison!')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "screenshot",
+              "value": "after-first-add.png"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on the \"MacBook Air\" tile",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook Air']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook Air']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "screenshot",
+              "value": "after-second-add.png"
+            }
+          ]
+        },
+        {
+          "text": "Verification: open the compare page (Expected Result 3)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "2",
+          "expected": "3. The compare page then lists both \"MacBook\" and \"MacBook Air\" as columns"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "3. The compare page then lists both \"MacBook\" and \"MacBook Air\" as columns"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][2]"
+          },
+          "value": "MacBook Air",
+          "expected": "3. The compare page then lists both \"MacBook\" and \"MacBook Air\" as columns"
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "jira": "PRAC-79",
+      "title": "Adding a product from its product page adds it and reports a count of 1",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is on the \"MacBook\" product page (product_id=43) with an empty comparison list",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Compare this Product\" button on the product page",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Success: You have added MacBook to your product comparison!')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "screenshot",
+              "value": "toast.png"
+            }
+          ]
+        },
+        {
+          "text": "Verification: open the compare page (Expected Result 2)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "1",
+          "expected": "2. The compare page then lists \"MacBook\" as its only column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "2. The compare page then lists \"MacBook\" as its only column"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "jira": "PRAC-80",
+      "title": "Compare page shows the compared products side by side with their attribute rows",
+      "steps": [
+        {
+          "text": "Precondition: Shopper has added \"MacBook\" and \"MacBook Air\" to compare (TC-03)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=44"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            }
+          ]
+        },
+        {
+          "text": "Open the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content table thead"
+          },
+          "value": "Product Details",
+          "expected": "1. \"MacBook\" and \"MacBook Air\" are shown as two columns of one table, under the \"Product Details\" header"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": "#content table"
+          },
+          "value": "1",
+          "expected": "1. ... two columns of one table ..."
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "2",
+          "expected": "1. \"MacBook\" and \"MacBook Air\" are shown as two columns"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "1. \"MacBook\" ... column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][2]"
+          },
+          "value": "MacBook Air",
+          "expected": "1. \"MacBook Air\" ... column"
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Product']"
+          },
+          "expected": "2. The table carries a row for \"Product\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Image']"
+          },
+          "expected": "2. The table carries a row for \"Image\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Price']"
+          },
+          "expected": "2. The table carries a row for \"Price\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Model']"
+          },
+          "expected": "2. The table carries a row for \"Model\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Brand']"
+          },
+          "expected": "2. The table carries a row for \"Brand\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Availability']"
+          },
+          "expected": "2. The table carries a row for \"Availability\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Rating']"
+          },
+          "expected": "2. The table carries a row for \"Rating\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Summary']"
+          },
+          "expected": "2. The table carries a row for \"Summary\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Weight']"
+          },
+          "expected": "2. The table carries a row for \"Weight\""
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Dimensions (L x W x H)']"
+          },
+          "expected": "2. The table carries a row for \"Dimensions (L x W x H)\""
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Price']]/td[2]"
+          },
+          "value": "$602.00",
+          "expected": "3. The \"Price\" row shows \"$602.00\" for \"MacBook\""
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Price']]/td[3]"
+          },
+          "value": "$1,202.00",
+          "expected": "3. ... \"$1,202.00\" for \"MacBook Air\""
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Rating']]/td[2]//i[contains(@class,'fa-star')]"
+          },
+          "value": "5",
+          "expected": "4. The \"Rating\" row shows a star strip ... (MacBook)"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Rating']]/td[3]//i[contains(@class,'fa-star')]"
+          },
+          "value": "5",
+          "expected": "4. The \"Rating\" row shows a star strip ... (MacBook Air)"
+        },
+        {
+          "check": "allTextContain",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Rating']]/td[position()>1]"
+          },
+          "value": "Based on 0 reviews.",
+          "expected": "4. ... and \"Based on 0 reviews.\" for each product"
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "jira": "PRAC-81",
+      "title": "A single compared product renders the comparison table, not the empty-state message",
+      "steps": [
+        {
+          "text": "Precondition: Shopper has added only \"MacBook\" to compare",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            }
+          ]
+        },
+        {
+          "text": "Open the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "1",
+          "expected": "1. The table is rendered with \"MacBook\" as its only product column and all of its attribute rows"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "1. The table is rendered with \"MacBook\" as its only product column"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Product' or normalize-space()='Image' or normalize-space()='Price' or normalize-space()='Model' or normalize-space()='Brand' or normalize-space()='Availability' or normalize-space()='Rating' or normalize-space()='Summary' or normalize-space()='Weight' or normalize-space()='Dimensions (L x W x H)']"
+          },
+          "value": "10",
+          "expected": "1. ... and all of its attribute rows"
+        },
+        {
+          "check": "textNotContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "You have not chosen any products to compare.",
+          "expected": "2. The message \"You have not chosen any products to compare.\" is not shown"
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "jira": "PRAC-82",
+      "title": "Products from different categories are compared in the same table as same-category ones",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is on the \"Laptops & Notebooks\" listing page (path=18) with \"Show\" set to \"100\", so all 75 products are on one page, and an empty comparison list",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/category&path=18&limit=100"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on the \"MacBook\" tile (a laptop)",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on the \"Canon EOS 5D\" tile (a camera)",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='Canon EOS 5D']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='Canon EOS 5D']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            }
+          ]
+        },
+        {
+          "text": "Open the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "2",
+          "expected": "1. Both \"MacBook\" and \"Canon EOS 5D\" are shown as columns of the same table"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "1. \"MacBook\" column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][2]"
+          },
+          "value": "Canon EOS 5D",
+          "expected": "1. \"Canon EOS 5D\" column"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr/td[1][normalize-space()='Product' or normalize-space()='Image' or normalize-space()='Price' or normalize-space()='Model' or normalize-space()='Brand' or normalize-space()='Availability' or normalize-space()='Rating' or normalize-space()='Summary' or normalize-space()='Weight' or normalize-space()='Dimensions (L x W x H)']"
+          },
+          "value": "10",
+          "expected": "2. The same attribute rows as TC-05 are present"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": ".alert-warning, .alert-danger"
+          },
+          "value": "0",
+          "expected": "2. ... with no warning about mixing categories"
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "jira": "PRAC-83",
+      "title": "Adding the same product twice leaves one column and the count unchanged",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is on the \"Laptops & Notebooks\" listing page (path=18) with \"Show\" set to \"100\", so all 75 products are on one page, and an empty comparison list",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/category&path=18&limit=100"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on the \"MacBook\" tile",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on the \"MacBook\" tile again",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            },
+            {
+              "action": "screenshot",
+              "value": "after-second-click.png"
+            }
+          ]
+        },
+        {
+          "text": "Open the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "1",
+          "expected": "2. The table shows \"MacBook\" exactly once (count after 2nd click: judged from after-second-click.png, ER1)"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "2. The table shows \"MacBook\" exactly once"
+        }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "jira": "PRAC-84",
+      "title": "Adding a fifth product keeps four columns and drops the first product added",
+      "steps": [
+        {
+          "text": "Precondition: Shopper is on the \"Laptops & Notebooks\" listing page (path=18) with \"Show\" set to \"100\", so all 75 products are on one page, and an empty comparison list",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/category&path=18&limit=100"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on \"MacBook\", then \"MacBook Air\", then \"MacBook Pro\", then \"Sony VAIO\"",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook Air']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook Air']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook Pro']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='MacBook Pro']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (3)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='Sony VAIO']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='Sony VAIO']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (4)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "screenshot",
+              "value": "after-fourth.png"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Compare this Product\" on \"Canon EOS 5D\"",
+          "actions": [
+            {
+              "action": "hover",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='Canon EOS 5D']]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//div[contains(@class,'product-thumb')][.//h4/a[normalize-space()='Canon EOS 5D']]//*[@aria-label='Compare this Product' or @title='Compare this Product' or @data-bs-original-title='Compare this Product']"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            },
+            {
+              "action": "screenshot",
+              "value": "after-fifth.png"
+            }
+          ]
+        },
+        {
+          "text": "Open the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "4",
+          "expected": "3. The table holds exactly four product columns"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook Air",
+          "expected": "3. ... \"MacBook Air\" column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][2]"
+          },
+          "value": "MacBook Pro",
+          "expected": "3. ... \"MacBook Pro\" column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][3]"
+          },
+          "value": "Sony VAIO",
+          "expected": "3. ... \"Sony VAIO\" column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][4]"
+          },
+          "value": "Canon EOS 5D",
+          "expected": "3. ... \"Canon EOS 5D\" column"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][normalize-space()='MacBook']"
+          },
+          "value": "0",
+          "expected": "4. \"MacBook\", the first product added, is no longer in the table"
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "jira": "PRAC-85",
+      "title": "Removing a product from the comparison table drops its column",
+      "steps": [
+        {
+          "text": "Precondition: Shopper has added \"MacBook\" and \"MacBook Air\" to compare (TC-03) and is on the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=44"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        },
+        {
+          "text": "Click \"Remove\" in the \"MacBook\" column",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content a[href*='remove=43']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "h1"
+          },
+          "value": "Product Comparison",
+          "expected": "1. The compare page reloads ..."
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "1",
+          "expected": "1. The compare page reloads with \"MacBook Air\" as its only product column"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook Air",
+          "expected": "1. ... \"MacBook Air\" as its only product column"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][normalize-space()='MacBook']"
+          },
+          "value": "0",
+          "expected": "2. \"MacBook\" is no longer listed"
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "jira": "PRAC-86",
+      "title": "The comparison table survives a refresh of the compare page",
+      "steps": [
+        {
+          "text": "Precondition: Shopper has added \"MacBook\" and \"MacBook Air\" to compare (TC-03) and is on the compare page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=44"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/compare"
+            }
+          ]
+        },
+        {
+          "text": "Refresh the browser page",
+          "actions": [
+            {
+              "action": "refresh"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "2",
+          "expected": "The table still shows \"MacBook\" and \"MacBook Air\" side by side, in the same order."
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "... \"MacBook\" first"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][2]"
+          },
+          "value": "MacBook Air",
+          "expected": "... \"MacBook Air\" second"
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "jira": "PRAC-87",
+      "title": "The comparison list survives navigating to the homepage and back",
+      "steps": [
+        {
+          "text": "Precondition: Shopper has added \"MacBook\" and \"MacBook Air\" to compare (TC-03)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=43"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (1)')]"
+              },
+              "value": "15000"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=44"
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "button[aria-label='Compare this Product']"
+              }
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert']//*[contains(normalize-space(.),'Product Compare (2)')]"
+              },
+              "value": "15000"
+            }
+          ]
+        },
+        {
+          "text": "Open the store homepage",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "https://ecommerce-playground.lambdatest.io/"
+            }
+          ]
+        },
+        {
+          "text": "Click the Compare icon in the store header",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "header a[aria-label='Compare'], header a[title='Compare'], header a[aria-label='Product Compare']"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1]"
+          },
+          "value": "2",
+          "expected": "The compare page still shows \"MacBook\" and \"MacBook Air\" side by side"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][1]"
+          },
+          "value": "MacBook",
+          "expected": "... \"MacBook\""
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "xpath": "//table//tr[td[1][normalize-space()='Product']]/td[position()>1][2]"
+          },
+          "value": "MacBook Air",
+          "expected": "... \"MacBook Air\""
+        },
+        {
+          "check": "textNotContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "You have not chosen any products to compare.",
+          "expected": "... and the empty-state message is not shown."
+        }
+      ]
+    }
+  ]
+}

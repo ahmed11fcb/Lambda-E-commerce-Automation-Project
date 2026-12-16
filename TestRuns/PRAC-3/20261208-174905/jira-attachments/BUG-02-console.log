@@ -1,0 +1,1 @@
+[  36.4s] uncaught exception: TypeError: $(...).observe is not a function (https://ecommerce-playground.lambdatest.io/index.php?route=checkout/cart:828)

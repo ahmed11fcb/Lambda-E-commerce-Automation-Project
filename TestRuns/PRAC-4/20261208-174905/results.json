@@ -1,0 +1,853 @@
+{
+  "story": "PRAC-4",
+  "source": "TestCases/PRAC-4-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:20:34.4834012+02:00",
+  "finished": "2026-12-08T18:31:21.4398785+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Submitting a valid name, review text and star rating shows the pending-approval confirmation",
+      "jira": "PRAC-53",
+      "verdict": "Error",
+      "note": "The HTTP request to the remote WebDriver server for URL http://localhost:54244/session/b4bf4f5cdb4e6d610e804107077e9a65/url timed out after 60 seconds.",
+      "durationSeconds": 96.2,
+      "steps": [],
+      "checks": [],
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-02",
+      "title": "A review text shorter than 25 characters is rejected with the length warning",
+      "jira": "PRAC-54",
+      "verdict": "Failed",
+      "durationSeconds": 51.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated QA test review\u0022 \u2014 24 characters \u2014 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-02/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-02/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-02/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Warning: Review Text must be between 25 and 1000 characters!",
+          "expected": "1. A red alert appears beneath the \u0022Write a review\u0022 heading reading \u0022Warning: Review Text must be between 25 and 1000 characters!\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Thank you for your review",
+          "expected": "2. No success message is shown \u2014 the review is not submitted",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-03",
+      "title": "Submitting with no star rating selected is rejected with the rating warning",
+      "jira": "PRAC-55",
+      "verdict": "Failed",
+      "durationSeconds": 55.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form with no star rating selected",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-03/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Leave every star rating control unselected",
+          "status": "done",
+          "screenshot": "TC-03/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-03/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Warning: Please select a review rating!",
+          "expected": "1. A red alert appears beneath the \u0022Write a review\u0022 heading reading \u0022Warning: Please select a review rating!\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Thank you for your review",
+          "expected": "2. No success message is shown \u2014 the review is not submitted",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-04",
+      "title": "A newly submitted review is not shown in the Reviews list or the review count",
+      "jira": "PRAC-56",
+      "verdict": "Failed",
+      "durationSeconds": 34,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), whose Reviews list currently reads \u0022There are no reviews for this product.\u0022",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Submit a valid review as in TC-01 and confirm the success alert appears",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Reload the product page",
+          "status": "done",
+          "screenshot": "TC-04/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the \u0022Reviews\u0022 tab and read the review list",
+          "status": "done",
+          "screenshot": "TC-04/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Read the review count shown beside the star rating on the review form",
+          "status": "done",
+          "screenshot": "TC-04/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#tab-review",
+          "value": "There are no reviews for this product.",
+          "expected": "1. The Reviews list still reads \u0022There are no reviews for this product.\u0022",
+          "actual": "Be the first to write a review for this product. Write a review Your Name Your Review Rating Bad Good CONTINUE",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//a[contains(normalize-space(),\u0027reviews\u0027)][1]",
+          "value": "0 reviews",
+          "expected": "2. The review count still reads \u00220 reviews\u0022",
+          "actual": "0 reviews",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-05",
+      "title": "A review text of exactly 25 characters is accepted",
+      "jira": "PRAC-57",
+      "verdict": "Passed",
+      "durationSeconds": 53,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated QA test review.\u0022 \u2014 exactly 25 characters \u2014 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-05/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-05/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for your review. It has been submitted to the webmaster for approval.",
+          "expected": "The success alert \u0022Thank you for your review. It has been submitted to the webmaster for approval.\u0022 is shown",
+          "actual": "\u2026ummy website for Web Automation Testing Thank you for your review. It has been submitted to the webmaster for approval.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-06",
+      "title": "A review text of exactly 1000 characters is accepted",
+      "jira": "PRAC-58",
+      "verdict": "Passed",
+      "durationSeconds": 24.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter a review text of exactly 1000 characters, built by repeating \u0022Automated test review. \u0022 and trimming to length, in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-06/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-06/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for your review. It has been submitted to the webmaster for approval.",
+          "expected": "The success alert \u0022Thank you for your review. It has been submitted to the webmaster for approval.\u0022 is shown \u2014 1000 characters is the inclusive upper limit.",
+          "actual": "\u2026ummy website for Web Automation Testing Thank you for your review. It has been submitted to the webmaster for approval.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-07",
+      "title": "A review text of 1001 characters is rejected with the length warning",
+      "jira": "PRAC-59",
+      "verdict": "Failed",
+      "durationSeconds": 45.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter a review text of exactly 1001 characters in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-07/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-07/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-07/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Warning: Review Text must be between 25 and 1000 characters!",
+          "expected": "1. The red alert \u0022Warning: Review Text must be between 25 and 1000 characters!\u0022 is shown",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-text",
+          "value": "Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated te",
+          "expected": "2. The \u0022Your Review\u0022 field does not truncate the typed text \u2014 the whole 1001 characters are sent",
+          "actual": "Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. Automated test review. A\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-08",
+      "title": "An empty Name is rejected with the name length warning",
+      "jira": "PRAC-60",
+      "verdict": "Failed",
+      "durationSeconds": 18.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the \u0022Your Name\u0022 field empty",
+          "status": "done",
+          "screenshot": "TC-08/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-08/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-08/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-08/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Warning: Review Name must be between 3 and 25 characters!",
+          "expected": "1. The red alert \u0022Warning: Review Name must be between 3 and 25 characters!\u0022 is shown",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Thank you for your review",
+          "expected": "2. No success message is shown \u2014 the review is not submitted",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-09",
+      "title": "Choosing the \u00220\u0022 clear-rating control counts as no rating",
+      "jira": "PRAC-61",
+      "verdict": "Error",
+      "note": "The HTTP request to the remote WebDriver server for URL http://localhost:51387/session/9aae51f75a1d5696a25bfc1b27391cea/url timed out after 60 seconds.",
+      "durationSeconds": 67.3,
+      "steps": [],
+      "checks": [],
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-10-r1",
+      "title": "The 1, 3 and 5 star ratings are each accepted (rating 1)",
+      "jira": "PRAC-62",
+      "verdict": "Passed",
+      "durationSeconds": 28.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-10-r1/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-10-r1/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-10-r1/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the star rating under test \u2014 repeat the case once for each of 1, 3 and 5 (this run: 1)",
+          "status": "done",
+          "screenshot": "TC-10-r1/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-10-r1/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for your review. It has been submitted to the webmaster for approval.",
+          "expected": "The success alert \u0022Thank you for your review. It has been submitted to the webmaster for approval.\u0022 is shown for the 1-star rating",
+          "actual": "\u2026ummy website for Web Automation Testing Thank you for your review. It has been submitted to the webmaster for approval.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10-r1/final.png",
+      "video": "TC-10-r1/recording.avi",
+      "consoleLog": "TC-10-r1/console.log",
+      "networkLog": "TC-10-r1/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-10-r3",
+      "title": "The 1, 3 and 5 star ratings are each accepted (rating 3)",
+      "jira": "PRAC-62",
+      "verdict": "Passed",
+      "durationSeconds": 43.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-10-r3/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-10-r3/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-10-r3/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the star rating under test \u2014 repeat the case once for each of 1, 3 and 5 (this run: 3)",
+          "status": "done",
+          "screenshot": "TC-10-r3/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-10-r3/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for your review. It has been submitted to the webmaster for approval.",
+          "expected": "The success alert \u0022Thank you for your review. It has been submitted to the webmaster for approval.\u0022 is shown for the 3-star rating",
+          "actual": "\u2026ummy website for Web Automation Testing Thank you for your review. It has been submitted to the webmaster for approval.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10-r3/final.png",
+      "video": "TC-10-r3/recording.avi",
+      "consoleLog": "TC-10-r3/console.log",
+      "networkLog": "TC-10-r3/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-10-r5",
+      "title": "The 1, 3 and 5 star ratings are each accepted (rating 5)",
+      "jira": "PRAC-62",
+      "verdict": "Passed",
+      "durationSeconds": 20.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-10-r5/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-10-r5/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-10-r5/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the star rating under test \u2014 repeat the case once for each of 1, 3 and 5 (this run: 5)",
+          "status": "done",
+          "screenshot": "TC-10-r5/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-10-r5/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for your review. It has been submitted to the webmaster for approval.",
+          "expected": "The success alert \u0022Thank you for your review. It has been submitted to the webmaster for approval.\u0022 is shown for the 5-star rating",
+          "actual": "\u2026ummy website for Web Automation Testing Thank you for your review. It has been submitted to the webmaster for approval.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10-r5/final.png",
+      "video": "TC-10-r5/recording.avi",
+      "consoleLog": "TC-10-r5/console.log",
+      "networkLog": "TC-10-r5/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-11",
+      "title": "A successful submission clears the name, review text and star rating",
+      "jira": "PRAC-63",
+      "verdict": "Failed",
+      "durationSeconds": 29.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) and has just submitted a valid review as in TC-01, with the success alert on screen",
+          "status": "done",
+          "screenshot": "TC-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Read the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-11/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Read the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-11/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Read the star rating controls",
+          "status": "done",
+          "screenshot": "TC-11/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#input-author",
+          "value": "",
+          "expected": "1. The \u0022Your Name\u0022 field is empty",
+          "actual": "QA Bot",
+          "passed": false
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-text",
+          "value": "",
+          "expected": "2. The \u0022Your Review\u0022 field is empty",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#form-review input[name=\u0027rating\u0027]:checked",
+          "value": "0",
+          "expected": "3. No star rating is selected",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-12-a",
+      "title": "A Name shorter than 3 or longer than 25 characters is rejected (2-character name (\u0022QA\u0022))",
+      "jira": "PRAC-64",
+      "verdict": "Failed",
+      "durationSeconds": 22.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-12-a/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter a Name of the length under test \u2014 run the case once with a 2-character name (\u0022QA\u0022) and once with a 26-character name (this run: \u0022QA\u0022)",
+          "status": "done",
+          "screenshot": "TC-12-a/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-12-a/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-12-a/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-12-a/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Warning: Review Name must be between 3 and 25 characters!",
+          "expected": "Both lengths produce the red alert \u0022Warning: Review Name must be between 3 and 25 characters!\u0022 (this run: 2-character name (\u0022QA\u0022))",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-12-a/final.png",
+      "video": "TC-12-a/recording.avi",
+      "consoleLog": "TC-12-a/console.log",
+      "networkLog": "TC-12-a/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-12-b",
+      "title": "A Name shorter than 3 or longer than 25 characters is rejected (26-character name)",
+      "jira": "PRAC-64",
+      "verdict": "Failed",
+      "durationSeconds": 29.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-12-b/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter a Name of the length under test \u2014 run the case once with a 2-character name (\u0022QA\u0022) and once with a 26-character name (this run: \u0022QA Bot Automated Name 26ch\u0022)",
+          "status": "done",
+          "screenshot": "TC-12-b/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-12-b/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the 5-star rating",
+          "status": "done",
+          "screenshot": "TC-12-b/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-12-b/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Warning: Review Name must be between 3 and 25 characters!",
+          "expected": "Both lengths produce the red alert \u0022Warning: Review Name must be between 3 and 25 characters!\u0022 (this run: 26-character name)",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-12-b/final.png",
+      "video": "TC-12-b/recording.avi",
+      "consoleLog": "TC-12-b/console.log",
+      "networkLog": "TC-12-b/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-13",
+      "title": "The missing-rating warning masks the review-text warning when both are invalid",
+      "jira": "PRAC-65",
+      "verdict": "Failed",
+      "durationSeconds": 27.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-13/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the \u0022Your Name\u0022 field empty",
+          "status": "done",
+          "screenshot": "TC-13/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022x\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-13/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Leave every star rating control unselected",
+          "status": "done",
+          "screenshot": "TC-13/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click the \u0022Write Review\u0022 button",
+          "status": "done",
+          "screenshot": "TC-13/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[contains(@class,\u0027alert-danger\u0027) or contains(@class,\u0027invalid-feedback\u0027) or contains(@class,\u0027text-danger\u0027)][normalize-space()!=\u0027\u0027]",
+          "value": "1",
+          "expected": "1. Exactly one alert is shown, not three",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "value": "Warning: Please select a review rating!",
+          "expected": "2. That alert reads \u0022Warning: Please select a review rating!\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-13/final.png",
+      "video": "TC-13/recording.avi",
+      "consoleLog": "TC-13/console.log",
+      "networkLog": "TC-13/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

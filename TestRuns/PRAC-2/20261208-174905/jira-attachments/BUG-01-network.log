@@ -1,0 +1,5 @@
+[  32.0s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png
+[  32.8s] FAILED net::ERR_CONNECTION_CLOSED Font GET https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/webfonts/fa-solid-900.woff2
+[  32.8s] FAILED net::ERR_CONNECTION_CLOSED Font GET https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/webfonts/fa-regular-400.woff2
+[  33.5s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png
+[  34.0s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png

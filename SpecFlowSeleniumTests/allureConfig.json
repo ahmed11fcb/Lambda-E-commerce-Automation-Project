@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/allure-framework/allure-csharp/2.15.0/src/Allure.SpecFlow/Schemas/allureConfig.schema.json",
+  "allure": {
+    "directory": "allure-results",
+    "title": "SpecFlow Selenium Tests",
+    "failExceptions": [
+      "NUnit.Framework.AssertionException",
+      "NUnit.Framework.MultipleAssertException",
+      "BlockedByBugException"
+    ],
+    "links": [
+      "https://your-domain.atlassian.net/browse/{issue}"
+    ]
+  },
+  "specflow": {
+    "stepArguments": {
+      "convertToParameters": "true",
+      "paramNameRegex": "",
+      "paramValueRegex": ""
+    },
+    "grouping": {
+      "behaviors": {
+        "story": "^(PRAC-[0-9]+)$"
+      }
+    },
+    "links": {
+      "issue": "^(PRAC-[0-9]+)$"
+    }
+  }
+}

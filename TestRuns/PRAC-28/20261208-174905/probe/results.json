@@ -1,0 +1,78 @@
+{
+  "story": "PRAC-28-probe",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T17:52:01.1316373+02:00",
+  "finished": "2026-12-08T17:52:30.5132367+02:00",
+  "cases": [
+    {
+      "id": "P-01",
+      "title": "Probe: submit the live form with all its fields filled",
+      "verdict": "Failed",
+      "durationSeconds": 16,
+      "steps": [
+        {
+          "number": 1,
+          "text": "fill",
+          "status": "done",
+          "screenshot": "P-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "agree",
+          "status": "done",
+          "screenshot": "P-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "submit",
+          "status": "done",
+          "screenshot": "P-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "zzzz-probe",
+          "expected": "probe dump",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Your Account Has Been Created! Your Accou\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-01/final.png",
+      "consoleLog": "P-01/console.log",
+      "networkLog": "P-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "P-02",
+      "title": "Probe: submit empty form",
+      "verdict": "Failed",
+      "durationSeconds": 13.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "submit",
+          "status": "done",
+          "screenshot": "P-02/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "zzzz-probe",
+          "expected": "probe dump",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Register Register Account If you already \u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-02/final.png",
+      "consoleLog": "P-02/console.log",
+      "networkLog": "P-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

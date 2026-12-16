@@ -1,0 +1,4 @@
+[   6.4s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png)
+[   7.2s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png)
+[   7.2s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png)
+[  64.4s] uncaught exception: TypeError: $(...).observe is not a function (https://ecommerce-playground.lambdatest.io/index.php?route=checkout/cart:822)

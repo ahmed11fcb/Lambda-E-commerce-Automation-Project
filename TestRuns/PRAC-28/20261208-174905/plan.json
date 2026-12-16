@@ -1,0 +1,1643 @@
+{
+  "story": "PRAC-28",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Registering with all required fields and an accepted Privacy Policy creates the account",
+      "steps": [
+        {
+          "text": "Enter \"John\" in First Name",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"Smith\" in Last Name",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"testuser+<timestamp>@example.com\" in E-Mail",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc01k9@example.com"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"+12025550123\" in Telephone",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"SecurePass123!\" in Password",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"SecurePass123!\" in Password Confirm",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "h1"
+          },
+          "value": "Your Account Has Been Created",
+          "expected": "1. The account is created"
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/success",
+          "expected": "2. The visitor is signed in and taken to the account success page"
+        },
+        {
+          "check": "visible",
+          "target": {
+            "text": "Logout",
+            "tag": "a"
+          },
+          "expected": "2. The visitor is signed in and taken to the account success page"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "Submitting without accepting the Privacy Policy blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc02k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Leave \"I have read and agree to the Privacy Policy\" unchecked",
+          "actions": []
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "1. Registration is blocked"
+        },
+        {
+          "check": "textContains",
+          "value": "agree to the Privacy Policy",
+          "target": {
+            "css": ".alert"
+          },
+          "expected": "2. The visitor is prompted to accept the Privacy Policy"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "A telephone number without a country code shows the validation message",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc03k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"07911123456\" (no country code) in Telephone",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "07911123456"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Enter valid phone number with country code!",
+          "expected": "The system shows the validation message \"Enter valid phone number with country code!\""
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "Choosing \"No\" for the newsletter subscription creates an account without a subscription",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc04k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Select \"No\" for the newsletter subscription radio",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//input[@type='radio'][@name='newsletter'][@value='0']"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "h1"
+          },
+          "value": "Your Account Has Been Created",
+          "expected": "1. The account is created"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "Missing First Name blocks registration",
+      "steps": [
+        {
+          "text": "Fill in Last Name, E-Mail, Telephone, Password and Password Confirm with valid values, leaving First Name empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc05k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and First Name is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@id='input-firstname']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and First Name is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "TC-06",
+      "title": "Missing Last Name blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, E-Mail, Telephone, Password and Password Confirm with valid values, leaving Last Name empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc06k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and Last Name is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@id='input-lastname']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and Last Name is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "TC-07",
+      "title": "Missing E-Mail blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, Telephone, Password and Password Confirm with valid values, leaving E-Mail empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and E-Mail is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@id='input-email']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and E-Mail is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Missing Telephone blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values, leaving Telephone empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc08k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and Telephone is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@placeholder='Telephone']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and Telephone is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "TC-09",
+      "title": "Missing Password blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone and Password Confirm with valid values, leaving Password empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc09k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and Password is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@id='input-password']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and Password is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "TC-10",
+      "title": "Missing Password Confirm blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone and Password with valid values, leaving Password Confirm empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc10k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and Password Confirm is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@placeholder='Password Confirm']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and Password Confirm is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "TC-11",
+      "title": "Password and Password Confirm mismatch blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail and Telephone with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc11k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"SecurePass123!\" in Password",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"DifferentPass456!\" in Password Confirm",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "DifferentPass456!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and the system indicates the password confirmation does not match the password — exact message wording unconfirmed, see Open question 4."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@placeholder='Password Confirm']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and the system indicates the password confirmation does not match the password — exact message wording unconfirmed, see Open question 4."
+        }
+      ]
+    },
+    {
+      "id": "TC-12",
+      "title": "An invalid e-mail format blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, Telephone, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"testuser.example.com\" (missing \"@\") in E-Mail",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "testuser.example.com"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and the system indicates the e-mail address is not valid — exact message wording unconfirmed, see Open question 5."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@id='input-email']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and the system indicates the e-mail address is not valid — exact message wording unconfirmed, see Open question 5."
+        }
+      ]
+    },
+    {
+      "id": "TC-13",
+      "title": "Registering with an e-mail address already in use blocks registration",
+      "steps": [
+        {
+          "text": "Precondition: A customer account already exists for \"testuser+<timestamp>@example.com\" (created in TC-01)",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc13existingk9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "h1"
+              }
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=account/logout"
+            },
+            {
+              "action": "goto",
+              "value": "index.php?route=account/register"
+            }
+          ]
+        },
+        {
+          "text": "Fill in First Name, Last Name, Telephone, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter the e-mail address used in TC-01 in E-Mail",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc13existingk9@example.com"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and the system indicates the e-mail address is already registered — exact message wording unconfirmed, see Open question 6."
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": ".alert"
+          },
+          "value": "already registered",
+          "expected": "Registration is blocked and the system indicates the e-mail address is already registered — exact message wording unconfirmed, see Open question 6."
+        }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Choosing \"Yes\" for the newsletter subscription creates an account with a subscription",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc14k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Select \"Yes\" for the newsletter subscription radio",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "xpath": "//input[@type='radio'][@name='newsletter'][@value='1']"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "h1"
+          },
+          "value": "Your Account Has Been Created",
+          "expected": "1. The account is created"
+        }
+      ]
+    },
+    {
+      "id": "TC-15",
+      "title": "A password shorter than the minimum allowed length is rejected",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail and Telephone with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r2tc15k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"a\" (one character) in Password",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "a"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"a\" (one character) in Password Confirm",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "a"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and the system indicates the password is too short — exact minimum length unconfirmed, see Open question 2."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@id='input-password']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and the system indicates the password is too short — exact minimum length unconfirmed, see Open question 2."
+        }
+      ]
+    },
+    {
+      "id": "TC-16",
+      "title": "The newsletter Yes/No radio's default selection on page load",
+      "steps": [
+        {
+          "text": "Look at the newsletter subscription \"Yes\" / \"No\" radio buttons",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "#input-newsletter"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": {
+            "xpath": "//input[@type='radio'][@name='newsletter']"
+          },
+          "value": "2",
+          "expected": "The default selection (Yes, No, or neither) is recorded so TC-04 and TC-14 can be scripted correctly — see Open question 1. (precondition of the step: a Yes and a No radio exist)"
+        }
+      ]
+    }
+  ]
+}

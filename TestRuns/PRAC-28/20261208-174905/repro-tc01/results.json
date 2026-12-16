@@ -1,0 +1,51 @@
+{
+  "story": "PRAC-28 (repro)",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:21:33.5917516+02:00",
+  "finished": "2026-12-08T18:22:22.7513315+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Registering with all required fields and an accepted Privacy Policy creates the account",
+      "verdict": "Error",
+      "note": "Step 4 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 49.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Enter \u0022John\u0022 in First Name",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022Smith\u0022 in Last Name",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022testuser\u002B\u003Ctimestamp\u003E@example.com\u0022 in E-Mail",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Enter \u0022\u002B12025550123\u0022 in Telephone",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-01/step-04.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

@@ -1,0 +1,1023 @@
+{
+ "story": "PRAC-29",
+ "source": "TestCases/PRAC-29-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": true,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-01",
+   "title": "Successful login with a valid registered email and password",
+   "steps": [
+    {
+     "text": "Precondition: The customer has a registered account and is on the Login page (account registered through the site as qa.runner.prac29.d916nfzjk@example.com, then logged out)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.d916nfzjk@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter the registered account's email address in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac29.d916nfzjk@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Enter the registered account's password in the \"Password\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "Qa!Runner2026x"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Login\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "6000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "visible",
+     "expected": "1. The customer is signed in",
+     "target": {
+      "css": "#column-right a[href*=\"route=account/logout\"]"
+     }
+    },
+    {
+     "check": "urlContains",
+     "expected": "2. The browser is taken to the account page",
+     "value": "route=account/account"
+    },
+    {
+     "check": "textContains",
+     "expected": "2. The browser is taken to the account page",
+     "target": {
+      "css": "#content"
+     },
+     "value": "My Account"
+    }
+   ]
+  },
+  {
+   "id": "TC-02",
+   "title": "Login with an unregistered email address shows an error and keeps the customer signed out",
+   "steps": [
+    {
+     "text": "Precondition: The customer is on the Login page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter an email address that is not registered to any account in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "notregistered@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Enter any value in the \"Password\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "WrongPassword123!"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Login\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countAtLeast",
+     "expected": "1. An error message is displayed — exact text needs verification, see Open question 1",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+     },
+     "value": "1"
+    },
+    {
+     "check": "urlContains",
+     "expected": "2. The customer remains on the Login page and is not signed in",
+     "value": "route=account/login"
+    },
+    {
+     "check": "visible",
+     "expected": "2. The customer remains on the Login page and is not signed in",
+     "target": {
+      "css": "#form-login"
+     }
+    },
+    {
+     "check": "notVisible",
+     "expected": "2. The customer remains on the Login page and is not signed in",
+     "target": {
+      "css": "#column-right a[href*=\"route=account/logout\"]"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "title": "Forgotten-password request for a registered email starts the reset flow",
+   "steps": [
+    {
+     "text": "Precondition: The customer has a registered account and has forgotten the password, and is on the Login page (account registered through the site as qa.runner.prac29.d92hstxvw@example.com, then logged out)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.d92hstxvw@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Forgotten Password\" link",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login a[href*=\"route=account/forgotten\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-forgotten"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter the registered account's email address in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-forgotten #input-email"
+       },
+       "value": "qa.runner.prac29.d92hstxvw@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Submit the password-reset request",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-forgotten button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": ".alert"
+       },
+       "value": "20000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "expected": "The system starts the password-reset process for that email address (request accepted, shopper returned to Login) — receipt of the reset email is manual-only (no inbox)",
+     "value": "route=account/login"
+    },
+    {
+     "check": "visible",
+     "expected": "The system starts the password-reset process for that email address — a confirmation is shown",
+     "target": {
+      "css": ".alert-success"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-04",
+   "title": "\"Continue\" in the New Customer section opens the registration page",
+   "steps": [
+    {
+     "text": "Precondition: A visitor without an account is on the Login page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Locate the \"New Customer\" / \"Register Account\" section on the Login page",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "xpath": "//h2[normalize-space()='New Customer']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click its \"Continue\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@class='card-body'][h2[normalize-space()='New Customer']]//a[normalize-space()='Continue']"
+       }
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "expected": "The browser is taken to the account registration page.",
+     "value": "route=account/register"
+    },
+    {
+     "check": "textContains",
+     "expected": "The browser is taken to the account registration page.",
+     "target": {
+      "css": "h1"
+     },
+     "value": "Register Account"
+    }
+   ]
+  },
+  {
+   "id": "TC-05",
+   "title": "Login attempt with an empty email field is blocked",
+   "steps": [
+    {
+     "text": "Precondition: The customer is on the Login page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Leave the \"E-Mail Address\" field empty",
+     "actions": []
+    },
+    {
+     "text": "Enter any value in the \"Password\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "AnyValue123!"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Login\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "expected": "1. The customer is not signed in",
+     "value": "route=account/login"
+    },
+    {
+     "check": "visible",
+     "expected": "1. The customer is not signed in",
+     "target": {
+      "css": "#form-login"
+     }
+    },
+    {
+     "check": "notVisible",
+     "expected": "1. The customer is not signed in",
+     "target": {
+      "css": "#column-right a[href*=\"route=account/logout\"]"
+     }
+    },
+    {
+     "check": "countAtLeast",
+     "expected": "2. A validation message is shown — exact text needs verification, see Open question 3",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+     },
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "id": "TC-06",
+   "title": "Login attempt with an empty password field is blocked",
+   "steps": [
+    {
+     "text": "Precondition: The customer is on the Login page (account registered through the site as qa.runner.prac29.d9wo6miqz@example.com, then logged out)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.d9wo6miqz@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter any registered email address in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac29.d9wo6miqz@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Leave the \"Password\" field empty",
+     "actions": []
+    },
+    {
+     "text": "Click the \"Login\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "expected": "1. The customer is not signed in",
+     "value": "route=account/login"
+    },
+    {
+     "check": "visible",
+     "expected": "1. The customer is not signed in",
+     "target": {
+      "css": "#form-login"
+     }
+    },
+    {
+     "check": "notVisible",
+     "expected": "1. The customer is not signed in",
+     "target": {
+      "css": "#column-right a[href*=\"route=account/logout\"]"
+     }
+    },
+    {
+     "check": "countAtLeast",
+     "expected": "2. A validation message is shown — exact text needs verification, see Open question 3",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+     },
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "id": "TC-07",
+   "title": "Login with a registered email and an incorrect password shows an error",
+   "steps": [
+    {
+     "text": "Precondition: The customer has a registered account and is on the Login page (account registered through the site as qa.runner.prac29.d9th966nb@example.com, then logged out)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.d9th966nb@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter the registered account's email address in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac29.d9th966nb@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Enter a password that does not match the account (e.g. `WrongPassword123!`) in the \"Password\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "WrongPassword123!"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Login\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countAtLeast",
+     "expected": "1. An error message is displayed — exact text needs verification, see Open question 1",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+     },
+     "value": "1"
+    },
+    {
+     "check": "urlContains",
+     "expected": "2. The customer remains on the Login page and is not signed in",
+     "value": "route=account/login"
+    },
+    {
+     "check": "visible",
+     "expected": "2. The customer remains on the Login page and is not signed in",
+     "target": {
+      "css": "#form-login"
+     }
+    },
+    {
+     "check": "notVisible",
+     "expected": "2. The customer remains on the Login page and is not signed in",
+     "target": {
+      "css": "#column-right a[href*=\"route=account/logout\"]"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-08",
+   "title": "Forgotten-password request for an unregistered email",
+   "steps": [
+    {
+     "text": "Precondition: The customer is on the Login page and does not have a registered account under the email they will use",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Forgotten Password\" link",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login a[href*=\"route=account/forgotten\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-forgotten"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter an email address that is not registered to any account in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-forgotten #input-email"
+       },
+       "value": "notregistered@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Submit the password-reset request",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-forgotten button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": ".alert"
+       },
+       "value": "15000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countAtLeast",
+     "expected": "The system's response for an unregistered address is shown — wording judged in review (Open question 4)",
+     "target": {
+      "css": ".alert"
+     },
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "id": "TC-09",
+   "title": "Failed login attempt retains the entered email address",
+   "steps": [
+    {
+     "text": "Precondition: The customer has a registered account and is on the Login page (account registered through the site as qa.runner.prac29.d9otfyojw@example.com, then logged out)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.d9otfyojw@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter the registered account's email address in the \"E-Mail Address\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac29.d9otfyojw@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Enter a password that does not match the account in the \"Password\" field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "WrongPassword123!"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Login\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    },
+    {
+     "text": "Look at the \"E-Mail Address\" field after the error is shown",
+     "actions": [
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')] | //div[contains(@class,'invalid-feedback')] | //*[contains(@class,'text-danger')]"
+       },
+       "value": "5000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "The \"E-Mail Address\" field still contains the value entered in step 1.",
+     "target": {
+      "css": "#form-login #input-email"
+     },
+     "value": "qa.runner.prac29.d9otfyojw@example.com"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[  28.1s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png)
+[  28.3s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png)
+[  28.4s] error [network]: Failed to load resource: the server responded with a status of 404 (Not Found) (https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png)
+[  80.7s] uncaught exception: TypeError: $(...).observe is not a function (https://ecommerce-playground.lambdatest.io/index.php?route=checkout/cart:822)
+[  81.1s] console.error: Bootstrap doesn't allow more than one instance per element. Bound instance: bs.tooltip.
+[  81.4s] console.error: Bootstrap doesn't allow more than one instance per element. Bound instance: bs.tooltip.
+[  82.0s] uncaught exception: TypeError: $(...).observe is not a function (https://ecommerce-playground.lambdatest.io/?route=checkout/cart&language=en-gb:272)
+[  84.8s] uncaught exception: TypeError: $(...).observe is not a function (https://ecommerce-playground.lambdatest.io/?route=checkout/cart&language=en-gb:272)
+[  86.3s] uncaught exception: TypeError: $(...).observe is not a function (https://ecommerce-playground.lambdatest.io/?route=checkout/cart&language=en-gb:272)

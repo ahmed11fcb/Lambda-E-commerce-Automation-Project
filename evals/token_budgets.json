@@ -1,0 +1,35 @@
+{
+  "_comment": "Per-skill token budget for ONE user story. metric is 'fresh' (input + cache writes + output, the part that drives cost) or 'total' (fresh + cache reads). Set max_tokens_per_story to null to report without judging. Tune these from the averages the eval prints once you have a few runs.",
+  "jira-test-cases": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "jira-publish-test-cases": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "create-feature-files": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "automate-test-cases": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "review-and-fix": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "explore-website-to-jira": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "execute-test-cases": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  },
+  "create-bug-report": {
+    "metric": "fresh",
+    "max_tokens_per_story": null
+  }
+}

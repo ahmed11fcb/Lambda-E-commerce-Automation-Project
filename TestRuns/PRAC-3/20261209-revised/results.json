@@ -1,0 +1,489 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T17:00:23.5609103+02:00",
+  "finished": "2026-12-09T17:12:40.7738658+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Selecting the required \u0022Size\u0022 option and adding to cart succeeds",
+      "jira": "PRAC-42",
+      "verdict": "Passed",
+      "durationSeconds": 56,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89)",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 from the required \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Leave the quantity field at its default value",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "TC-01/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=.alert-success",
+          "value": "Apple Cinema 30\u0022 to your shopping cart",
+          "expected": "1. A success notification confirms \u0060Apple Cinema 30\u0022\u0060 was added to the shopping cart",
+          "actual": "Success: You have added Apple Cinema 30\u0022 to your shopping cart !",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "Size required!",
+          "expected": "2. No inline validation error is shown against the \u0022Size\u0022 dropdown",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-02",
+      "title": "Adding to cart without choosing the required \u0022Size\u0022 option shows an inline error",
+      "jira": "PRAC-43",
+      "verdict": "Passed",
+      "durationSeconds": 24.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with the \u0022Size\u0022 dropdown left on \u0022--- Please Select ---\u0022",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the required \u0022Size\u0022 dropdown on its \u0022--- Please Select ---\u0022 placeholder",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "TC-02/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=.alert-success",
+          "value": "0",
+          "expected": "1. The product is not added to the cart \u2014 no success notification appears",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//select[@id=\u0027input-option-241\u0027]/following::*[normalize-space()=\u0027Size required!\u0027][1]",
+          "expected": "2. The message \u0022Size required!\u0022 appears inline, directly beneath the \u0022Size\u0022 dropdown",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-03",
+      "title": "Selecting a Size variant with a surcharge raises the displayed price",
+      "jira": "PRAC-44",
+      "verdict": "Failed",
+      "durationSeconds": 23.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) showing the base price \u0022$122.00\u0022",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$142.00",
+          "expected": "The main product price updates from \u0022$122.00\u0022 to \u0022$142.00\u0022 \u2014 the base price plus the $20.00 surcharge shown on the option label \u2014 without the page reloading.",
+          "actual": "$122.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-04",
+      "title": "An out-of-stock product shows an \u0022Out Of Stock\u0022 availability badge",
+      "jira": "PRAC-45",
+      "verdict": "Failed",
+      "durationSeconds": 34.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0060MacBook Air\u0060 product page (product_id=44)",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Read the product\u0027s stated availability",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Availability: Out Of Stock",
+          "expected": "The availability line reads \u0022Out Of Stock\u0022",
+          "actual": "\u2026uct Code: Product 17 Reward Points: 700 Availability: Out Of Stock 0 reviews / Write a review $1,202.00 Ex\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//*[contains(@class,\u0027badge\u0027)][normalize-space()=\u0027Out Of Stock\u0027]",
+          "expected": "... and is rendered as a highlighted badge rather than plain text.",
+          "actual": "No visible element for xpath=//*[contains(@class,\u0027badge\u0027)][normalize-space()=\u0027Out Of Stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-05",
+      "title": "The \u0022Add to Cart\u0022 button on an out-of-stock product is disabled and relabelled",
+      "jira": "PRAC-46",
+      "verdict": "Failed",
+      "durationSeconds": 33.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060MacBook Air\u0060 product page (product_id=44), whose availability is \u0022Out Of Stock\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Look at the \u0022Add to Cart\u0022 button \u2014 the product page\u0027s only purchase control",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Attempt to click the \u0022Add to Cart\u0022 button",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Success: You have added MacBook Air",
+          "expected": "3. Clicking has no effect \u2014 the product cannot be added to the cart, and no backorder is offered (checked first, while any notification is still on screen)",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software MacBook Air MacBook Air Brand: Apple Pro\u2026",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//button[@id=\u0027button-cart\u0027][@disabled]",
+          "value": "1",
+          "expected": "1. The button is disabled",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#button-cart",
+          "value": "Out Of Stock",
+          "expected": "2. The button is labelled \u0022Out Of Stock\u0022 instead of \u0022Add to Cart\u0022",
+          "actual": "ADD TO CART",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-06",
+      "title": "Choosing a Size after the validation error clears the error and adds the product",
+      "jira": "PRAC-47",
+      "verdict": "Passed",
+      "durationSeconds": 21.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) and has already triggered the \u0022Size required!\u0022 error by clicking \u0022Add to Cart\u0022 with no option chosen (TC-02)",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=.alert-success",
+          "value": "to your shopping cart",
+          "expected": "1. A success notification confirms the product was added to the shopping cart",
+          "actual": "Success: You have added Apple Cinema 30\u0022 to your shopping cart !",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "Size required!",
+          "expected": "2. The \u0022Size required!\u0022 message is no longer displayed",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software Apple Cinema 30\u0022 Apple Cinema 30\u0022 Brand:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-07",
+      "title": "Selecting a Size variant with a price reduction lowers the displayed price",
+      "jira": "PRAC-48",
+      "verdict": "Failed",
+      "durationSeconds": 16.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) showing the base price \u0022$122.00\u0022",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Small (-$15.20)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "xpath=//h1/following::h2[1]",
+          "value": "$106.80",
+          "expected": "The main product price updates from \u0022$122.00\u0022 to \u0022$106.80\u0022 \u2014 the base price less the $15.20 shown on the option label.",
+          "actual": "$122.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-08",
+      "title": "Switching between two Size variants recalculates from the base price, not cumulatively",
+      "jira": "PRAC-49",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for xpath=//h1/following::h2[1][normalize-space()=\u0027$142.00\u0027] after 5s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 32.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with \u0022Large (\u002B$20.00)\u0022 already selected, so the displayed price is \u0022$142.00\u0022",
+          "status": "error",
+          "error": "No visible element for xpath=//h1/following::h2[1][normalize-space()=\u0027$142.00\u0027] after 5s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-08/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-09",
+      "title": "Returning the Size dropdown to its placeholder restores the base price",
+      "jira": "PRAC-50",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for xpath=//h1/following::h2[1][normalize-space()=\u0027$142.00\u0027] after 5s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 37.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with \u0022Large (\u002B$20.00)\u0022 already selected, so the displayed price is \u0022$142.00\u0022",
+          "status": "error",
+          "error": "No visible element for xpath=//h1/following::h2[1][normalize-space()=\u0027$142.00\u0027] after 5s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-09/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-10",
+      "title": "The chosen Size is recorded against the product in the cart",
+      "jira": "PRAC-51",
+      "verdict": "Passed",
+      "durationSeconds": 44.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with an empty cart (fresh browser session)",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-10/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "TC-10/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the shopping cart page",
+          "status": "done",
+          "screenshot": "TC-10/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#shopping-cart",
+          "value": "Apple Cinema 30\u0022",
+          "expected": "1. The cart lists \u0060Apple Cinema 30\u0022\u0060",
+          "actual": "\u2026IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL Apple Cinema 30\u0022 - Model: Product 15 - Size: Large - Rew\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#shopping-cart",
+          "value": "Size: Large",
+          "expected": "2. The line item records the chosen option \u2014 \u0022Size: Large\u0022 \u2014 beneath the product name",
+          "actual": "\u2026 Apple Cinema 30\u0022 - Model: Product 15 - Size: Large - Reward Points: 200 $140.00 $278.00 Su\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 1,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-11",
+      "title": "The quantity field refuses a non-numeric value",
+      "jira": "PRAC-52",
+      "verdict": "Failed",
+      "durationSeconds": 27.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with \u0022Large (\u002B$20.00)\u0022 selected in the \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Clear the quantity field",
+          "status": "done",
+          "screenshot": "TC-11/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Type \u0022abc\u0022 into the quantity field",
+          "status": "done",
+          "screenshot": "TC-11/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#input-quantity",
+          "value": "",
+          "expected": "The quantity field does not hold \u0022abc\u0022 \u2014 the typed text is rejected and the field is left empty",
+          "actual": "abc",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

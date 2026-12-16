@@ -1,0 +1,1269 @@
+{
+ "story": "PRAC-26",
+ "source": "TestCases/PRAC-26-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": true,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-01",
+   "jira": "PRAC-88",
+   "title": "Updating an item's quantity recalculates its line total and the cart totals",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and is on the cart page with that one line at quantity \"1\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"2\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "2"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "1. The quantity field for \"MacBook\" reads \"2\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     },
+     "value": "2"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The \"Unit Price\" column still reads \"$602.00\" and the \"Total\" column now reads \"$1,204.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[4]"
+     },
+     "value": "$602.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The \"Unit Price\" column still reads \"$602.00\" and the \"Total\" column now reads \"$1,204.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[5]"
+     },
+     "value": "$1,204.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The cart's \"Sub-Total\" reads \"$1,000.00\" and its \"Total\" reads \"$1,204.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$1,000.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The cart's \"Sub-Total\" reads \"$1,000.00\" and its \"Total\" reads \"$1,204.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$1,204.00"
+    },
+    {
+     "check": "countEquals",
+     "expected": "4. \"MacBook\" is still the only line in the cart",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr"
+     },
+     "value": "1"
+    },
+    {
+     "check": "visible",
+     "expected": "4. \"MacBook\" is still the only line in the cart",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-02",
+   "jira": "PRAC-89",
+   "title": "Removing one of two items deletes it and updates the totals",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" and \"Sony VAIO\" to the cart, and is on the cart page showing both lines at quantity \"1\" — \"Sub-Total\" \"$1,500.00\", \"Total\" \"$1,804.00\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=46"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Remove\" control on the \"MacBook\" line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//a[contains(@href,'cart.remove')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "notVisible",
+     "expected": "1. The \"MacBook\" line disappears and \"Sony VAIO\" is the only line left",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     }
+    },
+    {
+     "check": "countEquals",
+     "expected": "1. The \"MacBook\" line disappears and \"Sony VAIO\" is the only line left",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr"
+     },
+     "value": "1"
+    },
+    {
+     "check": "visible",
+     "expected": "1. The \"MacBook\" line disappears and \"Sony VAIO\" is the only line left",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+     }
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" reads \"$1,000.00\" and its \"Total\" reads \"$1,202.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$1,000.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" reads \"$1,000.00\" and its \"Total\" reads \"$1,202.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$1,202.00"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "3. The empty-cart message is not shown",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your shopping cart is empty!"
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "jira": "PRAC-90",
+   "title": "Removing the only item in the cart empties it",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and is on the cart page with that one line",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Remove\" control on the \"MacBook\" line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//a[contains(@href,'cart.remove')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. The cart page reads \"Your shopping cart is empty!\"",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your shopping cart is empty!"
+    },
+    {
+     "check": "countEquals",
+     "expected": "2. No cart line table is rendered any more",
+     "target": {
+      "css": "#output-cart table"
+     },
+     "value": "0"
+    },
+    {
+     "check": "textContains",
+     "expected": "3. The header cart summary reads \"0 item(s) - $0.00\"",
+     "target": {
+      "css": "header.pg-header"
+     },
+     "value": "0 item(s) - $0.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-04",
+   "jira": "PRAC-91",
+   "title": "Opening an empty cart shows the empty-cart state",
+   "steps": [
+    {
+     "text": "Open the cart page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. The page reads \"Your shopping cart is empty!\"",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your shopping cart is empty!"
+    },
+    {
+     "check": "visible",
+     "expected": "2. A \"Continue\" button is shown, linking to the store homepage (index.php?route=common/home)",
+     "target": {
+      "xpath": "//div[@id='content']//a[normalize-space()='Continue'][contains(@href,'route=common/home')]"
+     }
+    },
+    {
+     "check": "notVisible",
+     "expected": "3. Neither the \"Use Coupon Code\" nor the \"Estimate Shipping & Taxes\" panel is shown",
+     "target": {
+      "text": "Use Coupon Code"
+     }
+    },
+    {
+     "check": "notVisible",
+     "expected": "3. Neither the \"Use Coupon Code\" nor the \"Estimate Shipping & Taxes\" panel is shown",
+     "target": {
+      "text": "Estimate Shipping & Taxes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-05",
+   "jira": "PRAC-92",
+   "title": "Updating the quantities of two different items recalculates both lines and the cart totals",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" and \"Sony VAIO\" to the cart, and is on the cart page showing both lines at quantity \"1\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=46"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"2\" and click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "2"
+      },
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"Sony VAIO\" line with \"3\" and click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+       },
+       "value": "3"
+      },
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+       }
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "1. The \"MacBook\" line reads quantity \"2\" with a \"Total\" of \"$1,204.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     },
+     "value": "2"
+    },
+    {
+     "check": "textEquals",
+     "expected": "1. The \"MacBook\" line reads quantity \"2\" with a \"Total\" of \"$1,204.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[5]"
+     },
+     "value": "$1,204.00"
+    },
+    {
+     "check": "valueEquals",
+     "expected": "2. The \"Sony VAIO\" line reads quantity \"3\" with a \"Total\" of \"$3,606.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+     },
+     "value": "3"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The \"Sony VAIO\" line reads quantity \"3\" with a \"Total\" of \"$3,606.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]/td[5]"
+     },
+     "value": "$3,606.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The cart's \"Sub-Total\" reads \"$4,000.00\" and its \"Total\" reads \"$4,810.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$4,000.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The cart's \"Sub-Total\" reads \"$4,000.00\" and its \"Total\" reads \"$4,810.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$4,810.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-06",
+   "jira": "PRAC-93",
+   "title": "An updated quantity survives a refresh of the cart page",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and is on the cart page with that one line",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"2\" and click \"Update\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "2"
+      },
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Refresh the browser page",
+     "actions": [
+      {
+       "action": "refresh"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "1. The \"MacBook\" line still reads quantity \"2\" with a \"Total\" of \"$1,204.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     },
+     "value": "2"
+    },
+    {
+     "check": "textEquals",
+     "expected": "1. The \"MacBook\" line still reads quantity \"2\" with a \"Total\" of \"$1,204.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[5]"
+     },
+     "value": "$1,204.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" still reads \"$1,000.00\" and its \"Total\" \"$1,204.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$1,000.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" still reads \"$1,000.00\" and its \"Total\" \"$1,204.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$1,204.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-07",
+   "title": "Setting an item's quantity to \"0\" removes it from the cart",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" and \"Sony VAIO\" to the cart, and is on the cart page showing both lines at quantity \"1\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=46"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"0\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "0"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "notVisible",
+     "expected": "1. The \"MacBook\" line is gone from the cart — the store treats a quantity of \"0\" as a removal",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     }
+    },
+    {
+     "check": "countEquals",
+     "expected": "2. No validation message is shown",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger') or contains(@class,'alert-warning') or contains(@class,'invalid-feedback') or contains(@class,'text-danger')][not(contains(.,'Products marked with ***'))][not(normalize-space()='***')]"
+     },
+     "value": "0"
+    },
+    {
+     "check": "countEquals",
+     "expected": "3. \"Sony VAIO\" is left as the only line, with \"Sub-Total\" \"$1,000.00\" and \"Total\" \"$1,202.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr"
+     },
+     "value": "1"
+    },
+    {
+     "check": "visible",
+     "expected": "3. \"Sony VAIO\" is left as the only line, with \"Sub-Total\" \"$1,000.00\" and \"Total\" \"$1,202.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+     }
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. \"Sony VAIO\" is left as the only line, with \"Sub-Total\" \"$1,000.00\" and \"Total\" \"$1,202.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$1,000.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. \"Sony VAIO\" is left as the only line, with \"Sub-Total\" \"$1,000.00\" and \"Total\" \"$1,202.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$1,202.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-08",
+   "title": "Setting an item's quantity to a non-numeric value removes it from the cart",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" and \"Sony VAIO\" to the cart, and is on the cart page showing both lines at quantity \"1\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=46"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='Sony VAIO']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"abc\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "abc"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countAtLeast",
+     "expected": "1. The quantity field accepts the letters — it is a plain text input, not a number input",
+     "target": {
+      "xpath": "//div[@id='output-cart']//input[@name='quantity'][@type='text']"
+     },
+     "value": "1"
+    },
+    {
+     "check": "notVisible",
+     "expected": "2. The \"MacBook\" line is gone from the cart after the update",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     }
+    },
+    {
+     "check": "countEquals",
+     "expected": "3. No validation message is shown anywhere on the page",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger') or contains(@class,'alert-warning') or contains(@class,'invalid-feedback') or contains(@class,'text-danger')][not(contains(.,'Products marked with ***'))][not(normalize-space()='***')]"
+     },
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "id": "TC-09",
+   "title": "Lowering a quantity back to \"1\" restores the original totals",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and has already updated that line to quantity \"2\" (TC-01)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "2"
+      },
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"1\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "1. The \"MacBook\" line reads quantity \"1\" with a \"Total\" of \"$602.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     },
+     "value": "1"
+    },
+    {
+     "check": "textEquals",
+     "expected": "1. The \"MacBook\" line reads quantity \"1\" with a \"Total\" of \"$602.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[5]"
+     },
+     "value": "$602.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" reads \"$500.00\" and its \"Total\" reads \"$602.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$500.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" reads \"$500.00\" and its \"Total\" reads \"$602.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$602.00"
+    },
+    {
+     "check": "visible",
+     "expected": "3. The line is still in the cart — \"1\" is a valid quantity, not a removal",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-10",
+   "title": "A large in-stock quantity is accepted and the totals scale with it",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and is on the cart page with that one line",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"100\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "100"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "1. The \"MacBook\" line reads quantity \"100\" with a \"Total\" of \"$60,200.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     },
+     "value": "100"
+    },
+    {
+     "check": "textEquals",
+     "expected": "1. The \"MacBook\" line reads quantity \"100\" with a \"Total\" of \"$60,200.00\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[5]"
+     },
+     "value": "$60,200.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" reads \"$50,000.00\" and its \"Total\" reads \"$60,200.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$50,000.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The cart's \"Sub-Total\" reads \"$50,000.00\" and its \"Total\" reads \"$60,200.00\"",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$60,200.00"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "3. No stock warning is shown and the product name is not marked with \"***\"",
+     "value": "Products marked with *** are not available"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "3. No stock warning is shown and the product name is not marked with \"***\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[2]"
+     },
+     "value": "***"
+    }
+   ]
+  },
+  {
+   "id": "TC-11",
+   "title": "A quantity beyond available stock is accepted but flagged with \"***\"",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and is on the cart page with that one line",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"9999\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "9999"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Update\" control on that line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. The page warns \"Products marked with *** are not available in the desired quantity or not in stock!\"",
+     "value": "Products marked with *** are not available in the desired quantity or not in stock!"
+    },
+    {
+     "check": "textContains",
+     "expected": "2. The \"MacBook\" line is marked with \"***\" and still holds quantity \"9999\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[2]"
+     },
+     "value": "***"
+    },
+    {
+     "check": "valueEquals",
+     "expected": "2. The \"MacBook\" line is marked with \"***\" and still holds quantity \"9999\"",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+     },
+     "value": "9999"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The update is not rejected — the totals recalculate for the full 9999 units (602 x 9999)",
+     "target": {
+      "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]/td[5]"
+     },
+     "value": "$6,019,398.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The update is not rejected — the totals recalculate for the full 9999 units (500 x 9999)",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Sub-Total']]/td[2]"
+     },
+     "value": "$4,999,500.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "3. The update is not rejected — the totals recalculate for the full 9999 units",
+     "target": {
+      "xpath": "//tfoot[@id='checkout-total']/tr[td[1][normalize-space()='Total']]/td[2]"
+     },
+     "value": "$6,019,398.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-12",
+   "title": "The header cart summary follows a quantity update and a removal",
+   "steps": [
+    {
+     "text": "Precondition: Shopper has a fresh session and has added \"MacBook\" to the cart, and is on the cart page with that one line — the header reads \"1 item(s) - $602.00\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the quantity of the \"MacBook\" line with \"2\" and click \"Update\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//input[@name='quantity']"
+       },
+       "value": "2"
+      },
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Click the \"Remove\" control on the \"MacBook\" line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='MacBook']]//a[contains(@href,'cart.remove')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "2. After the removal the header cart summary reads \"0 item(s) - $0.00\"",
+     "target": {
+      "css": "header.pg-header"
+     },
+     "value": "0 item(s) - $0.00"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/evals/skill_token_eval.py\" --hook",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

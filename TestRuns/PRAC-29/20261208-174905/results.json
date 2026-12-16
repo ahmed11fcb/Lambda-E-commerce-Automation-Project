@@ -1,0 +1,553 @@
+{
+  "story": "PRAC-29",
+  "source": "TestCases/PRAC-29-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:46:11.7382676+02:00",
+  "finished": "2026-12-08T18:50:32.928491+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Successful login with a valid registered email and password",
+      "verdict": "Passed",
+      "durationSeconds": 39.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer has a registered account and is on the Login page (account registered through the site as qa.runner.prac29.r2ydb34k@example.com, then logged out)",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter the registered account\u0027s email address in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter the registered account\u0027s password in the \u0022Password\u0022 field",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Login\u0022 button",
+          "status": "done",
+          "screenshot": "TC-01/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "css=#column-right a[href*=\u0022route=account/logout\u0022]",
+          "expected": "1. The customer is signed in",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/account",
+          "expected": "2. The browser is taken to the account page",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/account\u0026language=en-gb\u0026customer_token=<redacted>",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "My Account",
+          "expected": "2. The browser is taken to the account page",
+          "actual": "My Account Edit your account information Change yo\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Login with an unregistered email address shows an error and keeps the customer signed out",
+      "verdict": "Passed",
+      "durationSeconds": 16.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer is on the Login page",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter an email address that is not registered to any account in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter any value in the \u0022Password\u0022 field",
+          "status": "done",
+          "screenshot": "TC-02/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Login\u0022 button",
+          "status": "done",
+          "screenshot": "TC-02/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027)] | //div[contains(@class,\u0027invalid-feedback\u0027)] | //*[contains(@class,\u0027text-danger\u0027)]",
+          "value": "1",
+          "expected": "1. An error message is displayed \u2014 exact text needs verification, see Open question 1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "2. The customer remains on the Login page and is not signed in",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#form-login",
+          "expected": "2. The customer remains on the Login page and is not signed in",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "css=#column-right a[href*=\u0022route=account/logout\u0022]",
+          "expected": "2. The customer remains on the Login page and is not signed in",
+          "actual": "not visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Forgotten-password request for a registered email starts the reset flow",
+      "verdict": "Passed",
+      "durationSeconds": 33,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer has a registered account and has forgotten the password, and is on the Login page (account registered through the site as qa.runner.prac29.r2rku234@example.com, then logged out)",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Forgotten Password\u0022 link",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter the registered account\u0027s email address in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-03/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Submit the password-reset request",
+          "status": "done",
+          "screenshot": "TC-03/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The system starts the password-reset process for that email address (request accepted, shopper returned to Login) \u2014 receipt of the reset email is manual-only (no inbox)",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=.alert-success",
+          "expected": "The system starts the password-reset process for that email address \u2014 a confirmation is shown",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "\u0022Continue\u0022 in the New Customer section opens the registration page",
+      "verdict": "Passed",
+      "durationSeconds": 21.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A visitor without an account is on the Login page",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Locate the \u0022New Customer\u0022 / \u0022Register Account\u0022 section on the Login page",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click its \u0022Continue\u0022 button",
+          "status": "done",
+          "screenshot": "TC-04/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/register",
+          "expected": "The browser is taken to the account registration page.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/register\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=h1",
+          "value": "Register Account",
+          "expected": "The browser is taken to the account registration page.",
+          "actual": "Register Account",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Login attempt with an empty email field is blocked",
+      "verdict": "Passed",
+      "durationSeconds": 16.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer is on the Login page",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the \u0022E-Mail Address\u0022 field empty",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter any value in the \u0022Password\u0022 field",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Login\u0022 button",
+          "status": "done",
+          "screenshot": "TC-05/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "1. The customer is not signed in",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#form-login",
+          "expected": "1. The customer is not signed in",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "css=#column-right a[href*=\u0022route=account/logout\u0022]",
+          "expected": "1. The customer is not signed in",
+          "actual": "not visible",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027)] | //div[contains(@class,\u0027invalid-feedback\u0027)] | //*[contains(@class,\u0027text-danger\u0027)]",
+          "value": "1",
+          "expected": "2. A validation message is shown \u2014 exact text needs verification, see Open question 3",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Login attempt with an empty password field is blocked",
+      "verdict": "Passed",
+      "durationSeconds": 44.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer is on the Login page (account registered through the site as qa.runner.prac29.r2d0vu2e@example.com, then logged out)",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter any registered email address in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Leave the \u0022Password\u0022 field empty",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Login\u0022 button",
+          "status": "done",
+          "screenshot": "TC-06/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "1. The customer is not signed in",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#form-login",
+          "expected": "1. The customer is not signed in",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "css=#column-right a[href*=\u0022route=account/logout\u0022]",
+          "expected": "1. The customer is not signed in",
+          "actual": "not visible",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027)] | //div[contains(@class,\u0027invalid-feedback\u0027)] | //*[contains(@class,\u0027text-danger\u0027)]",
+          "value": "1",
+          "expected": "2. A validation message is shown \u2014 exact text needs verification, see Open question 3",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Login with a registered email and an incorrect password shows an error",
+      "verdict": "Passed",
+      "durationSeconds": 34.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer has a registered account and is on the Login page (account registered through the site as qa.runner.prac29.r2mfhjqd@example.com, then logged out)",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter the registered account\u0027s email address in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter a password that does not match the account (e.g. \u0060WrongPassword123!\u0060) in the \u0022Password\u0022 field",
+          "status": "done",
+          "screenshot": "TC-07/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Login\u0022 button",
+          "status": "done",
+          "screenshot": "TC-07/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027)] | //div[contains(@class,\u0027invalid-feedback\u0027)] | //*[contains(@class,\u0027text-danger\u0027)]",
+          "value": "1",
+          "expected": "1. An error message is displayed \u2014 exact text needs verification, see Open question 1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "2. The customer remains on the Login page and is not signed in",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#form-login",
+          "expected": "2. The customer remains on the Login page and is not signed in",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "css=#column-right a[href*=\u0022route=account/logout\u0022]",
+          "expected": "2. The customer remains on the Login page and is not signed in",
+          "actual": "not visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Forgotten-password request for an unregistered email",
+      "verdict": "Passed",
+      "durationSeconds": 17.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer is on the Login page and does not have a registered account under the email they will use",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Forgotten Password\u0022 link",
+          "status": "done",
+          "screenshot": "TC-08/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter an email address that is not registered to any account in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-08/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Submit the password-reset request",
+          "status": "done",
+          "screenshot": "TC-08/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "css=.alert",
+          "value": "1",
+          "expected": "The system\u0027s response for an unregistered address is shown \u2014 wording judged in review (Open question 4)",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Failed login attempt retains the entered email address",
+      "verdict": "Passed",
+      "durationSeconds": 38.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: The customer has a registered account and is on the Login page (account registered through the site as qa.runner.prac29.r20qi1hp@example.com, then logged out)",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter the registered account\u0027s email address in the \u0022E-Mail Address\u0022 field",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter a password that does not match the account in the \u0022Password\u0022 field",
+          "status": "done",
+          "screenshot": "TC-09/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Login\u0022 button",
+          "status": "done",
+          "screenshot": "TC-09/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Look at the \u0022E-Mail Address\u0022 field after the error is shown",
+          "status": "done",
+          "screenshot": "TC-09/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#form-login #input-email",
+          "value": "qa.runner.prac29.r20qi1hp@example.com",
+          "expected": "The \u0022E-Mail Address\u0022 field still contains the value entered in step 1.",
+          "actual": "qa.runner.prac29.r20qi1hp@example.com",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

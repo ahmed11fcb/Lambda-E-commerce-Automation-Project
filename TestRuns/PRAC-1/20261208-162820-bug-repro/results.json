@@ -1,0 +1,163 @@
+{
+  "story": "PRAC-1",
+  "source": "TestCases/PRAC-1-test-cases.md (TC-02, TC-07, TC-10, TC-11) - bug reproduction",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-08T16:28:23.6828754+02:00",
+  "finished": "2026-12-08T16:29:30.888223+02:00",
+  "cases": [
+    {
+      "id": "BUG-01",
+      "title": "Header category dropdown opens but its options are not visible",
+      "verdict": "Failed",
+      "durationSeconds": 33.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Wait for the home page to finish loading",
+          "status": "done",
+          "screenshot": "BUG-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022All Categories\u0022 dropdown in the header search bar",
+          "status": "done",
+          "screenshot": "BUG-01/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=button.pg-cat-btn[aria-expanded=\u0022true\u0022]",
+          "value": "1",
+          "expected": "(context) the dropdown reports itself open",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[contains(@class,\u0027pg-search-cat\u0027)]//a[normalize-space(.)=\u0027Laptops \u0026 Notebooks\u0027]",
+          "expected": "The category list is shown and \u0022Laptops \u0026 Notebooks\u0022 can be selected",
+          "actual": "No visible element for xpath=//div[contains(@class,\u0027pg-search-cat\u0027)]//a[normalize-space(.)=\u0027Laptops \u0026 Notebooks\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=.pg-search-cat .dropdown-menu a.dropdown-item",
+          "value": "1",
+          "expected": "Every category option is visible",
+          "actual": "0",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-01/final.png",
+      "video": "BUG-01/recording.avi",
+      "consoleLog": "BUG-01/console.log",
+      "networkLog": "BUG-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-02",
+      "title": "Header category dropdown has no \u0022All Categories\u0022 option",
+      "verdict": "Failed",
+      "durationSeconds": 23.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Wait for the home page to finish loading",
+          "status": "done",
+          "screenshot": "BUG-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022All Categories\u0022 dropdown in the header search bar",
+          "status": "done",
+          "screenshot": "BUG-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=.pg-search-cat .dropdown-menu a.dropdown-item",
+          "value": "8",
+          "expected": "(context) the dropdown holds 8 category options in the page source",
+          "actual": "8",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//div[contains(@class,\u0027pg-search-cat\u0027)]//a[normalize-space(.)=\u0027All Categories\u0027]",
+          "value": "1",
+          "expected": "The list includes an \u0022All Categories\u0022 option to clear a selected category",
+          "actual": "0",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-02/final.png",
+      "video": "BUG-02/recording.avi",
+      "consoleLog": "BUG-02/console.log",
+      "networkLog": "BUG-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-03",
+      "title": "Header search box is cleared on the search results page",
+      "verdict": "Failed",
+      "durationSeconds": 10.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Enter \u0022iMac\u0022 in the header search box",
+          "status": "done",
+          "screenshot": "BUG-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Search\u0022 button",
+          "status": "done",
+          "screenshot": "BUG-03/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Look at the header search box on the results page",
+          "status": "done",
+          "screenshot": "BUG-03/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "Search - iMac",
+          "expected": "(context) the search results page for \u0022iMac\u0022 opens",
+          "actual": "Search - iMac",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=form.pg-search input[name=\u0022search\u0022]",
+          "value": "iMac",
+          "expected": "The header search box still contains \u0022iMac\u0022",
+          "actual": "",
+          "passed": false
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-search",
+          "value": "iMac",
+          "expected": "(context) the results-page Search Criteria box contains \u0022iMac\u0022",
+          "actual": "iMac",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-03/final.png",
+      "video": "BUG-03/recording.avi",
+      "consoleLog": "BUG-03/console.log",
+      "networkLog": "BUG-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

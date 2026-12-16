@@ -1,0 +1,69 @@
+{
+  "story": "PRAC-28-probe3-20261209",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T16:56:42.7981879+02:00",
+  "finished": "2026-12-09T16:56:57.7043769+02:00",
+  "cases": [
+    {
+      "id": "P-06",
+      "title": "Probe: submit empty form with Privacy Policy toggle on, read inline messages",
+      "verdict": "Failed",
+      "durationSeconds": 14.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "agree",
+          "status": "done",
+          "screenshot": "P-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "submit",
+          "status": "done",
+          "screenshot": "P-06/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#error-firstname",
+          "value": "zzzz",
+          "expected": "first",
+          "actual": "First Name must be between 1 and 32 characters!",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#error-lastname",
+          "value": "zzzz",
+          "expected": "last",
+          "actual": "Last Name must be between 1 and 32 characters!",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#error-email",
+          "value": "zzzz",
+          "expected": "email",
+          "actual": "E-Mail Address does not appear to be valid!",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#error-password",
+          "value": "zzzz",
+          "expected": "password",
+          "actual": "Password must be between 6 and 40 characters!",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-06/final.png",
+      "consoleLog": "P-06/console.log",
+      "networkLog": "P-06/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

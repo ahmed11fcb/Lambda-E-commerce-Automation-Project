@@ -1,0 +1,424 @@
+{
+  "story": "PRAC-21",
+  "source": "TestCases/PRAC-21-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:33:20.559335+02:00",
+  "finished": "2026-12-08T18:39:18.4137752+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Sorting by \u0022Price (Low \u003E High)\u0022 reorders the grid from the lowest price upward",
+      "jira": "PRAC-66",
+      "verdict": "Passed",
+      "durationSeconds": 23.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page, which holds 75 products across more than one page",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the \u0022Sort By:\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Select \u0022Price (Low \u003E High)\u0022",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#input-sort option:checked",
+          "value": "Price (Low \u003E High)",
+          "expected": "1. The listing reloads with \u0022Price (Low \u003E High)\u0022 still selected in the \u0022Sort By:\u0022 dropdown",
+          "actual": "Price (Low \u003E High)",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "sort=p.price\u0026order=ASC",
+          "expected": "1. The listing reloads (context: sort applied in URL)",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=product/category\u0026language=en-gb\u0026sort=p.price\u0026order=ASC\u0026path=18",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Changing \u0022Show\u0022 from 15 to 50 reloads the grid and updates the pagination control",
+      "jira": "PRAC-67",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: Cannot locate element with text: 15; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 40.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page with \u0022Show:\u0022 set to its default value of \u002215\u0022",
+          "status": "error",
+          "error": "Cannot locate element with text: 15; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-02/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Clicking a later page number loads that page and updates the page indicator",
+      "jira": "PRAC-68",
+      "verdict": "Failed",
+      "durationSeconds": 18.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on page 1 of the paginated \u0022Laptops \u0026 Notebooks\u0022 listing (5 pages at the default page size)",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click page number \u00223\u0022 in the pagination control",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=ul.pagination li.active",
+          "value": "3",
+          "expected": "1. The pagination control marks \u00223\u0022 as the current page",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//*[contains(text(),\u0027Showing\u0027)]",
+          "value": "Showing 31 to 45 of 75 (5 Pages)",
+          "expected": "2. The result summary reads \u0022Showing 31 to 45 of 75 (5 Pages)\u0022",
+          "actual": "Showing 21 to 30 of 75 (8 Pages)",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "A selected sort order is preserved when navigating to a later page",
+      "jira": "PRAC-69",
+      "verdict": "Passed",
+      "durationSeconds": 39.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has selected \u0022Price (Low \u003E High)\u0022 in the \u0022Sort By:\u0022 dropdown on the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Note the highest price shown on page 1",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click page number \u00222\u0022 in the pagination control",
+          "status": "done",
+          "screenshot": "TC-04/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#input-sort option:checked",
+          "value": "Price (Low \u003E High)",
+          "expected": "1. The \u0022Sort By:\u0022 dropdown still shows \u0022Price (Low \u003E High)\u0022 on page 2",
+          "actual": "Price (Low \u003E High)",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "page=2",
+          "expected": "(context) page 2 is loaded",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=product/category\u0026language=en-gb\u0026path=18\u0026sort=p.price\u0026order=ASC\u0026page=2",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Sorting by \u0022Price (High \u003E Low)\u0022 reorders the grid from the highest price downward",
+      "jira": "PRAC-70",
+      "verdict": "Passed",
+      "durationSeconds": 29.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the \u0022Sort By:\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Select \u0022Price (High \u003E Low)\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#input-sort option:checked",
+          "value": "Price (High \u003E Low)",
+          "expected": "1. The listing reloads with \u0022Price (High \u003E Low)\u0022 still selected in the \u0022Sort By:\u0022 dropdown",
+          "actual": "Price (High \u003E Low)",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Sorting by \u0022Name (A - Z)\u0022 orders the grid alphabetically by product name",
+      "jira": "PRAC-71",
+      "verdict": "Passed",
+      "durationSeconds": 37.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the \u0022Sort By:\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Select \u0022Name (A - Z)\u0022",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#input-sort option:checked",
+          "value": "Name (A - Z)",
+          "expected": "1. The listing reloads with \u0022Name (A - Z)\u0022 still selected in the \u0022Sort By:\u0022 dropdown",
+          "actual": "Name (A - Z)",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "The last page of a listing shows only the remaining partial set of products",
+      "jira": "PRAC-72",
+      "verdict": "Passed",
+      "durationSeconds": 42.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page (75 products) with \u0022Show:\u0022 set to \u002250\u0022, so the listing spans 2 pages",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the last page number in the pagination control",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=.product-thumb",
+          "value": "25",
+          "expected": "1. The last page shows 25 product tiles, not a full 50",
+          "actual": "25",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//*[contains(text(),\u0027Showing\u0027)]",
+          "value": "Showing 51 to 75 of 75 (2 Pages)",
+          "expected": "2. The result summary reads \u0022Showing 51 to 75 of 75 (2 Pages)\u0022",
+          "actual": "Showing 51 to 75 of 75 (2 Pages)",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "A page size large enough to hold the whole listing removes the pagination links",
+      "jira": "PRAC-73",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: Cannot locate element with text: 15; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 29.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is viewing the \u0022Laptops \u0026 Notebooks\u0022 category page (75 products) with \u0022Show:\u0022 at its default value of \u002215\u0022 and a 5-page pagination control visible",
+          "status": "error",
+          "error": "Cannot locate element with text: 15; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-08/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Refreshing the page after changing sort order and page size preserves both selections",
+      "jira": "PRAC-74",
+      "verdict": "Passed",
+      "durationSeconds": 58.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has set \u0022Sort By:\u0022 to \u0022Price (Low \u003E High)\u0022 and \u0022Show:\u0022 to \u002250\u0022 on the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Refresh the browser page",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#input-sort option:checked",
+          "value": "Price (Low \u003E High)",
+          "expected": "1. The \u0022Sort By:\u0022 dropdown still shows \u0022Price (Low \u003E High)\u0022",
+          "actual": "Price (Low \u003E High)",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#input-limit option:checked",
+          "value": "50",
+          "expected": "2. The \u0022Show:\u0022 dropdown still shows \u002250\u0022",
+          "actual": "50",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "A selected \u0022Show\u0022 value is preserved when navigating to a later page",
+      "jira": "PRAC-75",
+      "verdict": "Passed",
+      "durationSeconds": 38.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has set \u0022Show:\u0022 to \u002250\u0022 on the \u0022Laptops \u0026 Notebooks\u0022 listing",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click page number \u00222\u0022 in the pagination control",
+          "status": "done",
+          "screenshot": "TC-10/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#input-limit option:checked",
+          "value": "50",
+          "expected": "1. The \u0022Show:\u0022 dropdown still shows \u002250\u0022 on page 2",
+          "actual": "50",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//*[contains(text(),\u0027Showing\u0027)]",
+          "value": "Showing 51 to 75 of 75 (2 Pages)",
+          "expected": "2. The result summary reads \u0022Showing 51 to 75 of 75 (2 Pages)\u0022, so the 50-per-page size is still in force",
+          "actual": "Showing 51 to 75 of 75 (2 Pages)",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

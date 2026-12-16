@@ -1,0 +1,631 @@
+{
+  "story": "PRAC-22",
+  "source": "TestCases/PRAC-22-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:31:57.0287454+02:00",
+  "finished": "2026-12-08T18:39:48.4409981+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Compare page shows the empty-state message when no products have been added",
+      "jira": "PRAC-76",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for css=header a[aria-label=\u0027Compare\u0027], header a[title=\u0027Compare\u0027], header a[aria-label=\u0027Product Compare\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 22.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Click the Compare icon in the store header",
+          "status": "error",
+          "error": "No visible element for css=header a[aria-label=\u0027Compare\u0027], header a[title=\u0027Compare\u0027], header a[aria-label=\u0027Product Compare\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-01/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "\u0022Continue\u0022 on the empty compare page returns the shopper to the homepage",
+      "jira": "PRAC-77",
+      "verdict": "Passed",
+      "durationSeconds": 25.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the empty compare page reached in TC-01",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Continue\u0022 button",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=common/home",
+          "expected": "The store homepage opens \u2014 the browser lands on \u0060index.php?route=common/home\u0060.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=common/home\u0026language=en-gb",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 6
+    },
+    {
+      "id": "TC-03",
+      "title": "Adding two products from the product listing page adds both and reports a count of 2",
+      "jira": "PRAC-78",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 49,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on the \u0022MacBook\u0022 tile",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "Adding a product from its product page adds it and reports a count of 1",
+      "jira": "PRAC-79",
+      "verdict": "Passed",
+      "durationSeconds": 51.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022MacBook\u0022 product page (product_id=43) with an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Compare this Product\u0022 button on the product page",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Verification: open the compare page (Expected Result 2)",
+          "status": "done",
+          "screenshot": "TC-04/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1]",
+          "value": "1",
+          "expected": "2. The compare page then lists \u0022MacBook\u0022 as its only column",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][1]",
+          "value": "MacBook",
+          "expected": "2. The compare page then lists \u0022MacBook\u0022 as its only column",
+          "actual": "MacBook",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Compare page shows the compared products side by side with their attribute rows",
+      "jira": "PRAC-80",
+      "verdict": "Passed",
+      "durationSeconds": 28.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to compare (TC-03)",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the compare page",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content table thead",
+          "value": "Product Details",
+          "expected": "1. \u0022MacBook\u0022 and \u0022MacBook Air\u0022 are shown as two columns of one table, under the \u0022Product Details\u0022 header",
+          "actual": "Product Details",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content table",
+          "value": "1",
+          "expected": "1. ... two columns of one table ...",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1]",
+          "value": "2",
+          "expected": "1. \u0022MacBook\u0022 and \u0022MacBook Air\u0022 are shown as two columns",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][1]",
+          "value": "MacBook",
+          "expected": "1. \u0022MacBook\u0022 ... column",
+          "actual": "MacBook",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][2]",
+          "value": "MacBook Air",
+          "expected": "1. \u0022MacBook Air\u0022 ... column",
+          "actual": "MacBook Air",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Product\u0027]",
+          "expected": "2. The table carries a row for \u0022Product\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Image\u0027]",
+          "expected": "2. The table carries a row for \u0022Image\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Price\u0027]",
+          "expected": "2. The table carries a row for \u0022Price\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Model\u0027]",
+          "expected": "2. The table carries a row for \u0022Model\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Brand\u0027]",
+          "expected": "2. The table carries a row for \u0022Brand\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Availability\u0027]",
+          "expected": "2. The table carries a row for \u0022Availability\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Rating\u0027]",
+          "expected": "2. The table carries a row for \u0022Rating\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Summary\u0027]",
+          "expected": "2. The table carries a row for \u0022Summary\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Weight\u0027]",
+          "expected": "2. The table carries a row for \u0022Weight\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Dimensions (L x W x H)\u0027]",
+          "expected": "2. The table carries a row for \u0022Dimensions (L x W x H)\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Price\u0027]]/td[2]",
+          "value": "$602.00",
+          "expected": "3. The \u0022Price\u0022 row shows \u0022$602.00\u0022 for \u0022MacBook\u0022",
+          "actual": "$602.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Price\u0027]]/td[3]",
+          "value": "$1,202.00",
+          "expected": "3. ... \u0022$1,202.00\u0022 for \u0022MacBook Air\u0022",
+          "actual": "$1,202.00",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Rating\u0027]]/td[2]//i[contains(@class,\u0027fa-star\u0027)]",
+          "value": "5",
+          "expected": "4. The \u0022Rating\u0022 row shows a star strip ... (MacBook)",
+          "actual": "5",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Rating\u0027]]/td[3]//i[contains(@class,\u0027fa-star\u0027)]",
+          "value": "5",
+          "expected": "4. The \u0022Rating\u0022 row shows a star strip ... (MacBook Air)",
+          "actual": "5",
+          "passed": true
+        },
+        {
+          "check": "allTextContain",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Rating\u0027]]/td[position()\u003E1]",
+          "value": "Based on 0 reviews.",
+          "expected": "4. ... and \u0022Based on 0 reviews.\u0022 for each product",
+          "actual": "all 2 contain it",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "A single compared product renders the comparison table, not the empty-state message",
+      "jira": "PRAC-81",
+      "verdict": "Passed",
+      "durationSeconds": 51.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has added only \u0022MacBook\u0022 to compare",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the compare page",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1]",
+          "value": "1",
+          "expected": "1. The table is rendered with \u0022MacBook\u0022 as its only product column and all of its attribute rows",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][1]",
+          "value": "MacBook",
+          "expected": "1. The table is rendered with \u0022MacBook\u0022 as its only product column",
+          "actual": "MacBook",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr/td[1][normalize-space()=\u0027Product\u0027 or normalize-space()=\u0027Image\u0027 or normalize-space()=\u0027Price\u0027 or normalize-space()=\u0027Model\u0027 or normalize-space()=\u0027Brand\u0027 or normalize-space()=\u0027Availability\u0027 or normalize-space()=\u0027Rating\u0027 or normalize-space()=\u0027Summary\u0027 or normalize-space()=\u0027Weight\u0027 or normalize-space()=\u0027Dimensions (L x W x H)\u0027]",
+          "value": "10",
+          "expected": "1. ... and all of its attribute rows",
+          "actual": "10",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "target": "css=#content",
+          "value": "You have not chosen any products to compare.",
+          "expected": "2. The message \u0022You have not chosen any products to compare.\u0022 is not shown",
+          "actual": "Product Comparison Product Details Product MacBook Image Price $602.00 Model Product 16 Brand Apple Availability 9837 Rating Based on 0 reviews. Summary Intel Core 2 Duo processor Powered by an Intel Core 2 Duo processor at speeds up to 2.16GHz, t.. Weight 0.00kg Dimensions (L x W x H) 0.00mm x 0.00\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Products from different categories are compared in the same table as same-category ones",
+      "jira": "PRAC-82",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 34.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on the \u0022MacBook\u0022 tile (a laptop)",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Adding the same product twice leaves one column and the count unchanged",
+      "jira": "PRAC-83",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 39.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on the \u0022MacBook\u0022 tile",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-08/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Adding a fifth product keeps four columns and drops the first product added",
+      "jira": "PRAC-84",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+      "durationSeconds": 35.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is on the \u0022Laptops \u0026 Notebooks\u0022 listing page (path=18) with an empty comparison list",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Compare this Product\u0022 on \u0022MacBook\u0022, then \u0022MacBook Air\u0022, then \u0022MacBook Pro\u0022, then \u0022Sony VAIO\u0022",
+          "status": "error",
+          "error": "No visible element for xpath=//div[contains(@class,\u0027product-thumb\u0027)][.//h4/a[normalize-space()=\u0027MacBook\u0027]]//*[@aria-label=\u0027Compare this Product\u0027 or @title=\u0027Compare this Product\u0027 or @data-bs-original-title=\u0027Compare this Product\u0027] after 10s.; For documentation on this error, please visit: https://www.\u2026",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "Removing a product from the comparison table drops its column",
+      "jira": "PRAC-85",
+      "verdict": "Passed",
+      "durationSeconds": 47.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to compare (TC-03) and is on the compare page",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Remove\u0022 in the \u0022MacBook\u0022 column",
+          "status": "done",
+          "screenshot": "TC-10/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "Product Comparison",
+          "expected": "1. The compare page reloads ...",
+          "actual": "Product Comparison",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1]",
+          "value": "1",
+          "expected": "1. The compare page reloads with \u0022MacBook Air\u0022 as its only product column",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][1]",
+          "value": "MacBook Air",
+          "expected": "1. ... \u0022MacBook Air\u0022 as its only product column",
+          "actual": "MacBook Air",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][normalize-space()=\u0027MacBook\u0027]",
+          "value": "0",
+          "expected": "2. \u0022MacBook\u0022 is no longer listed",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-11",
+      "title": "The comparison table survives a refresh of the compare page",
+      "jira": "PRAC-86",
+      "verdict": "Passed",
+      "durationSeconds": 35.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to compare (TC-03) and is on the compare page",
+          "status": "done",
+          "screenshot": "TC-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Refresh the browser page",
+          "status": "done",
+          "screenshot": "TC-11/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1]",
+          "value": "2",
+          "expected": "The table still shows \u0022MacBook\u0022 and \u0022MacBook Air\u0022 side by side, in the same order.",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][1]",
+          "value": "MacBook",
+          "expected": "... \u0022MacBook\u0022 first",
+          "actual": "MacBook",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//table//tr[td[1][normalize-space()=\u0027Product\u0027]]/td[position()\u003E1][2]",
+          "value": "MacBook Air",
+          "expected": "... \u0022MacBook Air\u0022 second",
+          "actual": "MacBook Air",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-12",
+      "title": "The comparison list survives navigating to the homepage and back",
+      "jira": "PRAC-87",
+      "verdict": "Error",
+      "note": "Step 3 could not be performed: No visible element for css=header a[aria-label=\u0027Compare\u0027], header a[title=\u0027Compare\u0027], header a[aria-label=\u0027Product Compare\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 51.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to compare (TC-03)",
+          "status": "done",
+          "screenshot": "TC-12/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the store homepage",
+          "status": "done",
+          "screenshot": "TC-12/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the Compare icon in the store header",
+          "status": "error",
+          "error": "No visible element for css=header a[aria-label=\u0027Compare\u0027], header a[title=\u0027Compare\u0027], header a[aria-label=\u0027Product Compare\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-12/step-03.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 6
+    }
+  ]
+}

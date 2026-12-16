@@ -1,0 +1,366 @@
+{
+ "story": "PRAC-3",
+ "source": "TestCases/PRAC-3-test-cases.md - supplemental exploratory checks using the live option variants (not test-case verdicts)",
+ "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product&product_id=89",
+ "browser": "Chrome",
+ "headless": true,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "SUP-03",
+   "title": "(supplemental to TC-03/AC-03) Live 'Large' variant: does the main price update on option change?",
+   "steps": [
+    {
+     "text": "Read the base price on product_id=89",
+     "actions": [
+      {
+       "action": "screenshot",
+       "value": "base.png"
+      }
+     ]
+    },
+    {
+     "text": "Select the live \"Large (+$20.00)\" variant from the Size dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "AC-03: the displayed main product price updates dynamically to reflect the surcharge (no longer $122.00)",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$122.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "Label arithmetic: $122.00 + $20.00 = $142.00",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$142.00"
+    }
+   ]
+  },
+  {
+   "id": "SUP-07",
+   "title": "(supplemental to TC-07/AC-03) Live price-reducing variant",
+   "steps": [
+    {
+     "text": "Select the live \"Small (-$15.20)\" variant from the Size dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Small (-$15.20)"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "AC-03: the displayed price updates (no longer $122.00)",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$122.00"
+    },
+    {
+     "check": "textEquals",
+     "expected": "Label arithmetic: $122.00 - $15.20 = $106.80",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$106.80"
+    }
+   ]
+  },
+  {
+   "id": "SUP-01",
+   "title": "(supplemental to TC-01/TC-10) Live Large variant added to cart; cart records Size and charges the labelled surcharge",
+   "steps": [
+    {
+     "text": "Select the live \"Large (+$20.00)\" variant",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Leave quantity at its default and click Add to Cart",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "screenshot",
+       "value": "after-add.png"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "(context, TC-01 intent) the cart lists Apple Cinema 30\"",
+     "target": {
+      "css": "#shopping-cart"
+     },
+     "value": "Apple Cinema 30\""
+    },
+    {
+     "check": "textContains",
+     "expected": "(context, TC-10 intent) the line item records Size: Large",
+     "target": {
+      "css": "#shopping-cart"
+     },
+     "value": "Size: Large"
+    },
+    {
+     "check": "textContains",
+     "expected": "Unit price = base $122.00 + labelled surcharge $20.00 = $142.00",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[4]"
+     },
+     "value": "$142.00"
+    },
+    {
+     "check": "textContains",
+     "expected": "Line total = quantity 2 x unit price",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[5]"
+     },
+     "value": "$284.00"
+    }
+   ]
+  },
+  {
+   "id": "SUP-01b",
+   "title": "(supplemental) Live Small (+$14.00) variant: cart unit price matches the dropdown label",
+   "steps": [
+    {
+     "text": "Select the live \"Small (+$14.00)\" variant",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Small (+$14.00)"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Click Add to Cart",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "Unit price = base $122.00 + labelled surcharge $14.00 = $136.00",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[4]"
+     },
+     "value": "$136.00"
+    },
+    {
+     "check": "textContains",
+     "expected": "Line total = quantity 2 x unit price = $272.00",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[5]"
+     },
+     "value": "$272.00"
+    }
+   ]
+  },
+  {
+   "id": "SUP-11",
+   "title": "(supplemental to TC-11) Quantity field with the live Large variant selected",
+   "steps": [
+    {
+     "text": "Select the live \"Large (+$20.00)\" variant",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Clear the quantity field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": ""
+      }
+     ]
+    },
+    {
+     "text": "Type \"abc\" into the quantity field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "abc",
+       "append": true
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "TC-11: the field does not hold \"abc\" and is left empty",
+     "target": {
+      "css": "#input-quantity"
+     },
+     "value": ""
+    }
+   ]
+  },
+  {
+   "id": "SUP-05",
+   "title": "(supplemental to TC-04/TC-05) Out-of-stock MacBook Air: add to cart and view the cart",
+   "steps": [
+    {
+     "text": "Open MacBook Air (product_id=44)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=44"
+      }
+     ]
+    },
+    {
+     "text": "Click Add to Cart",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "screenshot",
+       "value": "after-add.png"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countEquals",
+     "expected": "AC-04: out-of-stock product is blocked or flagged — (context) does it reach the cart?",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//a[normalize-space()='MacBook Air']"
+     },
+     "value": "0"
+    },
+    {
+     "check": "textContains",
+     "expected": "(context) if it is in the cart, the cart flags the stock problem",
+     "target": {
+      "css": "#content"
+     },
+     "value": "not available in the desired quantity or not in stock"
+    }
+   ]
+  }
+ ]
+}

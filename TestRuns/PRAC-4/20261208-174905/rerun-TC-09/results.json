@@ -1,0 +1,52 @@
+{
+  "story": "PRAC-4",
+  "source": "TestCases/PRAC-4-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:31:59.7624736+02:00",
+  "finished": "2026-12-08T18:32:23.1399437+02:00",
+  "cases": [
+    {
+      "id": "TC-09",
+      "title": "Choosing the \u00220\u0022 clear-rating control counts as no rating",
+      "jira": "PRAC-61",
+      "verdict": "Error",
+      "note": "Step 4 could not be performed: No visible element for css=#form-review input[name=\u0027rating\u0027][value=\u00270\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 23.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89), scrolled to the \u0022Write a review\u0022 form",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022QA Bot\u0022 in the \u0022Your Name\u0022 field",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022Automated test review. Please ignore this entry.\u0022 in the \u0022Your Review\u0022 field",
+          "status": "done",
+          "screenshot": "TC-09/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select the \u00220\u0022 rating control \u2014 the clear-stars option shown alongside 1 to 5",
+          "status": "error",
+          "error": "No visible element for css=#form-review input[name=\u0027rating\u0027][value=\u00270\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-09/step-04.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

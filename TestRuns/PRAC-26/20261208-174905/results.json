@@ -1,0 +1,850 @@
+{
+  "story": "PRAC-26",
+  "source": "TestCases/PRAC-26-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:31:09.5124033+02:00",
+  "finished": "2026-12-08T18:40:14.6944064+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Updating an item\u0027s quantity recalculates its line total and the cart totals",
+      "jira": "PRAC-88",
+      "verdict": "Failed",
+      "durationSeconds": 46.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and is on the cart page with that one line at quantity \u00221\u0022",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00222\u0022",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Update\u0022 control on that line",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "2",
+          "expected": "1. The quantity field for \u0022MacBook\u0022 reads \u00222\u0022",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[4]",
+          "value": "$602.00",
+          "expected": "2. The \u0022Unit Price\u0022 column still reads \u0022$602.00\u0022 and the \u0022Total\u0022 column now reads \u0022$1,204.00\u0022",
+          "actual": "$602.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[5]",
+          "value": "$1,204.00",
+          "expected": "2. The \u0022Unit Price\u0022 column still reads \u0022$602.00\u0022 and the \u0022Total\u0022 column now reads \u0022$1,204.00\u0022",
+          "actual": "$1,202.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$1,000.00",
+          "expected": "3. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$1,000.00\u0022 and its \u0022Total\u0022 reads \u0022$1,204.00\u0022",
+          "actual": "$1,000.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$1,204.00",
+          "expected": "3. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$1,000.00\u0022 and its \u0022Total\u0022 reads \u0022$1,204.00\u0022",
+          "actual": "$1,204.00",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr",
+          "value": "1",
+          "expected": "4. \u0022MacBook\u0022 is still the only line in the cart",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "4. \u0022MacBook\u0022 is still the only line in the cart",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Removing one of two items deletes it and updates the totals",
+      "jira": "PRAC-89",
+      "verdict": "Passed",
+      "durationSeconds": 38.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to the cart, and is on the cart page showing both lines at quantity \u00221\u0022 \u2014 \u0022Sub-Total\u0022 \u0022$1,500.00\u0022, \u0022Total\u0022 \u0022$1,804.00\u0022",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Remove\u0022 control on the \u0022MacBook\u0022 line",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "notVisible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "1. The \u0022MacBook\u0022 line disappears and \u0022MacBook Air\u0022 is the only line left",
+          "actual": "not visible",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr",
+          "value": "1",
+          "expected": "1. The \u0022MacBook\u0022 line disappears and \u0022MacBook Air\u0022 is the only line left",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook Air\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "1. The \u0022MacBook\u0022 line disappears and \u0022MacBook Air\u0022 is the only line left",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$1,000.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$1,000.00\u0022 and its \u0022Total\u0022 reads \u0022$1,202.00\u0022",
+          "actual": "$1,000.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$1,202.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$1,000.00\u0022 and its \u0022Total\u0022 reads \u0022$1,202.00\u0022",
+          "actual": "$1,202.00",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "target": "css=#content",
+          "value": "Your shopping cart is empty!",
+          "expected": "3. The empty-cart message is not shown",
+          "actual": "Products marked with *** are not available in the desired quantity or not in stock! Shopping Cart (0.00kg) IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL MacBook Air *** - Model: Product 17 - Reward Points: 700 $1,202.00 $1,202.00 Sub-Total $1,000.00 Eco Tax (-2.00) $2.00 VAT (20%) $200.00 Total $1,202.00 \u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Removing the only item in the cart empties it",
+      "jira": "PRAC-90",
+      "verdict": "Failed",
+      "durationSeconds": 28.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and is on the cart page with that one line",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022Remove\u0022 control on the \u0022MacBook\u0022 line",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your shopping cart is empty!",
+          "expected": "1. The cart page reads \u0022Your shopping cart is empty!\u0022",
+          "actual": "Shopping Cart Your shopping cart is empty! Continue",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#output-cart table",
+          "value": "0",
+          "expected": "2. No cart line table is rendered any more",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=header.pg-header",
+          "value": "0 item(s) - $0.00",
+          "expected": "3. The header cart summary reads \u00220 item(s) - $0.00\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 7,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "Opening an empty cart shows the empty-cart state",
+      "jira": "PRAC-91",
+      "verdict": "Passed",
+      "durationSeconds": 32.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the cart page",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your shopping cart is empty!",
+          "expected": "1. The page reads \u0022Your shopping cart is empty!\u0022",
+          "actual": "Shopping Cart Your shopping cart is empty! Continue",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027content\u0027]//a[normalize-space()=\u0027Continue\u0027][contains(@href,\u0027route=common/home\u0027)]",
+          "expected": "2. A \u0022Continue\u0022 button is shown, linking to the store homepage (index.php?route=common/home)",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "text=\u0022Use Coupon Code\u0022",
+          "expected": "3. Neither the \u0022Use Coupon Code\u0022 nor the \u0022Estimate Shipping \u0026 Taxes\u0022 panel is shown",
+          "actual": "not visible",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "text=\u0022Estimate Shipping \u0026 Taxes\u0022",
+          "expected": "3. Neither the \u0022Use Coupon Code\u0022 nor the \u0022Estimate Shipping \u0026 Taxes\u0022 panel is shown",
+          "actual": "not visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "One update applies the new quantities of two different items at once",
+      "jira": "PRAC-92",
+      "verdict": "Failed",
+      "durationSeconds": 60.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to the cart, and is on the cart page showing both lines at quantity \u00221\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00222\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Replace the quantity of the \u0022MacBook Air\u0022 line with \u00223\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click the \u0022Update\u0022 control on the \u0022MacBook\u0022 line",
+          "status": "done",
+          "screenshot": "TC-05/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "2",
+          "expected": "1. The \u0022MacBook\u0022 line reads quantity \u00222\u0022 with a \u0022Total\u0022 of \u0022$1,204.00\u0022",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[5]",
+          "value": "$1,204.00",
+          "expected": "1. The \u0022MacBook\u0022 line reads quantity \u00222\u0022 with a \u0022Total\u0022 of \u0022$1,204.00\u0022",
+          "actual": "$1,202.00",
+          "passed": false
+        },
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook Air\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "3",
+          "expected": "2. The \u0022MacBook Air\u0022 line reads quantity \u00223\u0022 with a \u0022Total\u0022 of \u0022$3,606.00\u0022",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook Air\u0027]]/td[5]",
+          "value": "$3,606.00",
+          "expected": "2. The \u0022MacBook Air\u0022 line reads quantity \u00223\u0022 with a \u0022Total\u0022 of \u0022$3,606.00\u0022",
+          "actual": "$1,202.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$4,000.00",
+          "expected": "3. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$4,000.00\u0022 and its \u0022Total\u0022 reads \u0022$4,810.00\u0022",
+          "actual": "$2,000.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$4,810.00",
+          "expected": "3. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$4,000.00\u0022 and its \u0022Total\u0022 reads \u0022$4,810.00\u0022",
+          "actual": "$2,406.00",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "An updated quantity survives a refresh of the cart page",
+      "jira": "PRAC-93",
+      "verdict": "Failed",
+      "durationSeconds": 42.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and is on the cart page with that one line",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00222\u0022 and click \u0022Update\u0022",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Refresh the browser page",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "2",
+          "expected": "1. The \u0022MacBook\u0022 line still reads quantity \u00222\u0022 with a \u0022Total\u0022 of \u0022$1,204.00\u0022",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[5]",
+          "value": "$1,204.00",
+          "expected": "1. The \u0022MacBook\u0022 line still reads quantity \u00222\u0022 with a \u0022Total\u0022 of \u0022$1,204.00\u0022",
+          "actual": "$1,202.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$1,000.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 still reads \u0022$1,000.00\u0022 and its \u0022Total\u0022 \u0022$1,204.00\u0022",
+          "actual": "$1,000.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$1,204.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 still reads \u0022$1,000.00\u0022 and its \u0022Total\u0022 \u0022$1,204.00\u0022",
+          "actual": "$1,204.00",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 7,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Setting an item\u0027s quantity to \u00220\u0022 removes it from the cart",
+      "verdict": "Passed",
+      "durationSeconds": 48.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to the cart, and is on the cart page showing both lines at quantity \u00221\u0022",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00220\u0022",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Update\u0022 control on that line",
+          "status": "done",
+          "screenshot": "TC-07/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "notVisible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "1. The \u0022MacBook\u0022 line is gone from the cart \u2014 the store treats a quantity of \u00220\u0022 as a removal",
+          "actual": "not visible",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027) or contains(@class,\u0027alert-warning\u0027) or contains(@class,\u0027invalid-feedback\u0027) or contains(@class,\u0027text-danger\u0027)][not(contains(.,\u0027Products marked with ***\u0027))][not(normalize-space()=\u0027***\u0027)]",
+          "value": "0",
+          "expected": "2. No validation message is shown",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr",
+          "value": "1",
+          "expected": "3. \u0022MacBook Air\u0022 is left as the only line, with \u0022Sub-Total\u0022 \u0022$1,000.00\u0022 and \u0022Total\u0022 \u0022$1,202.00\u0022",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook Air\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "3. \u0022MacBook Air\u0022 is left as the only line, with \u0022Sub-Total\u0022 \u0022$1,000.00\u0022 and \u0022Total\u0022 \u0022$1,202.00\u0022",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$1,000.00",
+          "expected": "3. \u0022MacBook Air\u0022 is left as the only line, with \u0022Sub-Total\u0022 \u0022$1,000.00\u0022 and \u0022Total\u0022 \u0022$1,202.00\u0022",
+          "actual": "$1,000.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$1,202.00",
+          "expected": "3. \u0022MacBook Air\u0022 is left as the only line, with \u0022Sub-Total\u0022 \u0022$1,000.00\u0022 and \u0022Total\u0022 \u0022$1,202.00\u0022",
+          "actual": "$1,202.00",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Setting an item\u0027s quantity to a non-numeric value removes it from the cart",
+      "verdict": "Passed",
+      "durationSeconds": 62.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 and \u0022MacBook Air\u0022 to the cart, and is on the cart page showing both lines at quantity \u00221\u0022",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u0022abc\u0022",
+          "status": "done",
+          "screenshot": "TC-08/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Update\u0022 control on that line",
+          "status": "done",
+          "screenshot": "TC-08/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//input[@name=\u0027quantity\u0027][@type=\u0027text\u0027]",
+          "value": "1",
+          "expected": "1. The quantity field accepts the letters \u2014 it is a plain text input, not a number input",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "notVisible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "2. The \u0022MacBook\u0022 line is gone from the cart after the update",
+          "actual": "not visible",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027) or contains(@class,\u0027alert-warning\u0027) or contains(@class,\u0027invalid-feedback\u0027) or contains(@class,\u0027text-danger\u0027)][not(contains(.,\u0027Products marked with ***\u0027))][not(normalize-space()=\u0027***\u0027)]",
+          "value": "0",
+          "expected": "3. No validation message is shown anywhere on the page",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Lowering a quantity back to \u00221\u0022 restores the original totals",
+      "verdict": "Passed",
+      "durationSeconds": 49.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and has already updated that line to quantity \u00222\u0022 (TC-01)",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00221\u0022",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Update\u0022 control on that line",
+          "status": "done",
+          "screenshot": "TC-09/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "1",
+          "expected": "1. The \u0022MacBook\u0022 line reads quantity \u00221\u0022 with a \u0022Total\u0022 of \u0022$602.00\u0022",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[5]",
+          "value": "$602.00",
+          "expected": "1. The \u0022MacBook\u0022 line reads quantity \u00221\u0022 with a \u0022Total\u0022 of \u0022$602.00\u0022",
+          "actual": "$602.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$500.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$500.00\u0022 and its \u0022Total\u0022 reads \u0022$602.00\u0022",
+          "actual": "$500.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$602.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$500.00\u0022 and its \u0022Total\u0022 reads \u0022$602.00\u0022",
+          "actual": "$602.00",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "expected": "3. The line is still in the cart \u2014 \u00221\u0022 is a valid quantity, not a removal",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "A large in-stock quantity is accepted and the totals scale with it",
+      "verdict": "Failed",
+      "durationSeconds": 47,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and is on the cart page with that one line",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u0022100\u0022",
+          "status": "done",
+          "screenshot": "TC-10/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Update\u0022 control on that line",
+          "status": "done",
+          "screenshot": "TC-10/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "100",
+          "expected": "1. The \u0022MacBook\u0022 line reads quantity \u0022100\u0022 with a \u0022Total\u0022 of \u0022$60,200.00\u0022",
+          "actual": "100",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[5]",
+          "value": "$60,200.00",
+          "expected": "1. The \u0022MacBook\u0022 line reads quantity \u0022100\u0022 with a \u0022Total\u0022 of \u0022$60,200.00\u0022",
+          "actual": "$60,002.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$50,000.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$50,000.00\u0022 and its \u0022Total\u0022 reads \u0022$60,200.00\u0022",
+          "actual": "$50,000.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$60,200.00",
+          "expected": "2. The cart\u0027s \u0022Sub-Total\u0022 reads \u0022$50,000.00\u0022 and its \u0022Total\u0022 reads \u0022$60,200.00\u0022",
+          "actual": "$60,200.00",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "Products marked with *** are not available",
+          "expected": "3. No stock warning is shown and the product name is not marked with \u0022***\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Shopping Cart Shopping Cart (0.00kg) IMAGE PRODUC\u2026",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[2]",
+          "value": "***",
+          "expected": "3. No stock warning is shown and the product name is not marked with \u0022***\u0022",
+          "actual": "MacBook - Model: Product 16 - Reward Points: 60000",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-11",
+      "title": "A quantity beyond available stock is accepted but flagged with \u0022***\u0022",
+      "verdict": "Failed",
+      "durationSeconds": 38,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and is on the cart page with that one line",
+          "status": "done",
+          "screenshot": "TC-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00229999\u0022",
+          "status": "done",
+          "screenshot": "TC-11/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Update\u0022 control on that line",
+          "status": "done",
+          "screenshot": "TC-11/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Products marked with *** are not available in the desired quantity or not in stock!",
+          "expected": "1. The page warns \u0022Products marked with *** are not available in the desired quantity or not in stock!\u0022",
+          "actual": "\u2026Accessories \u0026 more SAVE60 Shopping Cart Products marked with *** are not available in the desired quantity or not in stock! Shopping Cart (0.00kg) IMAGE PRODUCT QU\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[2]",
+          "value": "***",
+          "expected": "2. The \u0022MacBook\u0022 line is marked with \u0022***\u0022 and still holds quantity \u00229999\u0022",
+          "actual": "MacBook *** - Model: Product 16 - Reward Points: 5999400",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]//input[@name=\u0027quantity\u0027]",
+          "value": "9999",
+          "expected": "2. The \u0022MacBook\u0022 line is marked with \u0022***\u0022 and still holds quantity \u00229999\u0022",
+          "actual": "9999",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027output-cart\u0027]//tbody/tr[td[2]/a[normalize-space()=\u0027MacBook\u0027]]/td[5]",
+          "value": "$6,019,398.00",
+          "expected": "3. The update is not rejected \u2014 the totals recalculate for the full 9999 units (602 x 9999)",
+          "actual": "$5,999,402.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Sub-Total\u0027]]/td[2]",
+          "value": "$4,999,500.00",
+          "expected": "3. The update is not rejected \u2014 the totals recalculate for the full 9999 units (500 x 9999)",
+          "actual": "$4,999,500.00",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//tfoot[@id=\u0027checkout-total\u0027]/tr[td[1][normalize-space()=\u0027Total\u0027]]/td[2]",
+          "value": "$6,019,398.00",
+          "expected": "3. The update is not rejected \u2014 the totals recalculate for the full 9999 units",
+          "actual": "$6,019,398.00",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-12",
+      "title": "The header cart summary follows a quantity update and a removal",
+      "verdict": "Failed",
+      "durationSeconds": 50.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper has a fresh session and has added \u0022MacBook\u0022 to the cart, and is on the cart page with that one line \u2014 the header reads \u00221 item(s) - $602.00\u0022",
+          "status": "done",
+          "screenshot": "TC-12/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Replace the quantity of the \u0022MacBook\u0022 line with \u00222\u0022 and click \u0022Update\u0022",
+          "status": "done",
+          "screenshot": "TC-12/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the \u0022Remove\u0022 control on the \u0022MacBook\u0022 line",
+          "status": "done",
+          "screenshot": "TC-12/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=header.pg-header",
+          "value": "0 item(s) - $0.00",
+          "expected": "2. After the removal the header cart summary reads \u00220 item(s) - $0.00\u0022",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 7,
+      "networkFailures": 3
+    }
+  ]
+}

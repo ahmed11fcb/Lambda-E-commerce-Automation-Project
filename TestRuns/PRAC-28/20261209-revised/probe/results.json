@@ -1,0 +1,211 @@
+{
+  "story": "PRAC-28-probe-20261209",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T16:52:40.0813012+02:00",
+  "finished": "2026-12-09T16:55:06.23025+02:00",
+  "cases": [
+    {
+      "id": "P-01",
+      "title": "Probe: all fields filled, Privacy Policy toggle left off",
+      "verdict": "Failed",
+      "durationSeconds": 39.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "fill",
+          "status": "done",
+          "screenshot": "P-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "submit",
+          "status": "done",
+          "screenshot": "P-01/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=.alert",
+          "value": "zzzz-probe",
+          "expected": "alert dump",
+          "actual": "No visible element for css=.alert after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=h1",
+          "value": "zzzz-probe",
+          "expected": "h1 dump",
+          "actual": "Register Account",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-01/final.png",
+      "consoleLog": "P-01/console.log",
+      "networkLog": "P-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "P-02",
+      "title": "Probe: malformed e-mail",
+      "verdict": "Failed",
+      "durationSeconds": 31.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "fill",
+          "status": "done",
+          "screenshot": "P-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "submit",
+          "status": "done",
+          "screenshot": "P-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//input[@id=\u0027input-email\u0027]/following-sibling::*[1]",
+          "value": "zzzz-probe",
+          "expected": "email feedback dump",
+          "actual": "No visible element for xpath=//input[@id=\u0027input-email\u0027]/following-sibling::*[1] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=h1",
+          "value": "zzzz-probe",
+          "expected": "h1 dump",
+          "actual": "Register Account",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-02/final.png",
+      "consoleLog": "P-02/console.log",
+      "networkLog": "P-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "P-03",
+      "title": "Probe: duplicate e-mail",
+      "verdict": "Failed",
+      "durationSeconds": 45.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "create",
+          "status": "done",
+          "screenshot": "P-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "again",
+          "status": "done",
+          "screenshot": "P-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=.alert",
+          "value": "zzzz-probe",
+          "expected": "alert dump",
+          "actual": "No visible element for css=.alert after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//input[@id=\u0027input-email\u0027]/following-sibling::*[1]",
+          "value": "zzzz-probe",
+          "expected": "email feedback dump",
+          "actual": "No visible element for xpath=//input[@id=\u0027input-email\u0027]/following-sibling::*[1] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-03/final.png",
+      "consoleLog": "P-03/console.log",
+      "networkLog": "P-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "P-04",
+      "title": "Probe: one-character password",
+      "verdict": "Failed",
+      "durationSeconds": 18.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "fill",
+          "status": "done",
+          "screenshot": "P-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "submit",
+          "status": "done",
+          "screenshot": "P-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//input[@id=\u0027input-password\u0027]/following-sibling::*[1]",
+          "value": "zzzz-probe",
+          "expected": "password feedback dump",
+          "actual": "Password must be between 6 and 40 characters!",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "P-04/final.png",
+      "consoleLog": "P-04/console.log",
+      "networkLog": "P-04/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "P-05",
+      "title": "Probe: newsletter toggle default",
+      "verdict": "Passed",
+      "durationSeconds": 11.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "look",
+          "status": "done",
+          "screenshot": "P-05/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=#input-newsletter:checked",
+          "value": "0",
+          "expected": "toggle off by default",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=input[name=\u0027agree\u0027]:checked",
+          "value": "0",
+          "expected": "privacy off by default",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "P-05/final.png",
+      "consoleLog": "P-05/console.log",
+      "networkLog": "P-05/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "story": "PRAC-28 (repro)",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Registering with all required fields and an accepted Privacy Policy creates the account",
+      "steps": [
+        {
+          "text": "Enter \"John\" in First Name",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"Smith\" in Last Name",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"testuser+<timestamp>@example.com\" in E-Mail",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r3tc01k9@example.com"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"+12025550123\" in Telephone",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "+12025550123"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"SecurePass123!\" in Password",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"SecurePass123!\" in Password Confirm",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "h1"
+          },
+          "value": "Your Account Has Been Created",
+          "expected": "1. The account is created"
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/success",
+          "expected": "2. The visitor is signed in and taken to the account success page"
+        },
+        {
+          "check": "visible",
+          "target": {
+            "text": "Logout",
+            "tag": "a"
+          },
+          "expected": "2. The visitor is signed in and taken to the account success page"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "A telephone number without a country code shows the validation message",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r3tc03k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Enter \"07911123456\" (no country code) in Telephone",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "text": "Telephone",
+                "tag": "input"
+              },
+              "value": "07911123456"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Enter valid phone number with country code!",
+          "expected": "The system shows the validation message \"Enter valid phone number with country code!\""
+        }
+      ]
+    },
+    {
+      "id": "TC-08",
+      "title": "Missing Telephone blocks registration",
+      "steps": [
+        {
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values, leaving Telephone empty",
+          "actions": [
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-firstname"
+              },
+              "value": "John"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-lastname"
+              },
+              "value": "Smith"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-email"
+              },
+              "value": "qa.runner.prac28.r3tc08k9@example.com"
+            },
+            {
+              "action": "type",
+              "target": {
+                "css": "#input-password"
+              },
+              "value": "SecurePass123!"
+            },
+            {
+              "action": "type",
+              "target": {
+                "text": "Password Confirm",
+                "tag": "input"
+              },
+              "value": "SecurePass123!"
+            }
+          ]
+        },
+        {
+          "text": "Check \"I have read and agree to the Privacy Policy\"",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            },
+            {
+              "action": "click",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click the \"Register\" button",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#content button.btn.btn-primary"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "3000"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Your Account Has Been Created",
+          "expected": "Registration is blocked and Telephone is flagged as required."
+        },
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//input[@placeholder='Telephone']/following-sibling::*[contains(@class,'invalid-feedback') or contains(@class,'text-danger')]"
+          },
+          "expected": "Registration is blocked and Telephone is flagged as required."
+        }
+      ]
+    },
+    {
+      "id": "BUG-01",
+      "title": "Register Account form has no Telephone field",
+      "steps": [
+        {
+          "text": "Open https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+          "actions": []
+        },
+        {
+          "text": "Scroll through the form to the Privacy Policy toggle",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "input[name=\"agree\"]"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": {
+            "text": "Telephone",
+            "tag": "input"
+          },
+          "expected": "AC-01/AC-03: the form has a Telephone field"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content form"
+          },
+          "value": "Telephone",
+          "expected": "AC-01/AC-03: a 'Telephone' label is shown on the form"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": "#content form input[type=text], #content form input[type=email], #content form input[type=password], #content form input[type=tel]"
+          },
+          "value": "4",
+          "expected": "(context) the form has exactly 4 text inputs: First Name, Last Name, E-Mail, Password"
+        }
+      ]
+    },
+    {
+      "id": "BUG-02",
+      "title": "Register Account form has no Password Confirm field",
+      "steps": [
+        {
+          "text": "Open https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+          "actions": []
+        },
+        {
+          "text": "Scroll to the 'Your Password' section",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "#input-password"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": {
+            "text": "Password Confirm",
+            "tag": "input"
+          },
+          "expected": "AC-01: the form has a Password Confirm field"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": "#content form input[type=password]"
+          },
+          "value": "1",
+          "expected": "(context) the form has exactly 1 password input"
+        }
+      ]
+    }
+  ]
+}

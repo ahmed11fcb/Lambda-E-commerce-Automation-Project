@@ -1,0 +1,85 @@
+{
+  "story": "PRAC-27",
+  "source": "TestCases/PRAC-27-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  // Product = iMac (product_id=41, CheckoutPage.cs _productUrl); cart = route=checkout/cart; checkout = route=checkout/checkout
+  // No Jira sub-tasks exist for PRAC-27 cases (file has no Jira column)
+  "cases": [
+    { "id": "TC-01", "title": "Opening the checkout page directly with an empty cart shows the empty-cart state",
+      "steps": [
+        { "text": "Confirm the shopping cart has no items", "actions": [ { "action": "waitFor", "target": { "css": "a[title=\"Shopping Cart\"]" } }, { "action": "hover", "target": { "css": "a[title=\"Shopping Cart\"]" } } ] },
+        { "text": "Navigate directly to the checkout page by its URL, without going through the cart page", "actions": [ { "action": "goto", "value": "index.php?route=checkout/checkout" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Your shopping cart is empty!", "expected": "1. The page shows \"Your shopping cart is empty!\"" },
+        { "check": "notVisible", "target": { "css": "#input-shipping-method, #shipping-address, #button-shipping-methods" }, "expected": "2. No shipping checkout step is displayed" },
+        { "check": "notVisible", "target": { "css": "#input-payment-method, #button-payment-methods, #button-confirm" }, "expected": "2. No payment or order-confirmation checkout step is displayed" }
+      ] },
+    { "id": "TC-02", "title": "Clicking \"Checkout\" from the cart page with items in the cart opens the checkout flow",
+      "steps": [
+        { "text": "Add a product to the cart", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "click", "target": { "css": "#button-cart" } }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Open the cart page", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" } ] },
+        { "text": "Click \"Checkout\"", "actions": [ { "action": "click", "target": { "css": "#content a[href*=\"route=checkout/checkout\"]" } } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "route=checkout/checkout", "expected": "The checkout flow opens" },
+        { "check": "visible", "target": { "css": "#input-firstname" }, "expected": "The shopper can continue the order (checkout details form is shown)" }
+      ] },
+    { "id": "TC-03", "title": "Clicking \"Continue\" from the cart page returns the shopper to the homepage",
+      "steps": [
+        { "text": "Precondition: The shopper is on the cart page with at least one item in the cart", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "click", "target": { "css": "#button-cart" } }, { "action": "wait", "value": "2500" }, { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "waitFor", "target": { "css": "input[name=\"quantity\"]" } } ] },
+        { "text": "On the cart page, click \"Continue\"", "actions": [ { "action": "click", "target": { "css": "#content a.btn.btn-light" } } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "route=common/home", "expected": "The homepage loads" },
+        { "check": "titleContains", "value": "Your Store", "expected": "The homepage loads" }
+      ] },
+    { "id": "TC-04", "title": "Cart contents are preserved after clicking \"Continue\" from the cart page",
+      "steps": [
+        { "text": "Precondition: The shopper has at least one item in the cart and is on the cart page", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "click", "target": { "css": "#button-cart" } }, { "action": "wait", "value": "2500" }, { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "waitFor", "target": { "css": "input[name=\"quantity\"]" } } ] },
+        { "text": "Note the item(s) currently listed in the cart", "actions": [] },
+        { "text": "Click \"Continue\"", "actions": [ { "action": "click", "target": { "css": "#content a.btn.btn-light" } } ] },
+        { "text": "From the homepage, open the cart again", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": "#content table tbody tr input[name=\"quantity\"]" }, "value": "1", "expected": "The same item(s) are still listed in the cart (1 line)" },
+        { "check": "visible", "target": { "xpath": "//div[@id='content']//table//td//a[normalize-space(.)='iMac']" }, "expected": "The same item(s) (iMac) are still listed in the cart" },
+        { "check": "valueEquals", "target": { "css": "input[name=\"quantity\"]" }, "value": "1", "expected": "...with the same quantities (1)" }
+      ] },
+    { "id": "TC-05", "title": "Accessing checkout directly after emptying a previously non-empty cart still shows the empty-cart state",
+      "steps": [
+        { "text": "Add a product to the cart", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "click", "target": { "css": "#button-cart" } }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Remove that product from the cart, leaving it empty", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "click", "target": { "css": "a[aria-label=\"Remove\"]" } }, { "action": "wait", "value": "2500" }, { "action": "refresh" } ] },
+        { "text": "Navigate directly to the checkout page by its URL", "actions": [ { "action": "goto", "value": "index.php?route=checkout/checkout" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Your shopping cart is empty!", "expected": "The page shows \"Your shopping cart is empty!\"" },
+        { "check": "notVisible", "target": { "css": "#input-guest, #input-firstname, #input-shipping-method, #input-payment-method, #button-confirm" }, "expected": "...instead of any checkout step" }
+      ] },
+    { "id": "TC-06", "title": "Checkout offers a guest option without forcing account registration or login",
+      "steps": [
+        { "text": "Add a product to the cart", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "click", "target": { "css": "#button-cart" } }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Click \"Checkout\" from the cart page", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "click", "target": { "css": "#content a[href*=\"route=checkout/checkout\"]" } } ] },
+        { "text": "Look at the first step the checkout flow presents", "actions": [ { "action": "waitFor", "target": { "css": "#content" } } ] }
+      ],
+      "checks": [
+        { "check": "visible", "target": { "css": "#input-guest" }, "expected": "The checkout flow offers a guest-checkout option" },
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Guest Checkout", "expected": "The checkout flow offers a guest-checkout option (label)" },
+        { "check": "urlContains", "value": "route=checkout/checkout", "expected": "...so the shopper can continue without creating an account or logging in (not redirected to login/register)" }
+      ] },
+    { "id": "TC-07", "title": "Clicking \"Checkout\" on the cart page while the cart is empty does not proceed to checkout steps",
+      "steps": [
+        { "text": "Confirm the shopping cart has no items", "actions": [ { "action": "waitFor", "target": { "css": "a[title=\"Shopping Cart\"]" } } ] },
+        { "text": "Open the cart page", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" } ] },
+        { "text": "Click \"Checkout\"", "actions": [ { "action": "click", "target": { "text": "Checkout", "tag": "a" } } ] }
+      ],
+      "checks": [
+        { "check": "notVisible", "target": { "css": "#input-guest, #input-firstname, #input-shipping-method, #input-payment-method, #button-confirm" }, "expected": "The shopper is not taken to any shipping, payment, or confirmation step" },
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Your shopping cart is empty!", "expected": "The page still shows \"Your shopping cart is empty!\"" }
+      ] }
+  ]
+}

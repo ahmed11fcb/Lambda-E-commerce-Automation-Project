@@ -1,0 +1,389 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product\u0026product_id=89",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:20:34.198233+02:00",
+  "finished": "2026-12-08T18:27:58.7096164+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Selecting the required \u0022Size\u0022 option and adding to cart succeeds",
+      "jira": "PRAC-42",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 42.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89)",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$18.00)\u0022 from the required \u0022Size\u0022 dropdown",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-01/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-02",
+      "title": "Adding to cart without choosing the required \u0022Size\u0022 option shows an inline error",
+      "jira": "PRAC-43",
+      "verdict": "Passed",
+      "durationSeconds": 52.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with the \u0022Size\u0022 dropdown left on \u0022--- Please Select ---\u0022",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the required \u0022Size\u0022 dropdown on its \u0022--- Please Select ---\u0022 placeholder",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "TC-02/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=.alert-success",
+          "value": "0",
+          "expected": "1. The product is not added to the cart \u2014 no success notification appears",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//select[@id=\u0027input-option-241\u0027]/following::*[normalize-space()=\u0027Size required!\u0027][1]",
+          "expected": "2. The message \u0022Size required!\u0022 appears inline, directly beneath the \u0022Size\u0022 dropdown",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-03",
+      "title": "Selecting a Size variant with a surcharge raises the displayed price",
+      "jira": "PRAC-44",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 35.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) showing the base price \u0022$122.00\u0022",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$18.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-04",
+      "title": "An out-of-stock product shows an \u0022Out Of Stock\u0022 availability badge",
+      "jira": "PRAC-45",
+      "verdict": "Failed",
+      "durationSeconds": 31.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0060MacBook Air\u0060 product page (product_id=44)",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Read the product\u0027s stated availability",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Availability: Out Of Stock",
+          "expected": "The availability line reads \u0022Out Of Stock\u0022",
+          "actual": "\u2026uct Code: Product 17 Reward Points: 700 Availability: Out Of Stock 0 reviews / Write a review $1,202.00 Ex\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//*[contains(@class,\u0027badge\u0027)][normalize-space()=\u0027Out Of Stock\u0027]",
+          "expected": "... and is rendered as a highlighted badge rather than plain text.",
+          "actual": "No visible element for xpath=//*[contains(@class,\u0027badge\u0027)][normalize-space()=\u0027Out Of Stock\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-05",
+      "title": "The purchase buttons on an out-of-stock product are disabled and relabelled",
+      "jira": "PRAC-46",
+      "verdict": "Failed",
+      "durationSeconds": 59,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060MacBook Air\u0060 product page (product_id=44), whose availability is \u0022Out Of Stock\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Look at the primary \u0022Add to Cart\u0022 control",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Look at the \u0022Buy now\u0022 control",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Attempt to click the \u0022Add to Cart\u0022 control",
+          "status": "done",
+          "screenshot": "TC-05/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[@id=\u0027content\u0027]//button[@disabled][contains(@class,\u0027cart\u0027) or contains(@class,\u0027buy\u0027) or @id=\u0027button-cart\u0027]",
+          "value": "2",
+          "expected": "1. Both controls are disabled (Add to Cart \u002B Buy now: 2 disabled purchase buttons)",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[@id=\u0027content\u0027]//button[normalize-space()=\u0027Out Of Stock\u0027 or normalize-space()=\u0027OUT OF STOCK\u0027]",
+          "value": "2",
+          "expected": "2. Both controls are labelled \u0022Out Of Stock\u0022 instead of \u0022Add to Cart\u0022 / \u0022Buy now\u0022",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Success: You have added MacBook Air",
+          "expected": "3. Clicking has no effect \u2014 the product cannot be added to the cart, and no backorder is offered",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Software MacBook Air MacBook Air Brand: Apple Pro\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-06",
+      "title": "Choosing a Size after the validation error clears the error and adds the product",
+      "jira": "PRAC-47",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 39.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) and has already triggered the \u0022Size required!\u0022 error by clicking \u0022Add to Cart\u0022 with no option chosen (TC-02)",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$18.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-06/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-07",
+      "title": "Selecting a Size variant with a price reduction lowers the displayed price",
+      "jira": "PRAC-48",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: Cannot locate element with text: Small (-$13.20); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 44.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) showing the base price \u0022$122.00\u0022",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Small (-$13.20)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "error",
+          "error": "Cannot locate element with text: Small (-$13.20); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-08",
+      "title": "Switching between two Size variants recalculates from the base price, not cumulatively",
+      "jira": "PRAC-49",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 17.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with \u0022Large (\u002B$18.00)\u0022 already selected, so the displayed price is \u0022$140.00\u0022",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-08/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-09",
+      "title": "Returning the Size dropdown to its placeholder restores the base price",
+      "jira": "PRAC-50",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 45.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with \u0022Large (\u002B$18.00)\u0022 already selected, so the displayed price is \u0022$140.00\u0022",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-09/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-10",
+      "title": "The chosen Size is recorded against the product in the cart",
+      "jira": "PRAC-51",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 35,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with an empty cart (fresh browser session)",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$18.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-10/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-11",
+      "title": "The quantity field refuses a non-numeric value",
+      "jira": "PRAC-52",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 41.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Customer is on the \u0060Apple Cinema 30\u0022\u0060 product page (product_id=89) with \u0022Large (\u002B$18.00)\u0022 selected in the \u0022Size\u0022 dropdown",
+          "status": "error",
+          "error": "Cannot locate element with text: Large (\u002B$18.00); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-11/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

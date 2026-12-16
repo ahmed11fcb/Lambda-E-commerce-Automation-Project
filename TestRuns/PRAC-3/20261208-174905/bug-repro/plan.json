@@ -1,0 +1,326 @@
+{
+ "story": "PRAC-3",
+ "source": "TestCases/PRAC-3-test-cases.md - bug reproduction (TC-03, TC-04, TC-05, TC-07..TC-11 + supplemental)",
+ "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product&product_id=89",
+ "browser": "Chrome",
+ "headless": true,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "BUG-01",
+   "title": "Main price does not update when a Size option with a surcharge is selected",
+   "steps": [
+    {
+     "text": "Open Apple Cinema 30\" (product_id=89) and read the main price",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "xpath": "//h1/following::h2[1]"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Select \"Large (+$20.00)\" in the Size dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Scroll back to the main price and observe it",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "xpath": "//h1/following::h2[1]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "AC-03 / TC-03: the main price updates to include the surcharge (no longer $122.00)",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$122.00"
+    }
+   ]
+  },
+  {
+   "id": "BUG-02",
+   "title": "Size option label surcharge differs from the surcharge charged in the cart",
+   "steps": [
+    {
+     "text": "Open Apple Cinema 30\" (product_id=89); base price $122.00",
+     "actions": []
+    },
+    {
+     "text": "Select \"Large (+$20.00)\" in the Size dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Click Add to Cart (default quantity 2)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart and read the unit price",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "Unit price = $122.00 + labelled $20.00 = $142.00",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[4]"
+     },
+     "value": "$142.00"
+    }
+   ]
+  },
+  {
+   "id": "BUG-03",
+   "title": "Cart line total is not quantity x unit price",
+   "steps": [
+    {
+     "text": "Open Apple Cinema 30\" (product_id=89)",
+     "actions": []
+    },
+    {
+     "text": "Select \"Small (+$14.00)\" in the Size dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Small (+$14.00)"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Click Add to Cart (default quantity 2)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "(context) the line quantity is 2",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]//input[@type='text']"
+     },
+     "value": "2"
+    },
+    {
+     "check": "textContains",
+     "expected": "(context) the unit price shown",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[4]"
+     },
+     "value": "$134.00"
+    },
+    {
+     "check": "textContains",
+     "expected": "Line total = 2 x $134.00 = $268.00",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//tbody/tr[1]/td[5]"
+     },
+     "value": "$268.00"
+    }
+   ]
+  },
+  {
+   "id": "BUG-04",
+   "title": "Out-of-stock product page has no badge and Add to Cart stays enabled and unflagged",
+   "steps": [
+    {
+     "text": "Open MacBook Air (product_id=44)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=44"
+      }
+     ]
+    },
+    {
+     "text": "Read the availability line",
+     "actions": []
+    },
+    {
+     "text": "Click Add to Cart",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      },
+      {
+       "action": "screenshot",
+       "value": "after-click"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "visible",
+     "expected": "AC-04 / TC-04: an out-of-stock badge is displayed",
+     "target": {
+      "xpath": "//*[contains(@class,'badge')][contains(normalize-space(),'Out Of Stock')]"
+     }
+    },
+    {
+     "check": "countEquals",
+     "expected": "AC-04: primary purchase action disabled or flagged — (context) the product did not reach the cart",
+     "target": {
+      "xpath": "//*[@id='shopping-cart']//a[normalize-space()='MacBook Air']"
+     },
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "id": "BUG-05",
+   "title": "Quantity field accepts letters",
+   "steps": [
+    {
+     "text": "Open Apple Cinema 30\" (product_id=89) and select \"Large (+$20.00)\"",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Clear the quantity field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": ""
+      }
+     ]
+    },
+    {
+     "text": "Type \"abc\" into the quantity field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "abc",
+       "append": true
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "TC-11: the field rejects letters and is left empty",
+     "target": {
+      "css": "#input-quantity"
+     },
+     "value": ""
+    }
+   ]
+  }
+ ]
+}

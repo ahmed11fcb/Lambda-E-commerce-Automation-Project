@@ -1,0 +1,11 @@
+{ "story":"PRAC-4","url":"https://ecommerce-playground.lambdatest.io/index.php?route=product/product&product_id=89","browser":"Chrome","headless":true,"video":false,"logs":true,
+ "cases":[
+  {"id":"Q1","title":"no rating quick capture","steps":[
+   {"text":"open","actions":[{"action":"click","target":{"text":"Write a review","tag":"a"}},{"action":"waitFor","target":{"css":"#form-review"}},{"action":"type","target":{"css":"#input-author"},"value":"QA Bot"},{"action":"type","target":{"css":"#input-text"},"value":"Automated test review. Please ignore this entry."}]},
+   {"text":"click","actions":[{"action":"click","target":{"css":"#button-review"}},{"action":"screenshot","value":"t0.png"},{"action":"wait","value":"700"},{"action":"screenshot","value":"t1.png"}]}],
+   "checks":[
+    {"check":"countAtLeast","target":{"xpath":"//*[contains(normalize-space(.),'review rating') and not(*)]","includeHidden":true},"value":"1","expected":"(context) a rating message exists anywhere in DOM"},
+    {"check":"countAtLeast","target":{"css":"#error-rating, [id^='error-rating']","includeHidden":true},"value":"1","expected":"(context) a rating error container exists"},
+    {"check":"textContains","target":{"xpath":"//*[@id='alert' or contains(@class,'toast-container') or @id='notification-box-top'][1]","includeHidden":true},"value":"rating","expected":"(context) alert container"}
+   ]}
+ ]}

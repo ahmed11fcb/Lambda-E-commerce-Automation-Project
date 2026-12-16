@@ -1,0 +1,163 @@
+{
+  // Locators from live inspect 2026-12-08 of index.php?route=product/category&path=18:
+  // sort <select id="input-sort">, page size <select id="input-limit"> (options 10|25|50|75|100), tiles div.product-thumb,
+  // pagination ul.pagination (active page li.active), summary text "Showing 1 to 10 of 75 (8 Pages)".
+  // Both selects navigate on change; a 2.5 s wait follows each select so the new page is loaded before the next action.
+  "story": "PRAC-21",
+  "source": "TestCases/PRAC-21-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": true,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-01", "jira": "PRAC-66", "title": "Sorting by \"Price (Low > High)\" reorders the grid from the lowest price upward",
+      "steps": [
+        { "text": "Precondition: Shopper is viewing the \"Laptops & Notebooks\" category page, which holds 75 products across more than one page",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Open the \"Sort By:\" dropdown", "actions": [ { "action": "click", "target": { "css": "#input-sort" } } ] },
+        { "text": "Select \"Price (Low > High)\"",
+          "actions": [ { "action": "select", "target": { "css": "#input-sort" }, "value": "Price (Low > High)" }, { "action": "wait", "value": "2500" } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#input-sort option:checked" }, "value": "Price (Low > High)", "expected": "1. The listing reloads with \"Price (Low > High)\" still selected in the \"Sort By:\" dropdown" },
+        { "check": "urlContains", "value": "sort=p.price&order=ASC", "expected": "1. The listing reloads (context: sort applied in URL)" }
+        // ER2 (ascending prices) judged from final.png + price read-out in review
+      ]
+    },
+    {
+      "id": "TC-02", "jira": "PRAC-67", "title": "Changing \"Show\" from 15 to 50 reloads the grid and updates the pagination control",
+      "steps": [
+        { "text": "Precondition: Shopper is viewing the \"Laptops & Notebooks\" category page with \"Show:\" set to its default value of \"15\"",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "select", "target": { "css": "#input-limit" }, "value": "15" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Open the \"Show:\" dropdown", "actions": [ { "action": "click", "target": { "css": "#input-limit" } } ] },
+        { "text": "Select \"50\"",
+          "actions": [ { "action": "select", "target": { "css": "#input-limit" }, "value": "50" }, { "action": "wait", "value": "2500" } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "50", "expected": "1. The grid reloads showing 50 product tiles" },
+        { "check": "textEquals", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "Showing 1 to 50 of 75 (2 Pages)", "expected": "2. The result summary reads \"Showing 1 to 50 of 75 (2 Pages)\" and the pagination control now offers 2 pages instead of 5" },
+        { "check": "textEquals", "target": { "css": "ul.pagination" }, "value": "1 2 > >|", "expected": "2. ... the pagination control now offers 2 pages instead of 5" }
+      ]
+    },
+    {
+      "id": "TC-03", "jira": "PRAC-68", "title": "Clicking a later page number loads that page and updates the page indicator",
+      "steps": [
+        { "text": "Precondition: Shopper is on page 1 of the paginated \"Laptops & Notebooks\" listing (5 pages at the default page size)",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" }, { "action": "screenshot", "value": "page1-listing" } ] },
+        { "text": "Click page number \"3\" in the pagination control",
+          "actions": [ { "action": "click", "target": { "xpath": "//ul[contains(@class,'pagination')]//a[normalize-space()='3']" } } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "ul.pagination li.active" }, "value": "3", "expected": "1. The pagination control marks \"3\" as the current page" },
+        { "check": "textEquals", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "Showing 31 to 45 of 75 (5 Pages)", "expected": "2. The result summary reads \"Showing 31 to 45 of 75 (5 Pages)\"" }
+        // ER3 (different products from page 1) judged from page1-listing.png vs final.png
+      ]
+    },
+    {
+      "id": "TC-04", "jira": "PRAC-69", "title": "A selected sort order is preserved when navigating to a later page",
+      "steps": [
+        { "text": "Precondition: Shopper has selected \"Price (Low > High)\" in the \"Sort By:\" dropdown on the \"Laptops & Notebooks\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "select", "target": { "css": "#input-sort" }, "value": "Price (Low > High)" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Note the highest price shown on page 1",
+          "actions": [ { "action": "scroll", "target": { "css": "ul.pagination" } } ] },
+        { "text": "Click page number \"2\" in the pagination control",
+          "actions": [ { "action": "click", "target": { "xpath": "//ul[contains(@class,'pagination')]//a[normalize-space()='2']" } } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#input-sort option:checked" }, "value": "Price (Low > High)", "expected": "1. The \"Sort By:\" dropdown still shows \"Price (Low > High)\" on page 2" },
+        { "check": "urlContains", "value": "page=2", "expected": "(context) page 2 is loaded" }
+        // ER2 (page-2 first price >= page-1 last price) judged in review from step-03.png / final.png + price read-out
+      ]
+    },
+    {
+      "id": "TC-05", "jira": "PRAC-70", "title": "Sorting by \"Price (High > Low)\" reorders the grid from the highest price downward",
+      "steps": [
+        { "text": "Precondition: Shopper is viewing the \"Laptops & Notebooks\" category page",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Open the \"Sort By:\" dropdown", "actions": [ { "action": "click", "target": { "css": "#input-sort" } } ] },
+        { "text": "Select \"Price (High > Low)\"",
+          "actions": [ { "action": "select", "target": { "css": "#input-sort" }, "value": "Price (High > Low)" }, { "action": "wait", "value": "2500" } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#input-sort option:checked" }, "value": "Price (High > Low)", "expected": "1. The listing reloads with \"Price (High > Low)\" still selected in the \"Sort By:\" dropdown" }
+        // ER2 judged in review
+      ]
+    },
+    {
+      "id": "TC-06", "jira": "PRAC-71", "title": "Sorting by \"Name (A - Z)\" orders the grid alphabetically by product name",
+      "steps": [
+        { "text": "Precondition: Shopper is viewing the \"Laptops & Notebooks\" category page",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" } ] },
+        { "text": "Open the \"Sort By:\" dropdown", "actions": [ { "action": "click", "target": { "css": "#input-sort" } } ] },
+        { "text": "Select \"Name (A - Z)\"",
+          "actions": [ { "action": "select", "target": { "css": "#input-sort" }, "value": "Name (A - Z)" }, { "action": "wait", "value": "2500" } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#input-sort option:checked" }, "value": "Name (A - Z)", "expected": "1. The listing reloads with \"Name (A - Z)\" still selected in the \"Sort By:\" dropdown" }
+        // ER2 judged in review
+      ]
+    },
+    {
+      "id": "TC-07", "jira": "PRAC-72", "title": "The last page of a listing shows only the remaining partial set of products",
+      "steps": [
+        { "text": "Precondition: Shopper is viewing the \"Laptops & Notebooks\" category page (75 products) with \"Show:\" set to \"50\", so the listing spans 2 pages",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "select", "target": { "css": "#input-limit" }, "value": "50" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Click the last page number in the pagination control",
+          "actions": [ { "action": "click", "target": { "xpath": "(//ul[contains(@class,'pagination')]//a[translate(normalize-space(),'0123456789','')=''])[last()]" } } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "25", "expected": "1. The last page shows 25 product tiles, not a full 50" },
+        { "check": "textEquals", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "Showing 51 to 75 of 75 (2 Pages)", "expected": "2. The result summary reads \"Showing 51 to 75 of 75 (2 Pages)\"" }
+      ]
+    },
+    {
+      "id": "TC-08", "jira": "PRAC-73", "title": "A page size large enough to hold the whole listing removes the pagination links",
+      "steps": [
+        { "text": "Precondition: Shopper is viewing the \"Laptops & Notebooks\" category page (75 products) with \"Show:\" at its default value of \"15\" and a 5-page pagination control visible",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "select", "target": { "css": "#input-limit" }, "value": "15" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Open the \"Show:\" dropdown", "actions": [ { "action": "click", "target": { "css": "#input-limit" } } ] },
+        { "text": "Select \"100\"",
+          "actions": [ { "action": "select", "target": { "css": "#input-limit" }, "value": "100" }, { "action": "wait", "value": "2500" } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".product-thumb" }, "value": "75", "expected": "1. All 75 products are shown on one page" },
+        { "check": "notVisible", "target": { "css": "ul.pagination a.page-link" }, "expected": "2. No page-number links remain" },
+        { "check": "textEquals", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "Showing 1 to 75 of 75 (1 Pages)", "expected": "2. ... only the result summary, reading \"Showing 1 to 75 of 75 (1 Pages)\"" }
+      ]
+    },
+    {
+      "id": "TC-09", "jira": "PRAC-74", "title": "Refreshing the page after changing sort order and page size preserves both selections",
+      "steps": [
+        { "text": "Precondition: Shopper has set \"Sort By:\" to \"Price (Low > High)\" and \"Show:\" to \"50\" on the \"Laptops & Notebooks\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "select", "target": { "css": "#input-sort" }, "value": "Price (Low > High)" }, { "action": "wait", "value": "2500" },
+                       { "action": "select", "target": { "css": "#input-limit" }, "value": "50" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Refresh the browser page", "actions": [ { "action": "refresh" } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#input-sort option:checked" }, "value": "Price (Low > High)", "expected": "1. The \"Sort By:\" dropdown still shows \"Price (Low > High)\"" },
+        { "check": "textEquals", "target": { "css": "#input-limit option:checked" }, "value": "50", "expected": "2. The \"Show:\" dropdown still shows \"50\"" }
+      ]
+    },
+    {
+      "id": "TC-10", "jira": "PRAC-75", "title": "A selected \"Show\" value is preserved when navigating to a later page",
+      "steps": [
+        { "text": "Precondition: Shopper has set \"Show:\" to \"50\" on the \"Laptops & Notebooks\" listing",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "select", "target": { "css": "#input-limit" }, "value": "50" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Click page number \"2\" in the pagination control",
+          "actions": [ { "action": "click", "target": { "xpath": "//ul[contains(@class,'pagination')]//a[normalize-space()='2']" } } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#input-limit option:checked" }, "value": "50", "expected": "1. The \"Show:\" dropdown still shows \"50\" on page 2" },
+        { "check": "textEquals", "target": { "xpath": "//*[contains(text(),'Showing')]" }, "value": "Showing 51 to 75 of 75 (2 Pages)", "expected": "2. The result summary reads \"Showing 51 to 75 of 75 (2 Pages)\", so the 50-per-page size is still in force" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+{
+ "story": "PRAC-3",
+ "source": "TestCases/PRAC-3-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/index.php?route=product/product&product_id=89",
+ "browser": "Chrome",
+ "headless": true,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-01",
+   "jira": "PRAC-42",
+   "title": "Selecting the required \"Size\" option and adding to cart succeeds",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89)",
+     "actions": []
+    },
+    {
+     "text": "Select \"Large (+$20.00)\" from the required \"Size\" dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "text": "Leave the quantity field at its default value",
+     "actions": []
+    },
+    {
+     "text": "Click \"Add to Cart\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. A success notification confirms `Apple Cinema 30\"` was added to the shopping cart",
+     "target": {
+      "css": ".alert-success"
+     },
+     "value": "Apple Cinema 30\" to your shopping cart"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "2. No inline validation error is shown against the \"Size\" dropdown",
+     "value": "Size required!"
+    }
+   ]
+  },
+  {
+   "id": "TC-02",
+   "jira": "PRAC-43",
+   "title": "Adding to cart without choosing the required \"Size\" option shows an inline error",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) with the \"Size\" dropdown left on \"--- Please Select ---\"",
+     "actions": []
+    },
+    {
+     "text": "Leave the required \"Size\" dropdown on its \"--- Please Select ---\" placeholder",
+     "actions": []
+    },
+    {
+     "text": "Click \"Add to Cart\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countEquals",
+     "expected": "1. The product is not added to the cart — no success notification appears",
+     "target": {
+      "css": ".alert-success"
+     },
+     "value": "0"
+    },
+    {
+     "check": "visible",
+     "expected": "2. The message \"Size required!\" appears inline, directly beneath the \"Size\" dropdown",
+     "target": {
+      "xpath": "//select[@id='input-option-241']/following::*[normalize-space()='Size required!'][1]"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "jira": "PRAC-44",
+   "title": "Selecting a Size variant with a surcharge raises the displayed price",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) showing the base price \"$122.00\"",
+     "actions": []
+    },
+    {
+     "text": "Select \"Large (+$20.00)\" from the \"Size\" dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textEquals",
+     "expected": "The main product price updates from \"$122.00\" to \"$142.00\" — the base price plus the $20.00 surcharge shown on the option label — without the page reloading.",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$142.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-04",
+   "jira": "PRAC-45",
+   "title": "An out-of-stock product shows an \"Out Of Stock\" availability badge",
+   "steps": [
+    {
+     "text": "Open the `MacBook Air` product page (product_id=44)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=44"
+      }
+     ]
+    },
+    {
+     "text": "Read the product's stated availability",
+     "actions": []
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The availability line reads \"Out Of Stock\"",
+     "value": "Availability: Out Of Stock"
+    },
+    {
+     "check": "visible",
+     "expected": "... and is rendered as a highlighted badge rather than plain text.",
+     "target": {
+      "xpath": "//*[contains(@class,'badge')][normalize-space()='Out Of Stock']"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-05",
+   "jira": "PRAC-46",
+   "title": "The \"Add to Cart\" button on an out-of-stock product is disabled and relabelled",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `MacBook Air` product page (product_id=44), whose availability is \"Out Of Stock\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=44"
+      }
+     ]
+    },
+    {
+     "text": "Look at the \"Add to Cart\" button — the product page's only purchase control",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#button-cart"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Attempt to click the \"Add to Cart\" button",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "3. Clicking has no effect — the product cannot be added to the cart, and no backorder is offered (checked first, while any notification is still on screen)",
+     "value": "Success: You have added MacBook Air"
+    },
+    {
+     "check": "countEquals",
+     "expected": "1. The button is disabled",
+     "target": {
+      "xpath": "//button[@id='button-cart'][@disabled]"
+     },
+     "value": "1"
+    },
+    {
+     "check": "textEquals",
+     "expected": "2. The button is labelled \"Out Of Stock\" instead of \"Add to Cart\"",
+     "target": {
+      "css": "#button-cart"
+     },
+     "value": "Out Of Stock"
+    }
+   ]
+  },
+  {
+   "id": "TC-06",
+   "jira": "PRAC-47",
+   "title": "Choosing a Size after the validation error clears the error and adds the product",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) and has already triggered the \"Size required!\" error by clicking \"Add to Cart\" with no option chosen (TC-02)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//*[normalize-space()='Size required!']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Select \"Large (+$20.00)\" from the \"Size\" dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Add to Cart\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. A success notification confirms the product was added to the shopping cart",
+     "target": {
+      "css": ".alert-success"
+     },
+     "value": "to your shopping cart"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "2. The \"Size required!\" message is no longer displayed",
+     "value": "Size required!"
+    }
+   ]
+  },
+  {
+   "id": "TC-07",
+   "jira": "PRAC-48",
+   "title": "Selecting a Size variant with a price reduction lowers the displayed price",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) showing the base price \"$122.00\"",
+     "actions": []
+    },
+    {
+     "text": "Select \"Small (-$15.20)\" from the \"Size\" dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Small (-$15.20)"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textEquals",
+     "expected": "The main product price updates from \"$122.00\" to \"$106.80\" — the base price less the $15.20 shown on the option label.",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$106.80"
+    }
+   ]
+  },
+  {
+   "id": "TC-08",
+   "jira": "PRAC-49",
+   "title": "Switching between two Size variants recalculates from the base price, not cumulatively",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) with \"Large (+$20.00)\" already selected, so the displayed price is \"$142.00\"",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1/following::h2[1][normalize-space()='$142.00']"
+       },
+       "value": "5000"
+      }
+     ]
+    },
+    {
+     "text": "Change the \"Size\" dropdown to \"Small (+$14.00)\"",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Small (+$14.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textEquals",
+     "expected": "The price becomes \"$136.00\" — the base price plus $14.00",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$136.00"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "... and not \"$156.00\", which would be the two surcharges added together.",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$156.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-09",
+   "jira": "PRAC-50",
+   "title": "Returning the Size dropdown to its placeholder restores the base price",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) with \"Large (+$20.00)\" already selected, so the displayed price is \"$142.00\"",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1/following::h2[1][normalize-space()='$142.00']"
+       },
+       "value": "5000"
+      }
+     ]
+    },
+    {
+     "text": "Change the \"Size\" dropdown back to \"--- Please Select ---\"",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "--- Please Select ---"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textEquals",
+     "expected": "The main product price returns to the base \"$122.00\".",
+     "target": {
+      "xpath": "//h1/following::h2[1]"
+     },
+     "value": "$122.00"
+    }
+   ]
+  },
+  {
+   "id": "TC-10",
+   "jira": "PRAC-51",
+   "title": "The chosen Size is recorded against the product in the cart",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) with an empty cart (fresh browser session)",
+     "actions": []
+    },
+    {
+     "text": "Select \"Large (+$20.00)\" from the \"Size\" dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Add to Cart\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    },
+    {
+     "text": "Open the shopping cart page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. The cart lists `Apple Cinema 30\"`",
+     "target": {
+      "css": "#shopping-cart"
+     },
+     "value": "Apple Cinema 30\""
+    },
+    {
+     "check": "textContains",
+     "expected": "2. The line item records the chosen option — \"Size: Large\" — beneath the product name",
+     "target": {
+      "css": "#shopping-cart"
+     },
+     "value": "Size: Large"
+    }
+   ]
+  },
+  {
+   "id": "TC-11",
+   "jira": "PRAC-52",
+   "title": "The quantity field refuses a non-numeric value",
+   "steps": [
+    {
+     "text": "Precondition: Customer is on the `Apple Cinema 30\"` product page (product_id=89) with \"Large (+$20.00)\" selected in the \"Size\" dropdown",
+     "actions": [
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-option-241"
+       },
+       "value": "Large (+$20.00)"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "text": "Clear the quantity field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": ""
+      }
+     ]
+    },
+    {
+     "text": "Type \"abc\" into the quantity field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "abc",
+       "append": true
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "The quantity field does not hold \"abc\" — the typed text is rejected and the field is left empty",
+     "target": {
+      "css": "#input-quantity"
+     },
+     "value": ""
+    }
+   ]
+  }
+ ]
+}

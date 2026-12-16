@@ -1,0 +1,53 @@
+{
+  "story": "PRAC-30",
+  "source": "TestCases/PRAC-30-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T11:20:58.579823+02:00",
+  "finished": "2026-12-09T11:21:26.8595816+02:00",
+  "cases": [
+    {
+      "id": "TC-12",
+      "title": "Wishlist contents persist after refreshing the page",
+      "verdict": "Passed",
+      "durationSeconds": 28.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: Shopper is logged in and is on the Wishlist page with \u0022iMac\u0022 listed there",
+          "status": "done",
+          "screenshot": "TC-12/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Refresh the browser page",
+          "status": "done",
+          "screenshot": "TC-12/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "My Wishlist",
+          "expected": "\u0022iMac\u0022 still appears on the Wishlist page after the refresh.",
+          "actual": "My Wishlist",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "expected": "\u0022iMac\u0022 still appears on the Wishlist page after the refresh.",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

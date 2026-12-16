@@ -1,0 +1,62 @@
+{
+  "story": "PRAC-1",
+  "source": "TestCases/PRAC-1-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-08T18:19:52.6925742+02:00",
+  "finished": "2026-12-08T18:21:43.8215456+02:00",
+  "cases": [
+    {
+      "id": "TC-15",
+      "title": "Pressing Enter in the search box submits the search",
+      "jira": "PRAC-19",
+      "verdict": "Passed",
+      "durationSeconds": 111.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Enter \u0022iMac\u0022 in the header search box",
+          "status": "done",
+          "screenshot": "TC-15/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Press the Enter key",
+          "status": "done",
+          "screenshot": "TC-15/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=product/search",
+          "expected": "The search results page opens",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=product/search\u0026search=iMac",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=h1",
+          "value": "Search - iMac",
+          "expected": "The search results page opens with the same results as clicking Search in TC-01",
+          "actual": "Search - iMac",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=.product-thumb h4.title a",
+          "value": "8",
+          "expected": "The same results as clicking the \u0022Search\u0022 button in TC-01 (8 iMac tiles)",
+          "actual": "8",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-15/final.png",
+      "video": "TC-15/recording.avi",
+      "consoleLog": "TC-15/console.log",
+      "networkLog": "TC-15/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

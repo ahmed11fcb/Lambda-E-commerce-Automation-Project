@@ -1,0 +1,39 @@
+using OpenQA.Selenium;
+
+public class <Name>Page : BasePage
+{
+    private readonly By <ElementName> = By.CssSelector("<selector>");
+    // TODO(<JIRA-KEY>): locator not derivable from the ticket — confirm against the live page.
+    private readonly By <UnknownElement> = By.CssSelector("TODO");
+
+    public <Name>Page(IWebDriver driver) : base(driver)
+    {
+
+    }
+
+    // Action: returns void, uses the BasePage helpers where they fit.
+    public void <ActionMethod>(string value)
+    {
+        EnterTextInElement(<ElementName>, value);
+        ClickOnElement(<ElementName>);
+    }
+
+    // BasePage.EnterTextInElement does NOT clear first. Use this when a scenario types into
+    // a field that may already hold text, rather than getting silently appended input.
+    public void <ActionMethod>AfterClearing(string value)
+    {
+        driver.FindElement(<ElementName>).Clear();
+        EnterTextInElement(<ElementName>, value);
+    }
+
+    // Query: returns the value the assertion needs; wait for anything that loads late.
+    public string <QueryMethod>()
+    {
+        return wait.Until(d => d.FindElement(<ElementName>)).Text;
+    }
+
+    public bool Is<Something>Displayed()
+    {
+        return driver.FindElements(<ElementName>).Count > 0;
+    }
+}

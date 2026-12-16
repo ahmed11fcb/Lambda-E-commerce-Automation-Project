@@ -1,0 +1,409 @@
+{
+  "story": "PRAC-28",
+  "source": "TestCases/PRAC-28-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/index.php?route=account/register",
+  "browser": "Chrome 158.0.8127.108 (headless), viewport 1348x748 CSS px @ 1x (screen 800x600)",
+  "started": "2026-12-09T16:58:23.5041652+02:00",
+  "finished": "2026-12-09T17:06:37.301587+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Registering with all required fields and an accepted Privacy Policy creates the account",
+      "verdict": "Error",
+      "note": "Step 4 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 22.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Enter \u0022John\u0022 in First Name",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter \u0022Smith\u0022 in Last Name",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter \u0022testuser\u002B\u003Ctimestamp\u003E@example.com\u0022 in E-Mail",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Enter \u0022\u002B12025550123\u0022 in Telephone",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-01/step-04.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-02",
+      "title": "Submitting without accepting the Privacy Policy blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 21.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-02/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-03",
+      "title": "A telephone number without a country code shows the validation message",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 21.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-03/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-04",
+      "title": "Choosing \u0022No\u0022 for the newsletter subscription creates an account without a subscription",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 32.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-04/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-05",
+      "title": "Missing First Name blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 21.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in Last Name, E-Mail, Telephone, Password and Password Confirm with valid values, leaving First Name empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-05/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-06",
+      "title": "Missing Last Name blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 24.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, E-Mail, Telephone, Password and Password Confirm with valid values, leaving Last Name empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-06/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-07",
+      "title": "Missing E-Mail blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 33.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, Telephone, Password and Password Confirm with valid values, leaving E-Mail empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-07/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-08",
+      "title": "Missing Telephone blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 45.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Password and Password Confirm with valid values, leaving Telephone empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Password Confirm\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-08/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-09",
+      "title": "Missing Password blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 38.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone and Password Confirm with valid values, leaving Password empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-09/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-10",
+      "title": "Missing Password Confirm blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 40.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone and Password with valid values, leaving Password Confirm empty",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-10/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-11",
+      "title": "Password and Password Confirm mismatch blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 29.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail and Telephone with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-11/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-12",
+      "title": "An invalid e-mail format blocks registration",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 27.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, Telephone, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-12/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-13",
+      "title": "Registering with an e-mail address already in use blocks registration",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 54.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A customer account already exists for \u0022testuser\u002B\u003Ctimestamp\u003E@example.com\u0022 (created in TC-01)",
+          "status": "done",
+          "screenshot": "TC-13/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill in First Name, Last Name, Telephone, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-13/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-13/final.png",
+      "video": "TC-13/recording.avi",
+      "consoleLog": "TC-13/console.log",
+      "networkLog": "TC-13/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-14",
+      "title": "Choosing \u0022Yes\u0022 for the newsletter subscription creates an account with a subscription",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 30.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail, Telephone, Password and Password Confirm with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-14/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-14/final.png",
+      "video": "TC-14/recording.avi",
+      "consoleLog": "TC-14/console.log",
+      "networkLog": "TC-14/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-15",
+      "title": "A password shorter than the minimum allowed length is rejected",
+      "verdict": "Error",
+      "note": "Step 1 could not be performed: No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 25.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Fill in First Name, Last Name, E-Mail and Telephone with valid values",
+          "status": "error",
+          "error": "No visible element for text=\u0022Telephone\u0022 (input) after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-15/step-01.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-15/final.png",
+      "video": "TC-15/recording.avi",
+      "consoleLog": "TC-15/console.log",
+      "networkLog": "TC-15/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-16",
+      "title": "The newsletter Yes/No radio\u0027s default selection on page load",
+      "verdict": "Failed",
+      "durationSeconds": 23.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Look at the newsletter subscription \u0022Yes\u0022 / \u0022No\u0022 radio buttons",
+          "status": "done",
+          "screenshot": "TC-16/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "xpath=//input[@type=\u0027radio\u0027][@name=\u0027newsletter\u0027]",
+          "value": "2",
+          "expected": "The default selection (Yes, No, or neither) is recorded so TC-04 and TC-14 can be scripted correctly \u2014 see Open question 1.",
+          "actual": "0",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-16/final.png",
+      "video": "TC-16/recording.avi",
+      "consoleLog": "TC-16/console.log",
+      "networkLog": "TC-16/network.log",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

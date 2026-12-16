@@ -1,0 +1,28 @@
+Feature: <FeatureName>
+  As a <role from the Jira story>,
+  I want to <goal from the Jira story>,
+  So that <benefit from the Jira story>.
+
+  @<JIRA-KEY> @<TC-ID>
+  Scenario: <happy path, one per acceptance criterion>
+    Given <precondition — NOT navigation; the hook already opened the site>
+    When <the single action under test>
+    Then <the observable outcome>
+
+  @<JIRA-KEY> @<TC-ID>
+  Scenario: <negative case>
+    Given <precondition>
+    When <the action with invalid or empty input>
+    Then <the error the user sees>
+
+  # One outline replaces near-duplicate cases. Tag it with every TC id it covers.
+  @<JIRA-KEY> @<TC-ID> @<TC-ID>
+  Scenario Outline: <data variation>
+    Given <precondition>
+    When user <action> with "<input>"
+    Then <outcome> should contain "<expected>"
+
+    Examples:
+      | input | expected |
+      | Dell  | Dell     |
+      | dell  | dell     |

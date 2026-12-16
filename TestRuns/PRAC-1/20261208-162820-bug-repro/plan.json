@@ -1,0 +1,47 @@
+{
+  "story": "PRAC-1",
+  "source": "TestCases/PRAC-1-test-cases.md (TC-02, TC-07, TC-10, TC-11) - bug reproduction",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "BUG-01", "title": "Header category dropdown opens but its options are not visible",
+      "steps": [
+        { "text": "Wait for the home page to finish loading", "actions": [ { "action": "wait", "value": "1500" } ] },
+        { "text": "Click the \"All Categories\" dropdown in the header search bar", "actions": [ { "action": "click", "target": { "css": "button.pg-cat-btn" } }, { "action": "wait", "value": "1500" } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": "button.pg-cat-btn[aria-expanded=\"true\"]", "includeHidden": true }, "value": "1", "expected": "(context) the dropdown reports itself open" },
+        { "check": "visible", "target": { "xpath": "//div[contains(@class,'pg-search-cat')]//a[normalize-space(.)='Laptops & Notebooks']" }, "expected": "The category list is shown and \"Laptops & Notebooks\" can be selected" },
+        { "check": "countAtLeast", "target": { "css": ".pg-search-cat .dropdown-menu a.dropdown-item" }, "value": "1", "expected": "Every category option is visible" }
+      ]
+    },
+    {
+      "id": "BUG-02", "title": "Header category dropdown has no \"All Categories\" option",
+      "steps": [
+        { "text": "Wait for the home page to finish loading", "actions": [ { "action": "wait", "value": "1500" } ] },
+        { "text": "Click the \"All Categories\" dropdown in the header search bar", "actions": [ { "action": "click", "target": { "css": "button.pg-cat-btn" } }, { "action": "wait", "value": "1500" } ] }
+      ],
+      "checks": [
+        { "check": "countEquals", "target": { "css": ".pg-search-cat .dropdown-menu a.dropdown-item", "includeHidden": true }, "value": "8", "expected": "(context) the dropdown holds 8 category options in the page source" },
+        { "check": "countAtLeast", "target": { "xpath": "//div[contains(@class,'pg-search-cat')]//a[normalize-space(.)='All Categories']", "includeHidden": true }, "value": "1", "expected": "The list includes an \"All Categories\" option to clear a selected category" }
+      ]
+    },
+    {
+      "id": "BUG-03", "title": "Header search box is cleared on the search results page",
+      "steps": [
+        { "text": "Enter \"iMac\" in the header search box", "actions": [ { "action": "type", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac" } ] },
+        { "text": "Click the \"Search\" button", "actions": [ { "action": "click", "target": { "css": "button.pg-search-btn" } } ] },
+        { "text": "Look at the header search box on the results page", "actions": [ { "action": "waitFor", "target": { "css": "h1" } } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "h1" }, "value": "Search - iMac", "expected": "(context) the search results page for \"iMac\" opens" },
+        { "check": "valueEquals", "target": { "css": "form.pg-search input[name=\"search\"]" }, "value": "iMac", "expected": "The header search box still contains \"iMac\"" },
+        { "check": "valueEquals", "target": { "css": "#input-search" }, "value": "iMac", "expected": "(context) the results-page Search Criteria box contains \"iMac\"" }
+      ]
+    }
+  ]
+}
