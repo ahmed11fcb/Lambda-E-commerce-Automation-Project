@@ -43,6 +43,9 @@ public class ComparePage : BasePage
     // and 44, so the compare area keeps its own map rather than editing that page object.
     private static readonly IDictionary<string, string> ProductIds = new Dictionary<string, string>
     {
+        // E2E TC-03: product_id=41 verified live 2026-12-16 (TestCaseRunner run of e2e-inspect-verify5.json):
+        // h1 "iMac", "Compare this Product" button, and the comparison table then lists "iMac".
+        { "iMac", "41" },
         { "MacBook", "43" },
         { "MacBook Air", "44" },
         { "MacBook Pro", "45" },

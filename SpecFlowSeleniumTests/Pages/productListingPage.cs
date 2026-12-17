@@ -73,6 +73,18 @@ public class ProductListingPage : BasePage
 
     }
 
+    // Clicks a tile's title link and waits for that product's page. E2E TC-02, confirmed live 2026-12-16
+    // (TestCaseRunner run of e2e-inspect-verify.json, case V4): "Laptops" (path=18) lists an "iMac" tile on
+    // its first page, and the tile's title link opens the product page.
+    public void OpenProduct(string productName)
+    {
+        IWebElement link = wait.Until(d => d.FindElements(ProductTitles).FirstOrDefault(e => e.Text.Trim() == productName))
+            ?? throw new NoSuchElementException($"The category page has no \"{productName}\" tile on its first page.");
+        ScrollIntoViewInstantly(link);
+        link.Click();
+        wait.Until(d => d.Url.Contains("route=product/product") && d.FindElements(ProductPageAddToCartButton).Any(e => e.Displayed));
+    }
+
     public void NavigateToCategory(string categoryName)
     {
         driver.Navigate().GoToUrl(CategoryUrl(categoryName));

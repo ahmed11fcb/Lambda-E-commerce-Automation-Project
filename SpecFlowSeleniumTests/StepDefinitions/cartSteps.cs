@@ -156,7 +156,7 @@ public class CartSteps
         loginPage.NavigateToLoginPage();
         loginPage.Login(_cartAccountEmail, _cartAccountPassword);
         Assert.That(Hooks.driver.Url, Does.Contain("route=account/account"),
-            $"Logging back in should succeed: {loginPage.GetErrorMessageText()}");
+            () => $"Logging back in should succeed: {loginPage.GetErrorMessageText()}");
         cartPage.OpenCartPage();
     }
 

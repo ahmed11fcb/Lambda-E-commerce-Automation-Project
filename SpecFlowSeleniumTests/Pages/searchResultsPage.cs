@@ -21,9 +21,24 @@ public class SearchResultsPage : BasePage
     private static readonly string[] ServerErrorMarkers = { "Fatal error", "Parse error", "Stack trace", "Uncaught", "Warning: ", "Notice: " };
     private const string SearchInSubcategoriesLabel = "Search in subcategories";
 
+    // E2E TC-01, confirmed live 2026-12-16 (TestCaseRunner inspect, plan e2e-inspect-reg1.json): searching
+    // "iMac" lists a tile whose title link "#product-list h4.title > a" reads "iMac" and opens its product page.
+    private readonly By ProductPageAddToCartButton = By.CssSelector("#button-cart");
+
     public SearchResultsPage(IWebDriver driver) : base(driver)
     {
 
+    }
+
+    // Clicks a result's title link and waits for that product's page.
+    public void OpenResult(string productName)
+    {
+        wait.Until(d => d.FindElement(SeachHeader));
+        IWebElement link = wait.Until(d => d.FindElements(ResultProductTitles).FirstOrDefault(e => e.Text.Trim() == productName))
+            ?? throw new NoSuchElementException($"The search results have no \"{productName}\" title link.");
+        ScrollIntoViewInstantly(link);
+        link.Click();
+        wait.Until(d => d.Url.Contains("route=product/product") && d.FindElements(ProductPageAddToCartButton).Any(e => e.Displayed));
     }
 
     public string GetSearchHeaderText()

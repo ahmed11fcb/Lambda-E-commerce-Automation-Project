@@ -28,6 +28,7 @@ public class ProductOptionsPage : BasePage
     // never be picked up should the theme bring the mobile copy back.
     private readonly By DisplayedPrice = By.XPath("//h1/following::h2[1]");
     private readonly By AddToCartButton = By.CssSelector("#button-cart");
+    private readonly By ProductHeading = By.CssSelector("#content h1");
     private readonly By QuantityInput = By.CssSelector("#input-quantity");
     // The product page's own cart and review scripts prepend a Bootstrap alert to the fixed
     // "#alert" box; the store-wide ajax forms (compare, wish list) append a toast to
@@ -191,6 +192,13 @@ public class ProductOptionsPage : BasePage
     public string GetOptionErrorMessage(string optionLabel)
     {
         return wait.Until(d => FindVisibleElement(OptionErrorLocator(optionLabel))).Text;
+    }
+
+    // The product page's name heading. "#content h1" reading "iMac" on product_id=41 was confirmed live
+    // 2026-12-16 (TestCaseRunner run of e2e-inspect-verify5.json); WishlistPage reads the same element.
+    public string GetProductHeading()
+    {
+        return wait.Until(d => d.FindElement(ProductHeading)).Text.Trim();
     }
 
     public string GetDisplayedPrice()

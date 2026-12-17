@@ -267,9 +267,20 @@ public class WishlistSteps
 
   | Product | id | Price incl. tax | Ex tax |
   |---|---|---|---|
-  | iMac | 41 | not recorded | not recorded |
+  | iMac | 41 | $170.00 | $140.00 |
   | MacBook | 43 | $602.00 | $500.00 |
   | Sony VAIO | 46 | $1,202.00 | $1,000.00 |
+
+  MacBook (43) cannot be bought: checkout offers no payment method for it (verified 2026-12-16), so
+  journeys that place an order use iMac.
+- **Account routes.** Opening `index.php?route=account/account` directly (without `customer_token`)
+  logs the shopper out, like the header links (PRAC-111). Opening `route=common/home` directly is safe.
+- **Login form.** The login and forgotten-password e-mail inputs are plain text fields, not
+  `type=email`, so the browser does not validate them.
+- **Checkout (verified 2026-12-16).** One page with Guest/Register radios, address sections that each
+  save with their own Continue button, a flat-rate shipping and a cash-on-delivery payment choice,
+  then Confirm Order. The confirmation reads "Your order has been placed!". The `@E2E` scenarios
+  (`Features/e2e.feature`) place real orders on the demo store.
 
 - **Filed bugs that block automation.** Each one makes its scenarios fail on purpose;
   see `BugReports/README.md` for the full list.

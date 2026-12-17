@@ -34,6 +34,11 @@ public class LoginPage : BasePage
     private readonly By OrderHistoryLink = By.CssSelector("#column-right a[href*='route=account/order']");
     private readonly By PageHeading = By.TagName("h1");
     private readonly By ReturningCustomerHeading = By.CssSelector("#form-login > h2");
+    // E2E TC-01, confirmed live 2026-12-16 (TestCaseRunner run of e2e-inspect-verify.json, case V3): the
+    // "Orders" page lists one "#content table tbody tr" per order; its cells read Order ID ("#45374"),
+    // No. of Products, Status ("Pending"), Total ("$348.00"), Date Added, then a "View" link (aria-label).
+    private readonly By OrderHistoryRows = By.CssSelector("#content table tbody tr");
+    private readonly By OrderHistoryRowTotal = By.XPath("./td[4]");
 
     private const string _accountRoute = "route=account/account";
     private const string _loginRoute = "route=account/login";
@@ -208,6 +213,20 @@ public class LoginPage : BasePage
         ScrollIntoViewInstantly(link);
         link.Click();
         wait.Until(d => d.Url.Contains(_orderRoute) && d.FindElements(PageHeading).Count > 0);
+    }
+
+    // The Total cell of every order on the Orders page, top to bottom (empty when there are none).
+    public IList<string> GetOrderHistoryTotals()
+    {
+        wait.Until(d => d.Url.Contains(_orderRoute) && d.FindElements(PageHeading).Count > 0);
+        return driver.FindElements(OrderHistoryRows)
+            .Select(row => row.FindElements(OrderHistoryRowTotal).FirstOrDefault()?.Text.Trim() ?? "")
+            .ToList();
+    }
+
+    public bool IsOnOrderHistoryPageWithSessionToken()
+    {
+        return driver.Url.Contains(_orderRoute) && driver.Url.Contains("customer_token");
     }
 
     public void RefreshPage()
