@@ -1,0 +1,413 @@
+{
+ "story": "PRAC-29",
+ "source": "TestCases/PRAC-29-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-19",
+   "title": "Unregistered e-mail + wrong password: Password field emptied after the failed login",
+   "steps": [
+    {
+     "text": "Open the Login page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter notregistered.du7qdjp8@example.com",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "notregistered.du7qdjp8@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Enter WrongPassword123!",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "WrongPassword123!"
+      }
+     ]
+    },
+    {
+     "text": "Click Login and wait for the error",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    },
+    {
+     "text": "Look at the Password field",
+     "actions": []
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "target": {
+      "css": "#form-login #input-password"
+     },
+     "value": "",
+     "expected": "The \"Password\" field is empty (TC-19)"
+    },
+    {
+     "check": "textContains",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger')]"
+     },
+     "value": "Warning",
+     "expected": "(context) login error shown"
+    },
+    {
+     "check": "urlContains",
+     "value": "route=account/login",
+     "expected": "(context) still on Login page"
+    }
+   ]
+  },
+  {
+   "id": "TC-19-registered",
+   "title": "Registered e-mail + wrong password: Password field emptied after the failed login",
+   "steps": [
+    {
+     "text": "Register qa.runner.prac29.du7qdjp8@example.com and log out",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.du7qdjp8@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter qa.runner.prac29.du7qdjp8@example.com",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac29.du7qdjp8@example.com"
+      }
+     ]
+    },
+    {
+     "text": "Enter WrongPassword123!",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "WrongPassword123!"
+      }
+     ]
+    },
+    {
+     "text": "Click Login and wait for the error",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[contains(@class,'alert-danger')]"
+       },
+       "value": "20000"
+      }
+     ]
+    },
+    {
+     "text": "Look at the Password field",
+     "actions": []
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "target": {
+      "css": "#form-login #input-password"
+     },
+     "value": "",
+     "expected": "The \"Password\" field is empty (TC-19)"
+    },
+    {
+     "check": "textContains",
+     "target": {
+      "xpath": "//div[contains(@class,'alert-danger')]"
+     },
+     "value": "Warning",
+     "expected": "(context) login error shown"
+    }
+   ]
+  },
+  {
+   "id": "TC-12",
+   "title": "Order History link and page heading",
+   "steps": [
+    {
+     "text": "Register qa.runner.prac29.du7qdjp8b@example.com, log out, open Login",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QA"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac29.du7qdjp8b@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Log in",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac29.du7qdjp8b@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#column-right a[href*='route=account/logout']"
+       },
+       "value": "30000"
+      },
+      {
+       "action": "screenshot",
+       "value": "tc12-my-account.png"
+      }
+     ]
+    },
+    {
+     "text": "Click Order History in the account column",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/order']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content h1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Refresh the page",
+     "actions": [
+      {
+       "action": "refresh"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textEquals",
+     "target": {
+      "css": "#content h1"
+     },
+     "value": "Order History",
+     "expected": "1. The page heading reads \"Order History\" (TC-12)"
+    },
+    {
+     "check": "textEquals",
+     "target": {
+      "css": "#column-right a[href*='route=account/order']"
+     },
+     "value": "Order History",
+     "expected": "(context) account-column link text"
+    },
+    {
+     "check": "titleContains",
+     "value": "Order History",
+     "expected": "(context) browser tab title"
+    },
+    {
+     "check": "visible",
+     "target": {
+      "css": "#column-right a[href*='route=account/logout']"
+     },
+     "expected": "2. Still signed in after refresh (Logout shown)"
+    },
+    {
+     "check": "urlContains",
+     "value": "route=account/order",
+     "expected": "(context) order route"
+    }
+   ]
+  }
+ ]
+}

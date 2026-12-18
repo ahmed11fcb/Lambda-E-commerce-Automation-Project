@@ -1,0 +1,259 @@
+{
+  "story": "PRAC-27",
+  "source": "TestCases/PRAC-27-test-cases.md; TestCases/E2E-test-cases.md (Open questions 3, 4)",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:30:04.624333+02:00",
+  "finished": "2026-12-17T15:32:15.3196884+02:00",
+  "cases": [
+    {
+      "id": "BUG-A3",
+      "title": "PRAC-27 TC-08: after reaching checkout, the shopper\u0027s customer_token account links still work",
+      "verdict": "Failed",
+      "durationSeconds": 66.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open index.php?route=account/register and register First Name \u0022Qa\u0022, Last Name \u0022Checkout\u0022, E-Mail \u0022qa.checkout.ca58cab6c@example.com\u0022, Password \u0022Qa!Checkout2026x\u0022, Privacy Policy on, click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-A3/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-A3/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-A3/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-A3/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Look at the top of the checkout page (customer block)",
+          "status": "done",
+          "screenshot": "BUG-A3/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Press the browser Back button three times (cart, product page, back to \u0022Your Account Has Been Created!\u0022)",
+          "status": "done",
+          "screenshot": "BUG-A3/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022My Account\u0022 in the account column (link carries customer_token)",
+          "status": "done",
+          "screenshot": "BUG-A3/step-07.png"
+        },
+        {
+          "number": 8,
+          "text": "Hover the header \u0022My account\u0022 menu on the My Account page",
+          "status": "done",
+          "screenshot": "BUG-A3/step-08.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/account",
+          "expected": "(context) My Account page opens",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/account\u0026language=en-gb\u0026customer_token=e4848ea0a8d23f7ef680654c6f",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "customer_token=",
+          "expected": "(context) URL carries customer_token - the session is still signed in",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/account\u0026language=en-gb\u0026customer_token=e4848ea0a8d23f7ef680654c6f",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "My Account",
+          "expected": "(context) My Account content shown, not the login form",
+          "actual": "My Account Edit your account information Change yo\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#column-right a[href*=\u0027route=account/logout\u0027]",
+          "expected": "(context) the account column offers Logout",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=div.pg-nav-account a[href*=\u0027route=account/logout\u0027]",
+          "value": "1",
+          "expected": "The header account menu offers \u0022Logout\u0022",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=div.pg-nav-account a[href*=\u0027route=account/login\u0027]",
+          "value": "0",
+          "expected": "The header account menu offers no \u0022Login\u0022 entry",
+          "actual": "1",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-A3/final.png",
+      "video": "BUG-A3/recording.avi",
+      "consoleLog": "BUG-A3/console.log",
+      "networkLog": "BUG-A3/network.log",
+      "consoleEntries": 5,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-C2",
+      "title": "Checkout: iMac x2 as guest - shipping chooser vs order-summary rows",
+      "verdict": "Failed",
+      "durationSeconds": 64.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-C2/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Change the \u0022iMac\u0022 line quantity to \u00222\u0022 and click its \u0022Update\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.ca58cab6c2@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Bristol\u0022, Post Code \u0022BS1 1AA\u0022, Country \u0022United Kingdom\u0022, Region / State \u0022Bristol\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-C2/step-07.png"
+        },
+        {
+          "number": 8,
+          "text": "Click \u0022Choose\u0022 next to Shipping Method, select \u0022Flat Shipping Rate\u0022 and click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-08.png"
+        },
+        {
+          "number": 9,
+          "text": "Click \u0022Choose\u0022 next to Payment Method, select \u0022Cash On Delivery\u0022 and click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-09.png"
+        },
+        {
+          "number": 10,
+          "text": "Scroll to the order summary",
+          "status": "done",
+          "screenshot": "BUG-C2/step-10.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#input-shipping-method",
+          "value": "Flat Shipping Rate - $8.00",
+          "expected": "(context) chosen shipping method",
+          "actual": "Flat Shipping Rate - $8.00",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-payment-method",
+          "value": "Cash On Delivery",
+          "expected": "(context) chosen payment method",
+          "actual": "Cash On Delivery",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Flat Shipping Rate:\u0027]]/td[2]",
+          "value": "$8.00",
+          "expected": "1. The summary shipping row equals the shipping price shown in the chooser ($8.00)",
+          "actual": "$5.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Sub-Total:\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) Sub-Total row - actual recorded",
+          "actual": "$280.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Eco Tax (-2.00):\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) Eco Tax row - actual recorded",
+          "actual": "$6.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027VAT (20%):\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) VAT row - actual recorded",
+          "actual": "$57.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Total:\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) Total row - actual recorded",
+          "actual": "$348.00",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#checkout-confirm",
+          "value": "iMac",
+          "expected": "(context) full order-summary text",
+          "actual": "2 iMac $338.00 Sub-Total: $280.00 Flat Shippin\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-C2/final.png",
+      "video": "BUG-C2/recording.avi",
+      "consoleLog": "BUG-C2/console.log",
+      "networkLog": "BUG-C2/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    }
+  ]
+}

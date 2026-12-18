@@ -1,0 +1,283 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "BUG-06",
+      "title": "TC-19: Apple Cinema 30\" product_id=42 offers a selectable Size value",
+      "steps": [
+        {
+          "text": "Open the Apple Cinema 30\" product page (product_id=42)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=42"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#button-cart"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Scroll to the required \"Size\" dropdown and read its values",
+          "actions": [
+            {
+              "action": "scroll",
+              "target": {
+                "css": "#form-product select"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "size-dropdown.png"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": {
+            "css": "#input-option-231 option",
+            "includeHidden": true
+          },
+          "value": "2",
+          "expected": "1. Besides \"--- Please Select ---\", the Size dropdown offers at least one value (TC-19)"
+        },
+        {
+          "check": "textEquals",
+          "target": {
+            "css": "#input-option-231"
+          },
+          "value": "--- Please Select ---",
+          "expected": "(context) the dropdown's entire option text is the placeholder"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": "#form-product select"
+          },
+          "value": "1",
+          "expected": "(context) Size is the only option dropdown on the page"
+        }
+      ]
+    },
+    {
+      "id": "BUG-06c",
+      "title": "Apple Cinema 30\" product_id=42 can be added to the cart at its default quantity",
+      "steps": [
+        {
+          "text": "Open the Apple Cinema 30\" product page (product_id=42)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=42"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#button-cart"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Leave the quantity at its default \"2\" and click \"Add to Cart\"",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#button-cart"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "2500"
+            },
+            {
+              "action": "screenshot",
+              "value": "after-add-to-cart.png"
+            }
+          ]
+        },
+        {
+          "text": "Open the shopping cart page",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=checkout/cart"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "Apple Cinema 30",
+          "expected": "2. The product can be added and the cart lists Apple Cinema 30\""
+        }
+      ]
+    },
+    {
+      "id": "BUG-06b",
+      "title": "(context) Add to Cart on product_id=42 shows the required-option error",
+      "steps": [
+        {
+          "text": "Open the Apple Cinema 30\" product page (product_id=42)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=42"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#button-cart"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Click \"Add to Cart\" with the Size dropdown on its only entry",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#button-cart"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "2000"
+            },
+            {
+              "action": "scroll",
+              "target": {
+                "css": "#form-product select"
+              }
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": {
+            "xpath": "//form[@id='form-product']//select/following::*[normalize-space()='Size required!'][1]"
+          },
+          "expected": "(context) \"Size required!\" appears beneath the Size dropdown"
+        },
+        {
+          "check": "countEquals",
+          "target": {
+            "css": ".alert-success"
+          },
+          "value": "0",
+          "expected": "(context) no success notification"
+        }
+      ]
+    },
+    {
+      "id": "TC-14",
+      "title": "Cart Unit Price includes the Large (+$20.00) surcharge (product_id=89)",
+      "steps": [
+        {
+          "text": "Open the Apple Cinema 30\" product page (product_id=89)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=89"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#button-cart"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Select \"Large (+$20.00)\" from the \"Size\" dropdown",
+          "actions": [
+            {
+              "action": "select",
+              "target": {
+                "css": "#input-option-241"
+              },
+              "value": "Large (+$20.00)"
+            },
+            {
+              "action": "wait",
+              "value": "1500"
+            },
+            {
+              "action": "screenshot",
+              "value": "large-selected.png"
+            }
+          ]
+        },
+        {
+          "text": "Leave the quantity at its default and click \"Add to Cart\"",
+          "actions": [
+            {
+              "action": "click",
+              "target": {
+                "css": "#button-cart"
+              }
+            },
+            {
+              "action": "wait",
+              "value": "2500"
+            }
+          ]
+        },
+        {
+          "text": "Open the shopping cart page and read the Unit Price",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=checkout/cart"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "Size: Large",
+          "expected": "(context) the line records Size: Large"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "$142.00",
+          "expected": "1. Unit Price reads $142.00 ($122.00 + $20.00) (TC-14)"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "$140.00",
+          "expected": "(context) the cart shows $140.00 (PRAC-99 value)"
+        }
+      ]
+    }
+  ]
+}

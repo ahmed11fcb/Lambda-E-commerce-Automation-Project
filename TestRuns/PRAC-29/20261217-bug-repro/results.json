@@ -1,0 +1,170 @@
+{
+  "story": "PRAC-29",
+  "source": "TestCases/PRAC-29-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:19:37.8723243+02:00",
+  "finished": "2026-12-17T15:22:08.0043912+02:00",
+  "cases": [
+    {
+      "id": "TC-19",
+      "title": "Unregistered e-mail \u002B wrong password: Password field emptied after the failed login",
+      "verdict": "Failed",
+      "durationSeconds": 13,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Login page",
+          "status": "done",
+          "screenshot": "TC-19/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter notregistered.du7qdjp8@example.com",
+          "status": "done",
+          "screenshot": "TC-19/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter WrongPassword123!",
+          "status": "done",
+          "screenshot": "TC-19/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click Login and wait for the error",
+          "status": "done",
+          "screenshot": "TC-19/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Look at the Password field",
+          "status": "done",
+          "screenshot": "TC-19/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#form-login #input-password",
+          "value": "",
+          "expected": "The \u0022Password\u0022 field is empty (TC-19)",
+          "actual": "WrongPassword123!",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027)]",
+          "value": "Warning",
+          "expected": "(context) login error shown",
+          "actual": "Warning: No match for E-Mail Address and/or Password.",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "(context) still on Login page",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-19/final.png",
+      "video": "TC-19/recording.avi",
+      "consoleLog": "TC-19/console.log",
+      "networkLog": "TC-19/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-19-registered",
+      "title": "Registered e-mail \u002B wrong password: Password field emptied after the failed login",
+      "verdict": "Failed",
+      "durationSeconds": 56,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register qa.runner.prac29.du7qdjp8@example.com and log out",
+          "status": "done",
+          "screenshot": "TC-19-registered/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Enter qa.runner.prac29.du7qdjp8@example.com",
+          "status": "done",
+          "screenshot": "TC-19-registered/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Enter WrongPassword123!",
+          "status": "done",
+          "screenshot": "TC-19-registered/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click Login and wait for the error",
+          "status": "done",
+          "screenshot": "TC-19-registered/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Look at the Password field",
+          "status": "done",
+          "screenshot": "TC-19-registered/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#form-login #input-password",
+          "value": "",
+          "expected": "The \u0022Password\u0022 field is empty (TC-19)",
+          "actual": "WrongPassword123!",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//div[contains(@class,\u0027alert-danger\u0027)]",
+          "value": "Warning",
+          "expected": "(context) login error shown",
+          "actual": "Warning: No match for E-Mail Address and/or Password.",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-19-registered/final.png",
+      "video": "TC-19-registered/recording.avi",
+      "consoleLog": "TC-19-registered/console.log",
+      "networkLog": "TC-19-registered/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-12",
+      "title": "Order History link and page heading",
+      "verdict": "Error",
+      "note": "Step 2 could not be performed: No visible element for xpath=//div[@id=\u0027content\u0027]//h1[contains(.,\u0027My Account\u0027)] after 30s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 81.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register qa.runner.prac29.du7qdjp8b@example.com, log out, open Login",
+          "status": "done",
+          "screenshot": "TC-12/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Log in",
+          "status": "error",
+          "error": "No visible element for xpath=//div[@id=\u0027content\u0027]//h1[contains(.,\u0027My Account\u0027)] after 30s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "TC-12/step-02.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

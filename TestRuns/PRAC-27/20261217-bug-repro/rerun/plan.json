@@ -1,0 +1,639 @@
+{
+ "story": "PRAC-27",
+ "source": "TestCases/PRAC-27-test-cases.md; TestCases/E2E-test-cases.md (Open questions 3, 4)",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "BUG-A3",
+   "title": "PRAC-27 TC-08: after reaching checkout, the shopper's customer_token account links still work",
+   "steps": [
+    {
+     "text": "Open index.php?route=account/register and register First Name \"Qa\", Last Name \"Checkout\", E-Mail \"qa.checkout.ca58cab6c@example.com\", Password \"Qa!Checkout2026x\", Privacy Policy on, click \"Continue\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Checkout"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.checkout.ca58cab6c@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Checkout2026x"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Open the \"iMac\" product page (product_id=41) and click \"Add to Cart\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#button-cart"
+       },
+       "value": "10000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Open the cart page (index.php?route=checkout/cart)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=checkout/checkout']"
+       },
+       "value": "10000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Checkout\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=checkout/checkout']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#checkout-confirm"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "text": "Look at the top of the checkout page (customer block)",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "header"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "checkout-top.png"
+      }
+     ]
+    },
+    {
+     "text": "Press the browser Back button three times (cart, product page, back to \"Your Account Has Been Created!\")",
+     "actions": [
+      {
+       "action": "back"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "back"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "back"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"My Account\" in the account column (link carries customer_token)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/account'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Hover the header \"My account\" menu on the My Account page",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "header"
+       }
+      },
+      {
+       "action": "hover",
+       "target": {
+        "css": "div.pg-nav-account > a.pg-nav-link"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "screenshot",
+       "value": "menu-on-my-account.png"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "value": "route=account/account",
+     "expected": "(context) My Account page opens"
+    },
+    {
+     "check": "urlContains",
+     "value": "customer_token=",
+     "expected": "(context) URL carries customer_token - the session is still signed in"
+    },
+    {
+     "check": "textContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "My Account",
+     "expected": "(context) My Account content shown, not the login form"
+    },
+    {
+     "check": "visible",
+     "target": {
+      "css": "#column-right a[href*='route=account/logout']"
+     },
+     "expected": "(context) the account column offers Logout"
+    },
+    {
+     "check": "countAtLeast",
+     "target": {
+      "css": "div.pg-nav-account a[href*='route=account/logout']",
+      "includeHidden": true
+     },
+     "value": "1",
+     "expected": "The header account menu offers \"Logout\""
+    },
+    {
+     "check": "countEquals",
+     "target": {
+      "css": "div.pg-nav-account a[href*='route=account/login']",
+      "includeHidden": true
+     },
+     "value": "0",
+     "expected": "The header account menu offers no \"Login\" entry"
+    }
+   ]
+  },
+  {
+   "id": "BUG-C2",
+   "title": "Checkout: iMac x2 as guest - shipping chooser vs order-summary rows",
+   "steps": [
+    {
+     "text": "Open the \"iMac\" product page (product_id=41) and click \"Add to Cart\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#button-cart"
+       },
+       "value": "10000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-cart"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Open the cart page (index.php?route=checkout/cart)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=checkout/checkout']"
+       },
+       "value": "10000"
+      }
+     ]
+    },
+    {
+     "text": "Change the \"iMac\" line quantity to \"2\" and click its \"Update\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='iMac']]//input[@name='quantity']"
+       },
+       "value": "2"
+      },
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='output-cart']//tbody/tr[td[2]/a[normalize-space()='iMac']]//button[contains(@formaction,'cart.edit')]"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Checkout\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=checkout/checkout']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#checkout-confirm"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      }
+     ]
+    },
+    {
+     "text": "Select \"Guest Checkout\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-guest"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      }
+     ]
+    },
+    {
+     "text": "Enter First Name \"Qa\", Last Name \"Guest\", E-Mail \"qa.e2e.guest.ca58cab6c2@example.com\", Address 1 \"1 Test Street\", City \"Bristol\", Post Code \"BS1 1AA\", Country \"United Kingdom\", Region / State \"Bristol\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.e2e.guest.ca58cab6c2@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Continue\" under the guest details",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#button-register"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-register"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Choose\" next to Shipping Method, select \"Flat Shipping Rate\" and click \"Continue\"",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "5000"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Choose\" next to Payment Method, select \"Cash On Delivery\" and click \"Continue\"",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "5000"
+      }
+     ]
+    },
+    {
+     "text": "Scroll to the order summary",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#checkout-confirm"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "order-summary.png"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "target": {
+      "css": "#input-shipping-method"
+     },
+     "value": "Flat Shipping Rate - $8.00",
+     "expected": "(context) chosen shipping method"
+    },
+    {
+     "check": "valueEquals",
+     "target": {
+      "css": "#input-payment-method"
+     },
+     "value": "Cash On Delivery",
+     "expected": "(context) chosen payment method"
+    },
+    {
+     "check": "textEquals",
+     "target": {
+      "xpath": "//div[@id='checkout-confirm']//tr[td[1][normalize-space()='Flat Shipping Rate:']]/td[2]"
+     },
+     "value": "$8.00",
+     "expected": "1. The summary shipping row equals the shipping price shown in the chooser ($8.00)"
+    },
+    {
+     "check": "textEquals",
+     "target": {
+      "xpath": "//div[@id='checkout-confirm']//tr[td[1][normalize-space()='Sub-Total:']]/td[2]"
+     },
+     "value": "?",
+     "expected": "(context) Sub-Total row - actual recorded"
+    },
+    {
+     "check": "textEquals",
+     "target": {
+      "xpath": "//div[@id='checkout-confirm']//tr[td[1][normalize-space()='Eco Tax (-2.00):']]/td[2]"
+     },
+     "value": "?",
+     "expected": "(context) Eco Tax row - actual recorded"
+    },
+    {
+     "check": "textEquals",
+     "target": {
+      "xpath": "//div[@id='checkout-confirm']//tr[td[1][normalize-space()='VAT (20%):']]/td[2]"
+     },
+     "value": "?",
+     "expected": "(context) VAT row - actual recorded"
+    },
+    {
+     "check": "textEquals",
+     "target": {
+      "xpath": "//div[@id='checkout-confirm']//tr[td[1][normalize-space()='Total:']]/td[2]"
+     },
+     "value": "?",
+     "expected": "(context) Total row - actual recorded"
+    },
+    {
+     "check": "textContains",
+     "target": {
+      "css": "#checkout-confirm"
+     },
+     "value": "iMac",
+     "expected": "(context) full order-summary text"
+    }
+   ]
+  }
+ ]
+}

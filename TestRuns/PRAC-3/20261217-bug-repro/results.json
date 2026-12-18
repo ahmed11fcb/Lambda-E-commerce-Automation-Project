@@ -1,0 +1,211 @@
+{
+  "story": "PRAC-3",
+  "source": "TestCases/PRAC-3-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:21:30.447963+02:00",
+  "finished": "2026-12-17T15:22:58.8945526+02:00",
+  "cases": [
+    {
+      "id": "BUG-06",
+      "title": "TC-19: Apple Cinema 30\u0022 product_id=42 offers a selectable Size value",
+      "verdict": "Failed",
+      "durationSeconds": 11.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Apple Cinema 30\u0022 product page (product_id=42)",
+          "status": "done",
+          "screenshot": "BUG-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Scroll to the required \u0022Size\u0022 dropdown and read its values",
+          "status": "done",
+          "screenshot": "BUG-06/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "css=#input-option-231 option",
+          "value": "2",
+          "expected": "1. Besides \u0022--- Please Select ---\u0022, the Size dropdown offers at least one value (TC-19)",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#input-option-231",
+          "value": "--- Please Select ---",
+          "expected": "(context) the dropdown\u0027s entire option text is the placeholder",
+          "actual": "--- Please Select ---",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#form-product select",
+          "value": "1",
+          "expected": "(context) Size is the only option dropdown on the page",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-06/final.png",
+      "video": "BUG-06/recording.avi",
+      "consoleLog": "BUG-06/console.log",
+      "networkLog": "BUG-06/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-06c",
+      "title": "Apple Cinema 30\u0022 product_id=42 can be added to the cart at its default quantity",
+      "verdict": "Failed",
+      "durationSeconds": 17.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Apple Cinema 30\u0022 product page (product_id=42)",
+          "status": "done",
+          "screenshot": "BUG-06c/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Leave the quantity at its default \u00222\u0022 and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-06c/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the shopping cart page",
+          "status": "done",
+          "screenshot": "BUG-06c/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Apple Cinema 30",
+          "expected": "2. The product can be added and the cart lists Apple Cinema 30\u0022",
+          "actual": "Shopping Cart Your shopping cart is empty! Continue",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-06c/final.png",
+      "video": "BUG-06c/recording.avi",
+      "consoleLog": "BUG-06c/console.log",
+      "networkLog": "BUG-06c/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-06b",
+      "title": "(context) Add to Cart on product_id=42 shows the required-option error",
+      "verdict": "Passed",
+      "durationSeconds": 16.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Apple Cinema 30\u0022 product page (product_id=42)",
+          "status": "done",
+          "screenshot": "BUG-06b/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Add to Cart\u0022 with the Size dropdown on its only entry",
+          "status": "done",
+          "screenshot": "BUG-06b/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "xpath=//form[@id=\u0027form-product\u0027]//select/following::*[normalize-space()=\u0027Size required!\u0027][1]",
+          "expected": "(context) \u0022Size required!\u0022 appears beneath the Size dropdown",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=.alert-success",
+          "value": "0",
+          "expected": "(context) no success notification",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-06b/final.png",
+      "video": "BUG-06b/recording.avi",
+      "consoleLog": "BUG-06b/console.log",
+      "networkLog": "BUG-06b/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-14",
+      "title": "Cart Unit Price includes the Large (\u002B$20.00) surcharge (product_id=89)",
+      "verdict": "Failed",
+      "durationSeconds": 42.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Apple Cinema 30\u0022 product page (product_id=89)",
+          "status": "done",
+          "screenshot": "TC-14/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Large (\u002B$20.00)\u0022 from the \u0022Size\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-14/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Leave the quantity at its default and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "TC-14/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the shopping cart page and read the Unit Price",
+          "status": "done",
+          "screenshot": "TC-14/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Size: Large",
+          "expected": "(context) the line records Size: Large",
+          "actual": "\u2026 Apple Cinema 30\u0022 - Model: Product 15 - Size: Large - Reward Points: 200 $140.00 $278.00 Su\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "$142.00",
+          "expected": "1. Unit Price reads $142.00 ($122.00 \u002B $20.00) (TC-14)",
+          "actual": "Shopping Cart (25.00kg) IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL Apple Cinema 30\u0022 - Model: Product 15 - Size: Large - Reward Points: 200 $140.00 $278.00 Sub-Total $230.00 Eco Tax (-2.00) $4.00 VAT (20%) $46.00 Total $280.00 What would you like to do next? Choose if you have a discount code or reward \u2026",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "$140.00",
+          "expected": "(context) the cart shows $140.00 (PRAC-99 value)",
+          "actual": "\u2026t 15 - Size: Large - Reward Points: 200 $140.00 $278.00 Sub-Total $230.00 Eco Tax (-2.0\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-14/final.png",
+      "video": "TC-14/recording.avi",
+      "consoleLog": "TC-14/console.log",
+      "networkLog": "TC-14/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    }
+  ]
+}

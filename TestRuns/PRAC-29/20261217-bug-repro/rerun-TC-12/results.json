@@ -1,0 +1,87 @@
+{
+  "story": "PRAC-29",
+  "source": "TestCases/PRAC-29-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:22:24.3479216+02:00",
+  "finished": "2026-12-17T15:23:14.4600028+02:00",
+  "cases": [
+    {
+      "id": "TC-12",
+      "title": "Order History link and page heading",
+      "verdict": "Failed",
+      "durationSeconds": 50.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register qa.runner.prac29.du7qdjp8c@example.com, log out, open Login",
+          "status": "done",
+          "screenshot": "TC-12/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Log in",
+          "status": "done",
+          "screenshot": "TC-12/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click Order History in the account column",
+          "status": "done",
+          "screenshot": "TC-12/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Refresh the page",
+          "status": "done",
+          "screenshot": "TC-12/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#content h1",
+          "value": "Order History",
+          "expected": "1. The page heading reads \u0022Order History\u0022 (TC-12)",
+          "actual": "Orders",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#column-right a[href*=\u0027route=account/order\u0027]",
+          "value": "Order History",
+          "expected": "(context) account-column link text",
+          "actual": "Order History",
+          "passed": true
+        },
+        {
+          "check": "titleContains",
+          "value": "Order History",
+          "expected": "(context) browser tab title",
+          "actual": "Orders",
+          "passed": false
+        },
+        {
+          "check": "visible",
+          "target": "css=#column-right a[href*=\u0027route=account/logout\u0027]",
+          "expected": "2. Still signed in after refresh (Logout shown)",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/order",
+          "expected": "(context) order route",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/order\u0026language=en-gb\u0026customer_token=e2ace52ba20c6d100f5565315d",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-12/final.png",
+      "video": "TC-12/recording.avi",
+      "consoleLog": "TC-12/console.log",
+      "networkLog": "TC-12/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

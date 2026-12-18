@@ -1,0 +1,38 @@
+{
+  "story": "PRAC-21",
+  "source": "TestCases/PRAC-21-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "TC-28", "title": "Grid order and Sort By dropdown agree after browser Back",
+      "steps": [
+        { "text": "Open the Laptops listing (path=18) with Sort By at Default and note the first five tiles",
+          "actions": [ { "action": "goto", "value": "index.php?route=product/category&path=18" },
+                       { "action": "waitFor", "target": { "css": "#input-sort" } },
+                       { "action": "scroll", "target": { "css": "#input-sort" } },
+                       { "action": "screenshot", "value": "before-sort.png" } ] },
+        { "text": "Select \"Name (A - Z)\" in the \"Sort By\" dropdown",
+          "actions": [ { "action": "select", "target": { "css": "#input-sort" }, "value": "Name (A - Z)" },
+                       { "action": "wait", "value": "3000" },
+                       { "action": "scroll", "target": { "css": "#input-sort" } },
+                       { "action": "screenshot", "value": "after-sort.png" } ] },
+        { "text": "Click the browser Back button",
+          "actions": [ { "action": "back" }, { "action": "wait", "value": "3000" },
+                       { "action": "scroll", "target": { "css": "#input-sort" } } ] }
+      ],
+      "checks": [
+        { "check": "textEquals", "target": { "css": "#product-list .product-thumb h4.title a", "index": 0 }, "value": "HTC Touch HD", "expected": "1a. First tile is HTC Touch HD, as before sorting" },
+        { "check": "textEquals", "target": { "css": "#product-list .product-thumb h4.title a", "index": 1 }, "value": "Palm Treo Pro", "expected": "1b. Second tile is Palm Treo Pro" },
+        { "check": "textEquals", "target": { "css": "#product-list .product-thumb h4.title a", "index": 2 }, "value": "Canon EOS 5D", "expected": "1c. Third tile is Canon EOS 5D" },
+        { "check": "textEquals", "target": { "css": "#product-list .product-thumb h4.title a", "index": 3 }, "value": "Nikon D300", "expected": "1d. Fourth tile is Nikon D300" },
+        { "check": "textEquals", "target": { "css": "#product-list .product-thumb h4.title a", "index": 4 }, "value": "iPod Touch", "expected": "1e. Fifth tile is iPod Touch" },
+        { "check": "textEquals", "target": { "css": "#input-sort option:checked", "includeHidden": true }, "value": "Default", "expected": "2. The Sort By dropdown shows \"Default\", matching the grid (TC-28)" },
+        { "check": "urlContains", "value": "path=18", "expected": "(context) back on the Laptops listing" }
+      ]
+    }
+  ]
+}

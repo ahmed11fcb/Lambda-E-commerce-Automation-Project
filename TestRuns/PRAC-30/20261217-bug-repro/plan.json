@@ -1,0 +1,1185 @@
+{
+ "story": "PRAC-30",
+ "source": "TestCases/PRAC-30-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-20-run1",
+   "title": "TC-20 repro 1: account A's saved iMac must not appear in account B's wishlist (same browser)",
+   "steps": [
+    {
+     "text": "Register account B (qa.runner.prac30.4qvql028.tc20b1@example.com), never add anything",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20b1@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Log B out; confirm logout page and that the account page now redirects to Login",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Account Logout')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r1-B-logout-page.png"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/account"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r1-B-account-page-after-logout.png"
+      }
+     ]
+    },
+    {
+     "text": "Register account A (qa.runner.prac30.4qvql028.tc20a1@example.com) (registration signs A in)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20a1@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "As A, open the iMac product page and click Add to Wish List",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "button[aria-label='Add to Wish List']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][contains(normalize-space(.),'iMac')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r1-A-added-imac.png"
+      }
+     ]
+    },
+    {
+     "text": "Log A out; confirm logout page and that the account page now redirects to Login",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Account Logout')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r1-A-logout-page.png"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/account"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r1-A-account-page-after-logout.png"
+      }
+     ]
+    },
+    {
+     "text": "Log in as B (qa.runner.prac30.4qvql028.tc20b1@example.com)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20b1@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#column-right a[href*='route=account/logout']"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Open Edit Account (confirm B's e-mail), then Wish List from the account column (customer_token link)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/edit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-email[value='qa.runner.prac30.4qvql028.tc20b1@example.com']"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r1-B-edit-account-shows-email.png"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/wishlist'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='content']//h1[normalize-space()='My Wishlist']"
+       },
+       "value": "15000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your wish list is empty.",
+     "expected": "Account B's Wishlist page shows \"Your wish list is empty.\" (TC-20)"
+    },
+    {
+     "check": "countEquals",
+     "target": {
+      "xpath": "//div[@id='content']//td/a[normalize-space()='iMac']"
+     },
+     "value": "0",
+     "expected": "No \"iMac\" row in account B's wishlist (TC-20)"
+    },
+    {
+     "check": "textNotContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "iMac",
+     "expected": "(context) iMac text absent from B's wishlist content"
+    }
+   ]
+  },
+  {
+   "id": "TC-20-run2",
+   "title": "TC-20 repro 2: account A's saved iMac must not appear in account B's wishlist (same browser)",
+   "steps": [
+    {
+     "text": "Register account B (qa.runner.prac30.4qvql028.tc20b2@example.com), never add anything",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20b2@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Log B out; confirm logout page and that the account page now redirects to Login",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Account Logout')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r2-B-logout-page.png"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/account"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r2-B-account-page-after-logout.png"
+      }
+     ]
+    },
+    {
+     "text": "Register account A (qa.runner.prac30.4qvql028.tc20a2@example.com) (registration signs A in)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20a2@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "As A, open the iMac product page and click Add to Wish List",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "button[aria-label='Add to Wish List']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][contains(normalize-space(.),'iMac')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r2-A-added-imac.png"
+      }
+     ]
+    },
+    {
+     "text": "Log A out; confirm logout page and that the account page now redirects to Login",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Account Logout')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r2-A-logout-page.png"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/account"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r2-A-account-page-after-logout.png"
+      }
+     ]
+    },
+    {
+     "text": "Log in as B (qa.runner.prac30.4qvql028.tc20b2@example.com)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20b2@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#column-right a[href*='route=account/logout']"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Open Edit Account (confirm B's e-mail), then Wish List from the account column (customer_token link)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/edit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-email[value='qa.runner.prac30.4qvql028.tc20b2@example.com']"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "r2-B-edit-account-shows-email.png"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/wishlist'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='content']//h1[normalize-space()='My Wishlist']"
+       },
+       "value": "15000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your wish list is empty.",
+     "expected": "Account B's Wishlist page shows \"Your wish list is empty.\" (TC-20)"
+    },
+    {
+     "check": "countEquals",
+     "target": {
+      "xpath": "//div[@id='content']//td/a[normalize-space()='iMac']"
+     },
+     "value": "0",
+     "expected": "No \"iMac\" row in account B's wishlist (TC-20)"
+    },
+    {
+     "check": "textNotContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "iMac",
+     "expected": "(context) iMac text absent from B's wishlist content"
+    }
+   ]
+  },
+  {
+   "id": "TC-20-persist",
+   "title": "Fresh browser: log in as run-1 account B only - is A's iMac now stored in B's account?",
+   "steps": [
+    {
+     "text": "Log in as B (qa.runner.prac30.4qvql028.tc20b1@example.com) in a new browser",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20b1@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#column-right a[href*='route=account/logout']"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Confirm identity and open Wish List from the account column",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/edit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-email[value='qa.runner.prac30.4qvql028.tc20b1@example.com']"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "persist-B-edit-account-shows-email.png"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/wishlist'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='content']//h1[normalize-space()='My Wishlist']"
+       },
+       "value": "15000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your wish list is empty.",
+     "expected": "Account B's Wishlist page shows \"Your wish list is empty.\" (TC-20)"
+    },
+    {
+     "check": "countEquals",
+     "target": {
+      "xpath": "//div[@id='content']//td/a[normalize-space()='iMac']"
+     },
+     "value": "0",
+     "expected": "No \"iMac\" row in account B's wishlist (TC-20)"
+    }
+   ]
+  },
+  {
+   "id": "TC-20-ctl-setup",
+   "title": "Control setup: register B-control and log out; register A-control and save iMac (browser then closed)",
+   "steps": [
+    {
+     "text": "Register B-control (qa.runner.prac30.4qvql028.tc20bctl@example.com)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20bctl@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Log out",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/logout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Account Logout')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "ctl-B-logout-page.png"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=account/account"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "ctl-B-account-page-after-logout.png"
+      }
+     ]
+    },
+    {
+     "text": "Register A-control (qa.runner.prac30.4qvql028.tc20actl@example.com)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20actl@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Add iMac to A-control's wishlist",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "button[aria-label='Add to Wish List']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][contains(normalize-space(.),'iMac')]"
+       },
+       "value": "15000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "target": {
+      "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][normalize-space(.)!='']"
+     },
+     "value": "iMac",
+     "expected": "(context) iMac saved for A-control"
+    }
+   ]
+  },
+  {
+   "id": "TC-20-ctl-check",
+   "title": "Control: B-control logs in from a NEW browser (no A session) - wishlist should be empty",
+   "steps": [
+    {
+     "text": "Log in as B-control (qa.runner.prac30.4qvql028.tc20bctl@example.com)",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/login"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#form-login"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc20bctl@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#form-login #input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-login button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#column-right a[href*='route=account/logout']"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Confirm identity and open Wish List",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/edit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-email[value='qa.runner.prac30.4qvql028.tc20bctl@example.com']"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "screenshot",
+       "value": "ctl-B-edit-account-shows-email.png"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#column-right a[href*='route=account/wishlist'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='content']//h1[normalize-space()='My Wishlist']"
+       },
+       "value": "15000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "target": {
+      "css": "#content"
+     },
+     "value": "Your wish list is empty.",
+     "expected": "Account B's Wishlist page shows \"Your wish list is empty.\" (TC-20)"
+    },
+    {
+     "check": "countEquals",
+     "target": {
+      "xpath": "//div[@id='content']//td/a[normalize-space()='iMac']"
+     },
+     "value": "0",
+     "expected": "No \"iMac\" row in account B's wishlist (TC-20)"
+    }
+   ]
+  },
+  {
+   "id": "TC-17",
+   "title": "Remove iMac when iMac and MacBook are saved - MacBook stays listed",
+   "steps": [
+    {
+     "text": "Register qa.runner.prac30.4qvql028.tc17@example.com",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Runner"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.runner.prac30.4qvql028.tc17@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa!Runner2026x"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name=\"agree\"]"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type=\"submit\"]"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//h1[contains(.,'Your Account Has Been Created')]"
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Add iMac from its product page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "button[aria-label='Add to Wish List']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][contains(normalize-space(.),'iMac')]"
+       },
+       "value": "15000"
+      }
+     ]
+    },
+    {
+     "text": "Add MacBook from its product page and open the Wishlist from the toast's token link",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=43"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "button[aria-label='Add to Wish List']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//*[@id='notification-box-top' or @id='notification-box-bottom' or @id='alert'][contains(normalize-space(.),'MacBook')]"
+       },
+       "value": "15000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "a[href*='route=account/wishlist'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "xpath": "//div[@id='content']//h1[normalize-space()='My Wishlist']"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "tc17-before-remove.png"
+      }
+     ]
+    },
+    {
+     "text": "Click Remove on the iMac row",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "xpath": "//div[@id='wishlist']//tr[.//td/a[normalize-space()='iMac']]//*[normalize-space()='Remove']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "5000"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "visible",
+     "target": {
+      "xpath": "//div[@id='wishlist']//td/a[normalize-space()='MacBook']"
+     },
+     "expected": "MacBook still appears on the Wishlist page (TC-17)"
+    },
+    {
+     "check": "visible",
+     "target": {
+      "css": "#column-right a[href*='route=account/logout']"
+     },
+     "expected": "(context) shopper still signed in"
+    }
+   ]
+  }
+ ]
+}

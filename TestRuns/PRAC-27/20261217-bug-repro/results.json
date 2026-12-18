@@ -1,0 +1,817 @@
+{
+  "story": "PRAC-27",
+  "source": "TestCases/PRAC-27-test-cases.md; TestCases/E2E-test-cases.md (Open questions 3, 4)",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:19:41.7716069+02:00",
+  "finished": "2026-12-17T15:28:53.9566412+02:00",
+  "cases": [
+    {
+      "id": "BUG-A1",
+      "title": "PRAC-27 TC-08: signed-in shopper at checkout - header account menu",
+      "verdict": "Failed",
+      "durationSeconds": 67.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open index.php?route=account/register and register First Name \u0022Qa\u0022, Last Name \u0022Checkout\u0022, E-Mail \u0022qa.checkout.8def82bea@example.com\u0022, Password \u0022Qa!Checkout2026x\u0022, Privacy Policy on, click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-A1/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Hover the header \u0022My account\u0022 menu on the account-created page",
+          "status": "done",
+          "screenshot": "BUG-A1/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-A1/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-A1/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-A1/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Hover the header \u0022My account\u0022 menu on the checkout page",
+          "status": "done",
+          "screenshot": "BUG-A1/step-06.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=checkout/checkout",
+          "expected": "1. The URL contains route=checkout/checkout",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=checkout/checkout\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=div.pg-nav-account a[href*=\u0027route=account/logout\u0027]",
+          "value": "1",
+          "expected": "2. The account menu offers \u0022Logout\u0022 (TC-08 expected 2)",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=div.pg-nav-account a[href*=\u0027route=account/login\u0027]",
+          "value": "0",
+          "expected": "2b. The account menu offers no \u0022Login\u0022 entry for a signed-in shopper",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=div.pg-nav-account a[href*=\u0027route=account/register\u0027]",
+          "value": "0",
+          "expected": "2c. The account menu offers no \u0022Register\u0022 entry for a signed-in shopper",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=div.pg-nav-account",
+          "value": "Logout",
+          "expected": "(context) full account-menu text",
+          "actual": "My account",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#input-guest",
+          "value": "0",
+          "expected": "3. (context) No \u0022Guest Checkout\u0022 radio - the checkout treats the shopper as signed in",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#input-register",
+          "value": "0",
+          "expected": "3b. (context) No \u0022Register Account\u0022 radio",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#input-email",
+          "value": "0",
+          "expected": "(context) No guest E-Mail field",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-shipping-firstname",
+          "expected": "(context) the signed-in shipping-address form (First Name) is shown",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-A1/final.png",
+      "video": "BUG-A1/recording.avi",
+      "consoleLog": "BUG-A1/console.log",
+      "networkLog": "BUG-A1/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-A2",
+      "title": "PRAC-27 TC-08: shopper is still signed in server-side after reaching checkout",
+      "verdict": "Failed",
+      "durationSeconds": 78.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open index.php?route=account/register and register First Name \u0022Qa\u0022, Last Name \u0022Checkout\u0022, E-Mail \u0022qa.checkout.8def82beb@example.com\u0022, Password \u0022Qa!Checkout2026x\u0022, Privacy Policy on, click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-A2/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-A2/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-A2/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-A2/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Hover the header \u0022My account\u0022 menu on the checkout page",
+          "status": "done",
+          "screenshot": "BUG-A2/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Open index.php?route=account/login directly",
+          "status": "done",
+          "screenshot": "BUG-A2/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Hover the header \u0022My account\u0022 menu on the page that opened",
+          "status": "done",
+          "screenshot": "BUG-A2/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/account",
+          "expected": "(context) a signed-in shopper opening the login route is redirected to My Account",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": false
+        },
+        {
+          "check": "urlContains",
+          "value": "customer_token=",
+          "expected": "(context) the URL carries customer_token (session still signed in)",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=account/login",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "My Account",
+          "expected": "(context) My Account page content",
+          "actual": "New Customer Register Account By creating an account you will be able to shop faster, be up to date on an order\u0027s status, and keep track of the orders you have previously made. Continue Returning Customer I am a returning customer E-Mail Address Password Forgotten Password Login",
+          "passed": false
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=div.pg-nav-account a[href*=\u0027route=account/logout\u0027]",
+          "value": "1",
+          "expected": "The header account menu offers \u0022Logout\u0022 on the account page",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=div.pg-nav-account",
+          "value": "Logout",
+          "expected": "(context) full account-menu text on the account page",
+          "actual": "My account",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-A2/final.png",
+      "video": "BUG-A2/recording.avi",
+      "consoleLog": "BUG-A2/console.log",
+      "networkLog": "BUG-A2/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-B1",
+      "title": "Checkout: MacBook as guest, United Kingdom address - payment methods",
+      "verdict": "Failed",
+      "durationSeconds": 82.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022MacBook\u0022 product page (product_id=43) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-B1/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-B1/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B1/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B1/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.8def82beb1@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Bristol\u0022, Post Code \u0022BS1 1AA\u0022, Country \u0022United Kingdom\u0022, Region / State \u0022Bristol\u0022",
+          "status": "done",
+          "screenshot": "BUG-B1/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-B1/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Choose\u0022 next to Payment Method",
+          "status": "done",
+          "screenshot": "BUG-B1/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Success: Your guest account information has been saved!",
+          "expected": "(context) guest details accepted",
+          "actual": "If you already have an account with us, please login at the login page . Your Personal Details Register Account Guest Checkout First Name Last Name E-Mail Shipping Address Company Address 1 Address 2 City Post Code Country --- Please Select --- Aaland Islands Afghanistan Albania Algeria American Sam\u2026",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#button-shipping-methods",
+          "value": "1",
+          "expected": "(context) a Shipping Method section is shown",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "No Payment options are available",
+          "expected": "1. No \u0022No Payment options are available\u0022 message",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Shopping Cart Checkout If you already have an acc\u2026",
+          "passed": false
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-payment-method-cod-cod",
+          "expected": "2. At least one payment method (Cash On Delivery) is offered",
+          "actual": "No visible element for css=#input-payment-method-cod-cod after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#checkout-confirm",
+          "value": "MacBook",
+          "expected": "(context) order summary text",
+          "actual": "1 MacBook \u2022 Reward Points: 600 $602.00 Sub-Total:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-B1/final.png",
+      "video": "BUG-B1/recording.avi",
+      "consoleLog": "BUG-B1/console.log",
+      "networkLog": "BUG-B1/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-B2",
+      "title": "Checkout: MacBook as guest, United States address - payment methods",
+      "verdict": "Failed",
+      "durationSeconds": 77.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022MacBook\u0022 product page (product_id=43) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-B2/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-B2/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B2/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B2/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.8def82beb2@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Los Angeles\u0022, Post Code \u002290001\u0022, Country \u0022United States\u0022, Region / State \u0022California\u0022",
+          "status": "done",
+          "screenshot": "BUG-B2/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-B2/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Choose\u0022 next to Payment Method",
+          "status": "done",
+          "screenshot": "BUG-B2/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Success: Your guest account information has been saved!",
+          "expected": "(context) guest details accepted",
+          "actual": "If you already have an account with us, please login at the login page . Your Personal Details Register Account Guest Checkout First Name Last Name E-Mail Shipping Address Company Address 1 Address 2 City Post Code Country --- Please Select --- Aaland Islands Afghanistan Albania Algeria American Sam\u2026",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#button-shipping-methods",
+          "value": "1",
+          "expected": "(context) a Shipping Method section is shown",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "No Payment options are available",
+          "expected": "1. No \u0022No Payment options are available\u0022 message",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Shopping Cart Checkout If you already have an acc\u2026",
+          "passed": false
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-payment-method-cod-cod",
+          "expected": "2. At least one payment method (Cash On Delivery) is offered",
+          "actual": "No visible element for css=#input-payment-method-cod-cod after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#checkout-confirm",
+          "value": "MacBook",
+          "expected": "(context) order summary text",
+          "actual": "1 MacBook \u2022 Reward Points: 600 $602.00 Sub-Total:\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-B2/final.png",
+      "video": "BUG-B2/recording.avi",
+      "consoleLog": "BUG-B2/console.log",
+      "networkLog": "BUG-B2/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-B3",
+      "title": "Control: iMac as guest, United Kingdom address - payment methods",
+      "verdict": "Failed",
+      "durationSeconds": 55.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-B3/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-B3/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B3/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B3/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.8def82beb3@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Bristol\u0022, Post Code \u0022BS1 1AA\u0022, Country \u0022United Kingdom\u0022, Region / State \u0022Bristol\u0022",
+          "status": "done",
+          "screenshot": "BUG-B3/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-B3/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Choose\u0022 next to Payment Method",
+          "status": "done",
+          "screenshot": "BUG-B3/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Success: Your guest account information has been saved!",
+          "expected": "(context) guest details accepted",
+          "actual": "If you already have an account with us, please login at the login page . Your Personal Details Register Account Guest Checkout First Name Last Name E-Mail Shipping Address Company Address 1 Address 2 City Post Code Country --- Please Select --- Aaland Islands Afghanistan Albania Algeria American Sam\u2026",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#button-shipping-methods",
+          "value": "1",
+          "expected": "(context) a Shipping Method section is shown",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "No Payment options are available",
+          "expected": "1. No \u0022No Payment options are available\u0022 message",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Shopping Cart Checkout If you already have an acc\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-payment-method-cod-cod",
+          "expected": "2. At least one payment method (Cash On Delivery) is offered",
+          "actual": "No visible element for css=#input-payment-method-cod-cod after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#checkout-confirm",
+          "value": "iMac",
+          "expected": "(context) order summary text",
+          "actual": "1 iMac $170.00 Sub-Total: $140.00 Eco Tax (-2.\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-B3/final.png",
+      "video": "BUG-B3/recording.avi",
+      "consoleLog": "BUG-B3/console.log",
+      "networkLog": "BUG-B3/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-B4",
+      "title": "Scope: Sony VAIO as guest, United Kingdom address - payment methods",
+      "verdict": "Failed",
+      "durationSeconds": 75.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022Sony VAIO\u0022 product page (product_id=46) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-B4/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-B4/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B4/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-B4/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.8def82beb4@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Bristol\u0022, Post Code \u0022BS1 1AA\u0022, Country \u0022United Kingdom\u0022, Region / State \u0022Bristol\u0022",
+          "status": "done",
+          "screenshot": "BUG-B4/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-B4/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Choose\u0022 next to Payment Method",
+          "status": "done",
+          "screenshot": "BUG-B4/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Success: Your guest account information has been saved!",
+          "expected": "(context) guest details accepted",
+          "actual": "If you already have an account with us, please login at the login page . Your Personal Details Register Account Guest Checkout First Name Last Name E-Mail Shipping Address Company Address 1 Address 2 City Post Code Country --- Please Select --- Aaland Islands Afghanistan Albania Algeria American Sam\u2026",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#button-shipping-methods",
+          "value": "1",
+          "expected": "(context) a Shipping Method section is shown",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "No Payment options are available",
+          "expected": "1. No \u0022No Payment options are available\u0022 message",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Shopping Cart Checkout If you already have an acc\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-payment-method-cod-cod",
+          "expected": "2. At least one payment method (Cash On Delivery) is offered",
+          "actual": "No visible element for css=#input-payment-method-cod-cod after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#checkout-confirm",
+          "value": "Sony VAIO",
+          "expected": "(context) order summary text",
+          "actual": "1 Sony VAIO $1,202.00 Sub-Total: $1,000.00 Eco Tax \u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-B4/final.png",
+      "video": "BUG-B4/recording.avi",
+      "consoleLog": "BUG-B4/console.log",
+      "networkLog": "BUG-B4/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-C2",
+      "title": "Checkout: iMac x2 as guest - shipping chooser vs order-summary rows",
+      "verdict": "Error",
+      "note": "Step 9 could not be performed: No visible element for css=#input-payment-method-cod-cod after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+      "durationSeconds": 64.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-C2/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Change the \u0022iMac\u0022 line quantity to \u00222\u0022 and click its \u0022Update\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.8def82bec2@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Bristol\u0022, Post Code \u0022BS1 1AA\u0022, Country \u0022United Kingdom\u0022, Region / State \u0022Bristol\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-C2/step-07.png"
+        },
+        {
+          "number": 8,
+          "text": "Click \u0022Choose\u0022 next to Shipping Method, select \u0022Flat Shipping Rate\u0022 and click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-C2/step-08.png"
+        },
+        {
+          "number": 9,
+          "text": "Click \u0022Choose\u0022 next to Payment Method, select \u0022Cash On Delivery\u0022 and click \u0022Continue\u0022",
+          "status": "error",
+          "error": "No visible element for css=#input-payment-method-cod-cod after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "screenshot": "BUG-C2/step-09.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "BUG-C2/final.png",
+      "video": "BUG-C2/recording.avi",
+      "consoleLog": "BUG-C2/console.log",
+      "networkLog": "BUG-C2/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-C1",
+      "title": "Checkout: iMac x1 as guest - shipping chooser vs order-summary rows (comparison)",
+      "verdict": "Failed",
+      "durationSeconds": 51.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022iMac\u0022 product page (product_id=41) and click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-C1/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the cart page (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-C1/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-C1/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Select \u0022Guest Checkout\u0022",
+          "status": "done",
+          "screenshot": "BUG-C1/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Enter First Name \u0022Qa\u0022, Last Name \u0022Guest\u0022, E-Mail \u0022qa.e2e.guest.8def82bec1@example.com\u0022, Address 1 \u00221 Test Street\u0022, City \u0022Bristol\u0022, Post Code \u0022BS1 1AA\u0022, Country \u0022United Kingdom\u0022, Region / State \u0022Bristol\u0022",
+          "status": "done",
+          "screenshot": "BUG-C1/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Click \u0022Continue\u0022 under the guest details",
+          "status": "done",
+          "screenshot": "BUG-C1/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Click \u0022Choose\u0022 next to Shipping Method, select \u0022Flat Shipping Rate\u0022 and click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-C1/step-07.png"
+        },
+        {
+          "number": 8,
+          "text": "Click \u0022Choose\u0022 next to Payment Method, select \u0022Cash On Delivery\u0022 and click \u0022Continue\u0022",
+          "status": "done",
+          "screenshot": "BUG-C1/step-08.png"
+        },
+        {
+          "number": 9,
+          "text": "Scroll to the order summary",
+          "status": "done",
+          "screenshot": "BUG-C1/step-09.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "valueEquals",
+          "target": "css=#input-shipping-method",
+          "value": "Flat Shipping Rate - $8.00",
+          "expected": "(context) chosen shipping method",
+          "actual": "Flat Shipping Rate - $8.00",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-payment-method",
+          "value": "Cash On Delivery",
+          "expected": "(context) chosen payment method",
+          "actual": "Cash On Delivery",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Flat Shipping Rate:\u0027]]/td[2]",
+          "value": "$8.00",
+          "expected": "1. The summary shipping row equals the shipping price shown in the chooser ($8.00)",
+          "actual": "$5.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Sub-Total:\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) Sub-Total row - actual recorded",
+          "actual": "$140.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Eco Tax (-2.00):\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) Eco Tax row - actual recorded",
+          "actual": "$4.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027VAT (20%):\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) VAT row - actual recorded",
+          "actual": "$29.00",
+          "passed": false
+        },
+        {
+          "check": "textEquals",
+          "target": "xpath=//div[@id=\u0027checkout-confirm\u0027]//tr[td[1][normalize-space()=\u0027Total:\u0027]]/td[2]",
+          "value": "?",
+          "expected": "(context) Total row - actual recorded",
+          "actual": "$178.00",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "target": "css=#checkout-confirm",
+          "value": "iMac",
+          "expected": "(context) full order-summary text",
+          "actual": "1 iMac $170.00 Sub-Total: $140.00 Flat Shippin\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-C1/final.png",
+      "video": "BUG-C1/recording.avi",
+      "consoleLog": "BUG-C1/console.log",
+      "networkLog": "BUG-C1/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    }
+  ]
+}

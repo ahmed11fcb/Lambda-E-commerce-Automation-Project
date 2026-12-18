@@ -1,0 +1,364 @@
+{
+  "story": "PRAC-30",
+  "source": "TestCases/PRAC-30-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:23:19.555849+02:00",
+  "finished": "2026-12-17T15:27:53.6548905+02:00",
+  "cases": [
+    {
+      "id": "TC-20-run1",
+      "title": "TC-20 repro 1: account A\u0027s saved iMac must not appear in account B\u0027s wishlist (same browser)",
+      "verdict": "Failed",
+      "durationSeconds": 51,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register account B (qa.runner.prac30.4qvql028.tc20b1@example.com), never add anything",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Log B out; confirm logout page and that the account page now redirects to Login",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Register account A (qa.runner.prac30.4qvql028.tc20a1@example.com) (registration signs A in)",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "As A, open the iMac product page and click Add to Wish List",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Log A out; confirm logout page and that the account page now redirects to Login",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Log in as B (qa.runner.prac30.4qvql028.tc20b1@example.com)",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Open Edit Account (confirm B\u0027s e-mail), then Wish List from the account column (customer_token link)",
+          "status": "done",
+          "screenshot": "TC-20-run1/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your wish list is empty.",
+          "expected": "Account B\u0027s Wishlist page shows \u0022Your wish list is empty.\u0022 (TC-20)",
+          "actual": "My Wishlist Image Product Name Model Stock Unit Price Action iMac Product 14 9175 $170.00 Add to Cart Remove Continue",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027content\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "value": "0",
+          "expected": "No \u0022iMac\u0022 row in account B\u0027s wishlist (TC-20)",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "target": "css=#content",
+          "value": "iMac",
+          "expected": "(context) iMac text absent from B\u0027s wishlist content",
+          "actual": "My Wishlist Image Product Name Model Stock Unit Price Action iMac Product 14 9175 $170.00 Add to Cart Remove Continue",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-20-run1/final.png",
+      "video": "TC-20-run1/recording.avi",
+      "consoleLog": "TC-20-run1/console.log",
+      "networkLog": "TC-20-run1/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-20-run2",
+      "title": "TC-20 repro 2: account A\u0027s saved iMac must not appear in account B\u0027s wishlist (same browser)",
+      "verdict": "Failed",
+      "durationSeconds": 53.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register account B (qa.runner.prac30.4qvql028.tc20b2@example.com), never add anything",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Log B out; confirm logout page and that the account page now redirects to Login",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Register account A (qa.runner.prac30.4qvql028.tc20a2@example.com) (registration signs A in)",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "As A, open the iMac product page and click Add to Wish List",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Log A out; confirm logout page and that the account page now redirects to Login",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Log in as B (qa.runner.prac30.4qvql028.tc20b2@example.com)",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Open Edit Account (confirm B\u0027s e-mail), then Wish List from the account column (customer_token link)",
+          "status": "done",
+          "screenshot": "TC-20-run2/step-07.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your wish list is empty.",
+          "expected": "Account B\u0027s Wishlist page shows \u0022Your wish list is empty.\u0022 (TC-20)",
+          "actual": "My Wishlist Image Product Name Model Stock Unit Price Action iMac Product 14 9175 $170.00 Add to Cart Remove Continue",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027content\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "value": "0",
+          "expected": "No \u0022iMac\u0022 row in account B\u0027s wishlist (TC-20)",
+          "actual": "1",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "target": "css=#content",
+          "value": "iMac",
+          "expected": "(context) iMac text absent from B\u0027s wishlist content",
+          "actual": "My Wishlist Image Product Name Model Stock Unit Price Action iMac Product 14 9175 $170.00 Add to Cart Remove Continue",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-20-run2/final.png",
+      "video": "TC-20-run2/recording.avi",
+      "consoleLog": "TC-20-run2/console.log",
+      "networkLog": "TC-20-run2/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-20-persist",
+      "title": "Fresh browser: log in as run-1 account B only - is A\u0027s iMac now stored in B\u0027s account?",
+      "verdict": "Failed",
+      "durationSeconds": 37.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Log in as B (qa.runner.prac30.4qvql028.tc20b1@example.com) in a new browser",
+          "status": "done",
+          "screenshot": "TC-20-persist/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Confirm identity and open Wish List from the account column",
+          "status": "done",
+          "screenshot": "TC-20-persist/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your wish list is empty.",
+          "expected": "Account B\u0027s Wishlist page shows \u0022Your wish list is empty.\u0022 (TC-20)",
+          "actual": "My Wishlist Image Product Name Model Stock Unit Price Action iMac Product 14 9175 $170.00 Add to Cart Remove Continue",
+          "passed": false
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027content\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "value": "0",
+          "expected": "No \u0022iMac\u0022 row in account B\u0027s wishlist (TC-20)",
+          "actual": "1",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-20-persist/final.png",
+      "video": "TC-20-persist/recording.avi",
+      "consoleLog": "TC-20-persist/console.log",
+      "networkLog": "TC-20-persist/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-20-ctl-setup",
+      "title": "Control setup: register B-control and log out; register A-control and save iMac (browser then closed)",
+      "verdict": "Passed",
+      "durationSeconds": 43.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register B-control (qa.runner.prac30.4qvql028.tc20bctl@example.com)",
+          "status": "done",
+          "screenshot": "TC-20-ctl-setup/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Log out",
+          "status": "done",
+          "screenshot": "TC-20-ctl-setup/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Register A-control (qa.runner.prac30.4qvql028.tc20actl@example.com)",
+          "status": "done",
+          "screenshot": "TC-20-ctl-setup/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Add iMac to A-control\u0027s wishlist",
+          "status": "done",
+          "screenshot": "TC-20-ctl-setup/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[@id=\u0027notification-box-top\u0027 or @id=\u0027notification-box-bottom\u0027 or @id=\u0027alert\u0027][normalize-space(.)!=\u0027\u0027]",
+          "value": "iMac",
+          "expected": "(context) iMac saved for A-control",
+          "actual": "Wish List (1) Success: You have added iMac to your wish list ! Wish List (1)",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-20-ctl-setup/final.png",
+      "video": "TC-20-ctl-setup/recording.avi",
+      "consoleLog": "TC-20-ctl-setup/console.log",
+      "networkLog": "TC-20-ctl-setup/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-20-ctl-check",
+      "title": "Control: B-control logs in from a NEW browser (no A session) - wishlist should be empty",
+      "verdict": "Passed",
+      "durationSeconds": 31.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Log in as B-control (qa.runner.prac30.4qvql028.tc20bctl@example.com)",
+          "status": "done",
+          "screenshot": "TC-20-ctl-check/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Confirm identity and open Wish List",
+          "status": "done",
+          "screenshot": "TC-20-ctl-check/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Your wish list is empty.",
+          "expected": "Account B\u0027s Wishlist page shows \u0022Your wish list is empty.\u0022 (TC-20)",
+          "actual": "My Wishlist Your wish list is empty. Continue",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//div[@id=\u0027content\u0027]//td/a[normalize-space()=\u0027iMac\u0027]",
+          "value": "0",
+          "expected": "No \u0022iMac\u0022 row in account B\u0027s wishlist (TC-20)",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-20-ctl-check/final.png",
+      "video": "TC-20-ctl-check/recording.avi",
+      "consoleLog": "TC-20-ctl-check/console.log",
+      "networkLog": "TC-20-ctl-check/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-17",
+      "title": "Remove iMac when iMac and MacBook are saved - MacBook stays listed",
+      "verdict": "Failed",
+      "durationSeconds": 57,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register qa.runner.prac30.4qvql028.tc17@example.com",
+          "status": "done",
+          "screenshot": "TC-17/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Add iMac from its product page",
+          "status": "done",
+          "screenshot": "TC-17/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Add MacBook from its product page and open the Wishlist from the toast\u0027s token link",
+          "status": "done",
+          "screenshot": "TC-17/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click Remove on the iMac row",
+          "status": "done",
+          "screenshot": "TC-17/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "visible",
+          "target": "xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027MacBook\u0027]",
+          "expected": "MacBook still appears on the Wishlist page (TC-17)",
+          "actual": "No visible element for xpath=//div[@id=\u0027wishlist\u0027]//td/a[normalize-space()=\u0027MacBook\u0027] after 10s.; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception",
+          "passed": false
+        },
+        {
+          "check": "visible",
+          "target": "css=#column-right a[href*=\u0027route=account/logout\u0027]",
+          "expected": "(context) shopper still signed in",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-17/final.png",
+      "video": "TC-17/recording.avi",
+      "consoleLog": "TC-17/console.log",
+      "networkLog": "TC-17/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    }
+  ]
+}

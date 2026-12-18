@@ -1,0 +1,99 @@
+{
+  "story": "PRAC-21",
+  "source": "TestCases/PRAC-21-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-17T15:20:46.4557891+02:00",
+  "finished": "2026-12-17T15:21:12.9037605+02:00",
+  "cases": [
+    {
+      "id": "TC-28",
+      "title": "Grid order and Sort By dropdown agree after browser Back",
+      "verdict": "Failed",
+      "durationSeconds": 26.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the Laptops listing (path=18) with Sort By at Default and note the first five tiles",
+          "status": "done",
+          "screenshot": "TC-28/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Select \u0022Name (A - Z)\u0022 in the \u0022Sort By\u0022 dropdown",
+          "status": "done",
+          "screenshot": "TC-28/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click the browser Back button",
+          "status": "done",
+          "screenshot": "TC-28/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textEquals",
+          "target": "css=#product-list .product-thumb h4.title a",
+          "value": "HTC Touch HD",
+          "expected": "1a. First tile is HTC Touch HD, as before sorting",
+          "actual": "HTC Touch HD",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#product-list .product-thumb h4.title a",
+          "value": "Palm Treo Pro",
+          "expected": "1b. Second tile is Palm Treo Pro",
+          "actual": "Palm Treo Pro",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#product-list .product-thumb h4.title a",
+          "value": "Canon EOS 5D",
+          "expected": "1c. Third tile is Canon EOS 5D",
+          "actual": "Canon EOS 5D",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#product-list .product-thumb h4.title a",
+          "value": "Nikon D300",
+          "expected": "1d. Fourth tile is Nikon D300",
+          "actual": "Nikon D300",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#product-list .product-thumb h4.title a",
+          "value": "iPod Touch",
+          "expected": "1e. Fifth tile is iPod Touch",
+          "actual": "iPod Touch",
+          "passed": true
+        },
+        {
+          "check": "textEquals",
+          "target": "css=#input-sort option:checked",
+          "value": "Default",
+          "expected": "2. The Sort By dropdown shows \u0022Default\u0022, matching the grid (TC-28)",
+          "actual": "Name (A - Z)",
+          "passed": false
+        },
+        {
+          "check": "urlContains",
+          "value": "path=18",
+          "expected": "(context) back on the Laptops listing",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=product/category\u0026path=18",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-28/final.png",
+      "video": "TC-28/recording.avi",
+      "consoleLog": "TC-28/console.log",
+      "networkLog": "TC-28/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}
