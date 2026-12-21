@@ -1,0 +1,1345 @@
+{
+ "story": "DRAFT-ORDERS-4",
+ "source": "TestCases/DRAFT-ORDERS-4-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-01",
+   "title": "Send a complete return request as a guest",
+   "manualOnly": "Blocked by Open question 5: needs a real guest Order ID, and how a guest learns it is not agreed."
+  },
+  {
+   "id": "TC-02",
+   "title": "Open the empty return form as a guest",
+   "steps": [
+    {
+     "text": "Open `index.php?route=account/returns.add`",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "Please complete the form below to request an RMA number."
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "1",
+     "target": {
+      "css": "#input-quantity"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-order-id"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-firstname"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-lastname"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-email"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-product"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-model"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "value": "",
+     "target": {
+      "css": "#input-comment"
+     }
+    },
+    {
+     "check": "visible",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "target": {
+      "css": "#input-date-ordered"
+     }
+    },
+    {
+     "check": "visible",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "target": {
+      "css": "#input-return-reason-1"
+     }
+    },
+    {
+     "check": "visible",
+     "expected": "The \"Returns\" page shows \"Please complete the form below to request an RMA number.\" and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \"Faulty or other details\", with every text field empty except Quantity \"1\", and \"Yes\" selected for \"Product is opened\".",
+     "target": {
+      "css": "#input-opened-yes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "title": "Show a message for every required field on an empty submit",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the empty return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "1. \"Order ID required!\" under Order ID",
+     "value": "Order ID required!"
+    },
+    {
+     "check": "textContains",
+     "expected": "2. \"First Name must be between 1 and 32 characters!\" under First Name",
+     "value": "First Name must be between 1 and 32 characters!"
+    },
+    {
+     "check": "textContains",
+     "expected": "3. \"Last Name must be between 1 and 32 characters!\" under Last Name",
+     "value": "Last Name must be between 1 and 32 characters!"
+    },
+    {
+     "check": "textContains",
+     "expected": "4. \"E-Mail Address does not appear to be valid!\" under E-Mail",
+     "value": "E-Mail Address does not appear to be valid!"
+    },
+    {
+     "check": "textContains",
+     "expected": "5. \"Product Name must be greater than 3 and less than 255 characters!\" under Product Name",
+     "value": "Product Name must be greater than 3 and less than 255 characters!"
+    },
+    {
+     "check": "textContains",
+     "expected": "6. \"Product Model must be greater than 3 and less than 64 characters!\" under Product Code",
+     "value": "Product Model must be greater than 3 and less than 64 characters!"
+    },
+    {
+     "check": "textContains",
+     "expected": "7. \"You must select a return product reason!\" under Reason for Return",
+     "value": "You must select a return product reason!"
+    }
+   ]
+  },
+  {
+   "id": "TC-04",
+   "title": "Refuse an e-mail address without \"@\"",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the E-Mail with \"not-an-email\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "not-an-email"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"E-Mail Address does not appear to be valid!\" under E-Mail; no thank-you message appears.",
+     "value": "E-Mail Address does not appear to be valid!"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "The form stays open and shows \"E-Mail Address does not appear to be valid!\" under E-Mail; no thank-you message appears.",
+     "value": "Thank you for submitting"
+    }
+   ]
+  },
+  {
+   "id": "TC-05",
+   "title": "Accept a return request for an order ID that no order has",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows the thank-you message (as `AC-04` states today's behaviour).",
+     "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing."
+    }
+   ]
+  },
+  {
+   "id": "TC-06",
+   "title": "Reach the return form from the footer \"Returns\" link as a guest",
+   "manualOnly": "Blocked by Open question 2 (how a guest should reach the return form)."
+  },
+  {
+   "id": "TC-07",
+   "title": "Accept a 32-character first name",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data, but enter First Name `QaFirstNameThirtyTwoCharsLongAbc` (32 characters)",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QaFirstNameThirtyTwoCharsLongAbc"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "No message appears under First Name.",
+     "value": "First Name must be between 1 and 32 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-08",
+   "title": "Refuse a 33-character first name",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data, but enter First Name `QaFirstNameThirtyThreeCharsLongAb` (33 characters)",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "QaFirstNameThirtyThreeCharsLongAb"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"First Name must be between 1 and 32 characters!\" under First Name.",
+     "value": "First Name must be between 1 and 32 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-09",
+   "title": "Refuse a 2-character product name",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data, but enter Product Name \"TV\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "TV"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"Product Name must be greater than 3 and less than 255 characters!\" under Product Name.",
+     "value": "Product Name must be greater than 3 and less than 255 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-10",
+   "title": "Refuse a 2-character product code",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data, but enter Product Code \"P1\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "P1"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"Product Model must be greater than 3 and less than 64 characters!\" under Product Code.",
+     "value": "Product Model must be greater than 3 and less than 64 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-11",
+   "title": "Send a return request with Quantity left empty",
+   "manualOnly": "Blocked by Open question 4 (should an empty Quantity be refused)."
+  },
+  {
+   "id": "TC-12",
+   "title": "Send a return request with letters in Order ID",
+   "manualOnly": "Blocked by Open question 1 (does the store check the Order ID)."
+  },
+  {
+   "id": "TC-13",
+   "title": "Accept a 254-character product name",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the Product Name with \"iMac\" followed by 250 \"x\" (254 characters)",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMacxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "No message appears under Product Name.",
+     "value": "Product Name must be greater than 3 and less than 255 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-14",
+   "title": "Refuse a 256-character product name",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the Product Name with \"iMac\" followed by 252 \"x\" (256 characters)",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMacxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"Product Name must be greater than 3 and less than 255 characters!\" under Product Name.",
+     "value": "Product Name must be greater than 3 and less than 255 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-15",
+   "title": "Accept a 63-character product code",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the Product Code with \"Product 14\" followed by 53 \"x\" (63 characters)",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textNotContains",
+     "expected": "No message appears under Product Code.",
+     "value": "Product Model must be greater than 3 and less than 64 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-16",
+   "title": "Refuse a 65-character product code",
+   "steps": [
+    {
+     "text": "Precondition: User is signed out and on the return form",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fill the form with the form-check details from Test data",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Replace the Product Code with \"Product 14\" followed by 55 \"x\" (65 characters)",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"Product Model must be greater than 3 and less than 64 characters!\" under Product Code.",
+     "value": "Product Model must be greater than 3 and less than 64 characters!"
+    }
+   ]
+  },
+  {
+   "id": "TC-17",
+   "title": "Send a return request with a first name of only spaces",
+   "manualOnly": "Blocked by Open question 6 (should a name of only spaces be refused)."
+  }
+ ]
+}

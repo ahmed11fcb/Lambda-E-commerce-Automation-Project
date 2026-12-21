@@ -1,0 +1,466 @@
+{
+  "story": "DRAFT-ORDERS-1",
+  "source": "TestCases/DRAFT-ORDERS-1-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-21T13:11:04.31101+02:00",
+  "finished": "2026-12-21T13:18:55.3093919+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "List a placed order with its ID, product count, status and checkout total",
+      "verdict": "Passed",
+      "durationSeconds": 59.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed order (see Test data); its Order ID was noted from the order details; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022View your order history\u0022",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=#content table tbody tr",
+          "value": "1",
+          "expected": "The \u0022Orders\u0022 table has one row showing the noted Order ID with \u0022#\u0022 in front, No. of Products \u00221\u0022, Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content table tbody tr",
+          "value": "Pending",
+          "expected": "The \u0022Orders\u0022 table has one row showing the noted Order ID with \u0022#\u0022 in front, No. of Products \u00221\u0022, Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "#45905 1 Pending $178.00 21/12/2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content table tbody tr",
+          "value": "$178.00",
+          "expected": "The \u0022Orders\u0022 table has one row showing the noted Order ID with \u0022#\u0022 in front, No. of Products \u00221\u0022, Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "#45905 1 Pending $178.00 21/12/2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content table tbody tr",
+          "value": "#",
+          "expected": "The \u0022Orders\u0022 table has one row showing the noted Order ID with \u0022#\u0022 in front, No. of Products \u00221\u0022, Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "#45905 1 Pending $178.00 21/12/2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Open an order\u0027s details from the order history",
+      "verdict": "Passed",
+      "durationSeconds": 69.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed order; user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/order.info",
+          "expected": "The order details page opens and its breadcrumb reads \u0022Account / Orders / Order #\u003Cthe row\u0027s Order ID\u003E\u0022.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/order.info\u0026language=en-gb\u0026customer_token=c9d5954f6cf4ed914260cf99b6\u0026order_id=45906",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Order #",
+          "expected": "The order details page opens and its breadcrumb reads \u0022Account / Orders / Order #\u003Cthe row\u0027s Order ID\u003E\u0022.",
+          "actual": "\u2026ccessories \u0026 more SAVE60 Account Orders Order #45906 Invoice No. TBC Order ID 45906 Shi\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Show the empty message to a customer who has never ordered",
+      "verdict": "Passed",
+      "durationSeconds": 26.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 with no orders is signed in; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022View your order history\u0022",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "You have not made any previous orders!",
+          "expected": "The \u0022Orders\u0022 page shows \u0022You have not made any previous orders!\u0022 and a \u0022Continue\u0022 button, and no order table.",
+          "actual": "\u2026ies \u0026 more SAVE60 Account Orders Orders You have not made any previous orders! Continue My Account Edit Account Passwo\u2026",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "text=\u0022Continue\u0022 (a)",
+          "expected": "The \u0022Orders\u0022 page shows \u0022You have not made any previous orders!\u0022 and a \u0022Continue\u0022 button, and no order table.",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content table",
+          "value": "0",
+          "expected": "The \u0022Orders\u0022 page shows \u0022You have not made any previous orders!\u0022 and a \u0022Continue\u0022 button, and no order table.",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "Send a signed-out customer to the login page from Order History",
+      "verdict": "Passed",
+      "durationSeconds": 14.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Scroll to the footer",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Order History\u0022 in the \u0022My Account\u0022 column",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The \u0022Account Login\u0022 page opens with the \u0022Returning Customer\u0022 form; no order list is shown.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Returning Customer",
+          "expected": "The \u0022Account Login\u0022 page opens with the \u0022Returning Customer\u0022 form; no order list is shown.",
+          "actual": "\u2026ders you have previously made. Continue Returning Customer I am a returning customer E-Mail Addres\u2026",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content table",
+          "value": "0",
+          "expected": "The \u0022Account Login\u0022 page opens with the \u0022Returning Customer\u0022 form; no order list is shown.",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Send a signed-out customer to the login page from the header \u0022My Orders\u0022",
+      "verdict": "Passed",
+      "durationSeconds": 15.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the \u0022My account\u0022 menu in the header",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022My Orders\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The \u0022Account Login\u0022 page opens with the \u0022Returning Customer\u0022 form; no order list is shown.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Returning Customer",
+          "expected": "The \u0022Account Login\u0022 page opens with the \u0022Returning Customer\u0022 form; no order list is shown.",
+          "actual": "\u2026ders you have previously made. Continue Returning Customer I am a returning customer E-Mail Addres\u2026",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content table",
+          "value": "0",
+          "expected": "The \u0022Account Login\u0022 page opens with the \u0022Returning Customer\u0022 form; no order list is shown.",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Keep a signed-in customer signed in when opening the header \u0022My Orders\u0022",
+      "verdict": "Failed",
+      "durationSeconds": 68.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed order; user is on the store home page",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the \u0022My account\u0022 menu in the header",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022My Orders\u0022",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/order",
+          "expected": "The \u0022Orders\u0022 page opens and lists the customer\u0027s order; the customer is still signed in.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "value": "Pending",
+          "expected": "The \u0022Orders\u0022 page opens and lists the customer\u0027s order; the customer is still signed in.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Login Warning: Invalid token session. Ple\u2026",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Invalid token session",
+          "expected": "The \u0022Orders\u0022 page opens and lists the customer\u0027s order; the customer is still signed in.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Login Warning: Invalid token session. Ple\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 6
+    },
+    {
+      "id": "TC-07",
+      "title": "Show the page summary for exactly one order",
+      "verdict": "Passed",
+      "durationSeconds": 60.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed order; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022View your order history\u0022",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Showing 1 to 1 of 1 (1 Pages)",
+          "expected": "Below the table the page reads \u0022Showing 1 to 1 of 1 (1 Pages)\u0022 and no page links are shown.",
+          "actual": "\u2026ded #45908 1 Pending $178.00 21/12/2026 Showing 1 to 1 of 1 (1 Pages) Continue My Account Edit Account Passwo\u2026",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content ul.pagination",
+          "value": "0",
+          "expected": "Below the table the page reads \u0022Showing 1 to 1 of 1 (1 Pages)\u0022 and no page links are shown.",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Show the order date in the Date Added column",
+      "verdict": "Passed",
+      "durationSeconds": 66.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and placed one order today; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022View your order history\u0022",
+          "status": "done",
+          "screenshot": "TC-08/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content table tbody tr",
+          "value": "21/12/2026",
+          "expected": "The order row\u0027s Date Added is today\u0027s date as DD/MM/YYYY.",
+          "actual": "#45909 1 Pending $178.00 21/12/2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "List both orders when the customer has placed two",
+      "verdict": "Passed",
+      "durationSeconds": 88.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has placed two orders as in Test data; both Order IDs were noted; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022View your order history\u0022",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=#content table tbody tr",
+          "value": "2",
+          "expected": "1. The table has two rows, one for each noted Order ID, each with Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "allTextContain",
+          "target": "css=#content table tbody tr",
+          "value": "$178.00",
+          "expected": "1. The table has two rows, one for each noted Order ID, each with Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "all 2 contain it",
+          "passed": true
+        },
+        {
+          "check": "allTextContain",
+          "target": "css=#content table tbody tr",
+          "value": "Pending",
+          "expected": "1. The table has two rows, one for each noted Order ID, each with Status \u0022Pending\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "all 2 contain it",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Showing 1 to 2 of 2 (1 Pages)",
+          "expected": "2. Below the table the page reads \u0022Showing 1 to 2 of 2 (1 Pages)\u0022.",
+          "actual": "\u2026026 #45910 1 Pending $178.00 21/12/2026 Showing 1 to 2 of 2 (1 Pages) Continue My Account Edit Account Passwo\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "Return to the order history after logging in from the redirect",
+      "verdict": "NotRun",
+      "note": "Manual only: Expected result depends on Open question 1 (where the customer should land after logging in).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

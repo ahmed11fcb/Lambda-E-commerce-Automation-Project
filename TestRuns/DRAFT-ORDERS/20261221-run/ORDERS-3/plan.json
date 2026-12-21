@@ -1,0 +1,2883 @@
+{
+ "story": "DRAFT-ORDERS-3",
+ "source": "TestCases/DRAFT-ORDERS-3-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-01",
+   "title": "Send a complete return request from an order",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-01@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Choose \"Dead On Arrival\" as the Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Choose \"No\" for \"Product is opened\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-opened-no"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter \"QA test: made-up return request.\" in \"Faulty or other details\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-comment"
+       },
+       "value": "QA test: made-up return request."
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Thank you for submitting your return request. Your request has been sent to the relevant department for processing.\" and \"You will be notified via e-mail as to the status of your request.\"",
+     "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing."
+    },
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Thank you for submitting your return request. Your request has been sent to the relevant department for processing.\" and \"You will be notified via e-mail as to the status of your request.\"",
+     "value": "You will be notified via e-mail as to the status of your request."
+    }
+   ]
+  },
+  {
+   "id": "TC-02",
+   "title": "Prefill the customer and order fields when starting a return",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and placed one iMac order today; its Order ID was noted; user is on that order's details page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-02@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Return Item\" on the iMac line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" form opens with Order ID = the noted Order ID, Order Date = today's date (the date field showed it as \"12/18/2026\", month first), First Name \"Qa\", Last Name \"Orders\" and E-Mail = the account's e-mail address.",
+     "value": "2026-12-21",
+     "target": {
+      "css": "#input-date-ordered"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" form opens with Order ID = the noted Order ID, Order Date = today's date (the date field showed it as \"12/18/2026\", month first), First Name \"Qa\", Last Name \"Orders\" and E-Mail = the account's e-mail address.",
+     "value": "Qa",
+     "target": {
+      "css": "#input-firstname"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" form opens with Order ID = the noted Order ID, Order Date = today's date (the date field showed it as \"12/18/2026\", month first), First Name \"Qa\", Last Name \"Orders\" and E-Mail = the account's e-mail address.",
+     "value": "Orders",
+     "target": {
+      "css": "#input-lastname"
+     }
+    },
+    {
+     "check": "valueEquals",
+     "expected": "The \"Returns\" form opens with Order ID = the noted Order ID, Order Date = today's date (the date field showed it as \"12/18/2026\", month first), First Name \"Qa\", Last Name \"Orders\" and E-Mail = the account's e-mail address.",
+     "value": "qa.orders.1797851137.o3-02@example.com",
+     "target": {
+      "css": "#input-email"
+     }
+    },
+    {
+     "check": "countEquals",
+     "expected": "The \"Returns\" form opens with Order ID = the noted Order ID, Order Date = today's date (the date field showed it as \"12/18/2026\", month first), First Name \"Qa\", Last Name \"Orders\" and E-Mail = the account's e-mail address.",
+     "value": "1",
+     "target": {
+      "xpath": "//input[@id='input-order-id' and string-length(@value)>0]"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "title": "Refuse a return request with no reason chosen",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-03@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\" without choosing a Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"You must select a return product reason!\" under the reasons; no thank-you message appears.",
+     "value": "You must select a return product reason!"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "The form stays open and shows \"You must select a return product reason!\" under the reasons; no thank-you message appears.",
+     "value": "Thank you for submitting"
+    }
+   ]
+  },
+  {
+   "id": "TC-04",
+   "title": "Prefill the product fields when starting a return",
+   "manualOnly": "Expected result depends on Open question 1 (whether the product fields should be prefilled)."
+  },
+  {
+   "id": "TC-05",
+   "title": "Refuse a return request after the prefilled first name is cleared",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-05@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Clear the First Name field",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": ""
+      }
+     ]
+    },
+    {
+     "text": "Choose \"Dead On Arrival\" as the Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The form stays open and shows \"First Name must be between 1 and 32 characters!\" under First Name; no thank-you message appears.",
+     "value": "First Name must be between 1 and 32 characters!"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "The form stays open and shows \"First Name must be between 1 and 32 characters!\" under First Name; no thank-you message appears.",
+     "value": "Thank you for submitting"
+    }
+   ]
+  },
+  {
+   "id": "TC-06",
+   "title": "Show \"Yes\" already selected for \"Product is opened\"",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on that order's details page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-06@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Return Item\" on the iMac line",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Scroll to \"Product is opened\"",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#input-opened-yes"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "600"
+      }
+     ]
+    }
+   ],
+   "checks": []
+  },
+  {
+   "id": "TC-07",
+   "title": "Send a return request with the reason \"Faulty, please supply details\"",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-07@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Choose \"Faulty, please supply details\" as the Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-4"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter \"QA test: made-up return request.\" in \"Faulty or other details\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-comment"
+       },
+       "value": "QA test: made-up return request."
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Thank you for submitting your return request. Your request has been sent to the relevant department for processing.\"",
+     "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing."
+    }
+   ]
+  },
+  {
+   "id": "TC-08",
+   "title": "Send a return request with the reason \"Order Error\"",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-08@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Choose \"Order Error\" as the Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-3"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter \"QA test: made-up return request.\" in \"Faulty or other details\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-comment"
+       },
+       "value": "QA test: made-up return request."
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Thank you for submitting your return request. Your request has been sent to the relevant department for processing.\"",
+     "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing."
+    }
+   ]
+  },
+  {
+   "id": "TC-09",
+   "title": "Send a return request with the reason \"Other, please supply details\"",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-09@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Choose \"Other, please supply details\" as the Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-5"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter \"QA test: made-up return request.\" in \"Faulty or other details\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-comment"
+       },
+       "value": "QA test: made-up return request."
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Thank you for submitting your return request. Your request has been sent to the relevant department for processing.\"",
+     "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing."
+    }
+   ]
+  },
+  {
+   "id": "TC-10",
+   "title": "Send a return request with the reason \"Received Wrong Item\"",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in and has one placed iMac order; user is on the return form opened with \"Return Item\" from that order",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o3-10@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Choose \"Received Wrong Item\" as the Reason for Return",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-2"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Enter \"QA test: made-up return request.\" in \"Faulty or other details\"",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-comment"
+       },
+       "value": "QA test: made-up return request."
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "expected": "The \"Returns\" page shows \"Thank you for submitting your return request. Your request has been sent to the relevant department for processing.\"",
+     "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing."
+    }
+   ]
+  },
+  {
+   "id": "TC-11",
+   "title": "Send a \"Faulty\" return request with no details",
+   "manualOnly": "Expected result depends on Open question 3 (are details required for \"Faulty\")."
+  },
+  {
+   "id": "TC-12",
+   "title": "Return more items than were ordered",
+   "manualOnly": "Expected result depends on Open question 4 (returning more than ordered)."
+  },
+  {
+   "id": "TC-13",
+   "title": "Return a quantity of 0",
+   "manualOnly": "Expected result depends on Open question 4 (returning a quantity of 0)."
+  }
+ ]
+}

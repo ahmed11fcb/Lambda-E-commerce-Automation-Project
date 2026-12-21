@@ -1,0 +1,480 @@
+{
+  "story": "DRAFT-ORDERS-2",
+  "source": "TestCases/DRAFT-ORDERS-2-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-21T13:18:55.7229941+02:00",
+  "finished": "2026-12-21T13:28:58.9079261+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Show the ordered product line with model, quantity, price and total",
+      "verdict": "Passed",
+      "durationSeconds": 73.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed iMac order; user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//div[@id=\u0027content\u0027]//table//tr[td[1]//a[normalize-space()=\u0027iMac\u0027]]",
+          "value": "Model: Product 14",
+          "expected": "The product table has one line: \u0022iMac\u0022, \u0022Model: Product 14\u0022, Quantity \u00221\u0022, Price \u0022$170.00\u0022, Total \u0022$170.00\u0022.",
+          "actual": "iMac - Model: Product 14 1 $170.00 $170.00 Buy Again Return Item",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//div[@id=\u0027content\u0027]//table//tr[td[1]//a[normalize-space()=\u0027iMac\u0027]]",
+          "value": "$170.00 $170.00",
+          "expected": "The product table has one line: \u0022iMac\u0022, \u0022Model: Product 14\u0022, Quantity \u00221\u0022, Price \u0022$170.00\u0022, Total \u0022$170.00\u0022.",
+          "actual": "iMac - Model: Product 14 1 $170.00 $170.00 Buy Again Return Item",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//div[@id=\u0027content\u0027]//table//tr[td[1]//a[normalize-space()=\u0027iMac\u0027]]",
+          "value": "iMac - Model: Product 14 1 $170.00",
+          "expected": "The product table has one line: \u0022iMac\u0022, \u0022Model: Product 14\u0022, Quantity \u00221\u0022, Price \u0022$170.00\u0022, Total \u0022$170.00\u0022.",
+          "actual": "iMac - Model: Product 14 1 $170.00 $170.00 Buy Again Return Item",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Show the order totals that add up to the checkout Total",
+      "verdict": "Passed",
+      "durationSeconds": 72.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed iMac order; user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Scroll to the totals under the product table",
+          "status": "done",
+          "screenshot": "TC-02/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=(//div[@id=\u0027content\u0027]//tr[td[normalize-space()=\u0027Sub-Total\u0027]])[last()]",
+          "value": "$140.00",
+          "expected": "The totals read Sub-Total \u0022$140.00\u0022, Flat Shipping Rate \u0022$5.00\u0022, Eco Tax (-2.00) \u0022$4.00\u0022, VAT (20%) \u0022$29.00\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "Sub-Total $140.00",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=(//div[@id=\u0027content\u0027]//tr[td[normalize-space()=\u0027Flat Shipping Rate\u0027]])[last()]",
+          "value": "$5.00",
+          "expected": "The totals read Sub-Total \u0022$140.00\u0022, Flat Shipping Rate \u0022$5.00\u0022, Eco Tax (-2.00) \u0022$4.00\u0022, VAT (20%) \u0022$29.00\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "Flat Shipping Rate $5.00",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=(//div[@id=\u0027content\u0027]//tr[td[normalize-space()=\u0027Eco Tax (-2.00)\u0027]])[last()]",
+          "value": "$4.00",
+          "expected": "The totals read Sub-Total \u0022$140.00\u0022, Flat Shipping Rate \u0022$5.00\u0022, Eco Tax (-2.00) \u0022$4.00\u0022, VAT (20%) \u0022$29.00\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "Eco Tax (-2.00) $4.00",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=(//div[@id=\u0027content\u0027]//tr[td[normalize-space()=\u0027VAT (20%)\u0027]])[last()]",
+          "value": "$29.00",
+          "expected": "The totals read Sub-Total \u0022$140.00\u0022, Flat Shipping Rate \u0022$5.00\u0022, Eco Tax (-2.00) \u0022$4.00\u0022, VAT (20%) \u0022$29.00\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "VAT (20%) $29.00",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=(//div[@id=\u0027content\u0027]//tr[td[normalize-space()=\u0027Total\u0027]])[last()]",
+          "value": "$178.00",
+          "expected": "The totals read Sub-Total \u0022$140.00\u0022, Flat Shipping Rate \u0022$5.00\u0022, Eco Tax (-2.00) \u0022$4.00\u0022, VAT (20%) \u0022$29.00\u0022 and Total \u0022$178.00\u0022.",
+          "actual": "Total $178.00",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Add the ordered product to an empty cart with \u0022Buy Again\u0022",
+      "verdict": "Passed",
+      "durationSeconds": 75.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in, has one placed iMac order and an empty cart; user is on that order\u0027s details page",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Buy Again\u0022 on the iMac line",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the cart page (\u0060index.php?route=checkout/cart\u0060; the header has no cart summary, PRAC-107)",
+          "status": "done",
+          "screenshot": "TC-03/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countEquals",
+          "target": "css=#output-cart tbody tr input[name=\u0027quantity\u0027]",
+          "value": "1",
+          "expected": "2. The cart has one line, iMac with quantity \u00221\u0022, and the Total reads \u0022$170.00\u0022.",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#output-cart input[name=\u0027quantity\u0027]",
+          "value": "1",
+          "expected": "2. The cart has one line, iMac with quantity \u00221\u0022, and the Total reads \u0022$170.00\u0022.",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#output-cart",
+          "value": "iMac",
+          "expected": "2. The cart has one line, iMac with quantity \u00221\u0022, and the Total reads \u0022$170.00\u0022.",
+          "actual": "IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL iMac - Model: Product 14 $170.00 $170.00 Sub\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=(//div[@id=\u0027content\u0027]//tr[td[normalize-space()=\u0027Total\u0027]])[last()]",
+          "value": "$170.00",
+          "expected": "2. The cart has one line, iMac with quantity \u00221\u0022, and the Total reads \u0022$170.00\u0022.",
+          "actual": "Total $170.00",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "Show the shipping address the order was sent to",
+      "verdict": "Passed",
+      "durationSeconds": 70.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed iMac order shipped to the Test data address; user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Shipping Address Qa Orders 1 Test Street Bristol, Bristol BS1 1AA United Kingdom",
+          "expected": "The \u0022Shipping Address\u0022 box reads \u0022Qa Orders\u0022, \u00221 Test Street\u0022, \u0022Bristol, Bristol BS1 1AA\u0022, \u0022United Kingdom\u0022.",
+          "actual": "\u2026r #45915 Invoice No. TBC Order ID 45915 Shipping Address Qa Orders 1 Test Street Bristol, Bristol BS1 1AA United Kingdom Shipping Method Flat Shipping Rate Paym\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Show the shipping and payment methods chosen at checkout",
+      "verdict": "Passed",
+      "durationSeconds": 71.6,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed iMac order; user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Shipping Method Flat Shipping Rate",
+          "expected": "The \u0022Shipping Method\u0022 box reads \u0022Flat Shipping Rate\u0022 and the \u0022Payment Method\u0022 box reads \u0022Cash On Delivery\u0022.",
+          "actual": "\u2026Bristol, Bristol BS1 1AA United Kingdom Shipping Method Flat Shipping Rate Payment Method Cash On Delivery Product\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Payment Method Cash On Delivery",
+          "expected": "The \u0022Shipping Method\u0022 box reads \u0022Flat Shipping Rate\u0022 and the \u0022Payment Method\u0022 box reads \u0022Cash On Delivery\u0022.",
+          "actual": "\u2026gdom Shipping Method Flat Shipping Rate Payment Method Cash On Delivery Product Quantity Price Total Action iMa\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Show the new order\u0027s status history",
+      "verdict": "Passed",
+      "durationSeconds": 74.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and placed one iMac order today; user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Scroll to \u0022Order History\u0022",
+          "status": "done",
+          "screenshot": "TC-06/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//*[(self::h1 or self::h2 or self::h3) and normalize-space()=\u0027Order History\u0027]/following::table[1]",
+          "value": "Date Added Comment Status",
+          "expected": "The \u0022Order History\u0022 table has the columns Date Added, Comment and Status, and one row: today\u0027s date as DD/MM/YYYY, an empty Comment and Status \u0022Pending\u0022.",
+          "actual": "Date Added Comment Status 21/12/2026 Pending",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=//*[(self::h1 or self::h2 or self::h3) and normalize-space()=\u0027Order History\u0027]/following::table[1]",
+          "value": "21/12/2026 Pending",
+          "expected": "The \u0022Order History\u0022 table has the columns Date Added, Comment and Status, and one row: today\u0027s date as DD/MM/YYYY, an empty Comment and Status \u0022Pending\u0022.",
+          "actual": "Date Added Comment Status 21/12/2026 Pending",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "xpath=//*[(self::h1 or self::h2 or self::h3) and normalize-space()=\u0027Order History\u0027]/following::table[1]//tbody/tr",
+          "value": "1",
+          "expected": "The \u0022Order History\u0022 table has the columns Date Added, Comment and Status, and one row: today\u0027s date as DD/MM/YYYY, an empty Comment and Status \u0022Pending\u0022.",
+          "actual": "1",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-06/final.png",
+      "video": "TC-06/recording.avi",
+      "consoleLog": "TC-06/console.log",
+      "networkLog": "TC-06/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-07",
+      "title": "Hide another customer\u0027s order from a signed-in customer",
+      "verdict": "NotRun",
+      "note": "Manual only: Needs the signed-in session\u0027s customer_token copied into a typed address; the runner can\u0027t carry a value from one page to the next.",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-08",
+      "title": "Send a signed-out visitor to the login page from an order\u0027s details address",
+      "verdict": "Passed",
+      "durationSeconds": 13.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open \u0060index.php?route=account/order.info\u0026order_id=\u003Cthe noted Order ID\u003E\u0060",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The \u0022Account Login\u0022 page opens; none of the order\u0027s address, products or totals appear.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "1 Test Street",
+          "expected": "The \u0022Account Login\u0022 page opens; none of the order\u0027s address, products or totals appear.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Login New Customer Register Account By cr\u2026",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "$178.00",
+          "expected": "The \u0022Account Login\u0022 page opens; none of the order\u0027s address, products or totals appear.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Login New Customer Register Account By cr\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Show the Order ID and the \u0022TBC\u0022 invoice number",
+      "verdict": "Passed",
+      "durationSeconds": 77.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed iMac order; user is on the order history page; the row\u0027s Order ID was noted",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Invoice No. TBC",
+          "expected": "The \u0022Invoice No.\u0022 box reads \u0022TBC\u0022 and the \u0022Order ID\u0022 box shows the noted Order ID without \u0022#\u0022.",
+          "actual": "\u2026more SAVE60 Account Orders Order #45918 Invoice No. TBC Order ID 45918 Shipping Address Qa Orde\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Order ID",
+          "expected": "The \u0022Invoice No.\u0022 box reads \u0022TBC\u0022 and the \u0022Order ID\u0022 box shows the noted Order ID without \u0022#\u0022.",
+          "actual": "\u2026unt Orders Order #45918 Invoice No. TBC Order ID 45918 Shipping Address Qa Orders 1 Test\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "Add the product again with \u0022Buy Again\u0022 when it is already in the cart",
+      "verdict": "NotRun",
+      "note": "Manual only: Expected result depends on Open question 2 (Buy Again when the product is already in the cart).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-11",
+      "title": "Show quantity 2 and its line total for an order of two iMacs",
+      "verdict": "Passed",
+      "durationSeconds": 74,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in and has one placed order for two iMacs (see Test data); user is on the order history page",
+          "status": "done",
+          "screenshot": "TC-11/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the view (eye) button on the order row",
+          "status": "done",
+          "screenshot": "TC-11/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "xpath=//div[@id=\u0027content\u0027]//table//tr[td[1]//a[normalize-space()=\u0027iMac\u0027]]",
+          "value": "iMac - Model: Product 14 2 $170.00 $340.00",
+          "expected": "The product table has one line: \u0022iMac\u0022, Quantity \u00222\u0022, Price \u0022$170.00\u0022, Total \u0022$340.00\u0022.",
+          "actual": "iMac - Model: Product 14 2 $170.00 $340.00 Buy Again Return Item",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-11/final.png",
+      "video": "TC-11/recording.avi",
+      "consoleLog": "TC-11/console.log",
+      "networkLog": "TC-11/network.log",
+      "consoleEntries": 6,
+      "networkFailures": 3
+    }
+  ]
+}

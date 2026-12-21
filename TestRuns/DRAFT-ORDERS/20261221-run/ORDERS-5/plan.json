@@ -1,0 +1,301 @@
+{
+ "story": "DRAFT-ORDERS-5",
+ "source": "TestCases/DRAFT-ORDERS-5-test-cases.md",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "TC-01",
+   "title": "Keep the customer signed in when opening \"Returns\" from the footer",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in; user is on My Account",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o5-01@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Scroll to the footer",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "text": "Customer Service",
+        "contains": true
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Returns\" in the \"Customer Service\" column",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "a[href*='route=account/returns']:not([href*='returns.'])"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "expected": "The returns list page opens and the customer is still signed in; \"Warning: Invalid token session. Please login again!\" is not shown.",
+     "value": "route=account/returns"
+    },
+    {
+     "check": "textNotContains",
+     "expected": "The returns list page opens and the customer is still signed in; \"Warning: Invalid token session. Please login again!\" is not shown.",
+     "value": "Invalid token session"
+    }
+   ]
+  },
+  {
+   "id": "TC-02",
+   "title": "Offer a link to the returns list on My Account",
+   "steps": [
+    {
+     "text": "Precondition: A fresh account `qa.orders.<random>@example.com` is signed in; user is on My Account",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797851137.o5-02@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Look through the \"My Account\" and \"My Orders\" sections and the sidebar",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "css": "a[href*='route=account/logout']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "countAtLeast",
+     "expected": "The page offers a link to the customer's returns (the wording is Open question 1).",
+     "value": "1",
+     "target": {
+      "css": "a[href*='route=account/returns'][href*='customer_token']"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "title": "List a submitted return with its ID, status, date and order ID",
+   "manualOnly": "Blocked: the returns list can't be reached while signed in (TC-01, TC-02)."
+  },
+  {
+   "id": "TC-04",
+   "title": "Send a signed-out visitor to the login page from \"Returns\"",
+   "steps": [
+    {
+     "text": "Scroll to the footer",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "text": "Customer Service",
+        "contains": true
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Returns\" in the \"Customer Service\" column",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "a[href*='route=account/returns']:not([href*='returns.'])"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "expected": "The \"Account Login\" page opens; no returns list is shown.",
+     "value": "route=account/login"
+    },
+    {
+     "check": "countEquals",
+     "expected": "The \"Account Login\" page opens; no returns list is shown.",
+     "value": "0",
+     "target": {
+      "css": "#content table"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC-05",
+   "title": "Hide another customer's return from a signed-in customer",
+   "manualOnly": "Needs a return ID from the returns list (unreachable) and a customer_token typed into the address."
+  },
+  {
+   "id": "TC-06",
+   "title": "Show the empty returns list to a customer with no returns",
+   "manualOnly": "Blocked: the returns list can't be reached while signed in (TC-01, TC-02)."
+  },
+  {
+   "id": "TC-07",
+   "title": "Open a return's details from the returns list",
+   "manualOnly": "Blocked: the returns list can't be reached while signed in (TC-01, TC-02)."
+  }
+ ]
+}

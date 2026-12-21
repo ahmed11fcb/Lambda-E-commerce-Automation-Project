@@ -1,0 +1,703 @@
+{
+  "story": "DRAFT-ORDERS-4",
+  "source": "TestCases/DRAFT-ORDERS-4-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-21T13:05:43.8746266+02:00",
+  "finished": "2026-12-21T13:09:40.2412725+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Send a complete return request as a guest",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked by Open question 5: needs a real guest Order ID, and how a guest learns it is not agreed.",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-02",
+      "title": "Open the empty return form as a guest",
+      "verdict": "Passed",
+      "durationSeconds": 12.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open \u0060index.php?route=account/returns.add\u0060",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Please complete the form below to request an RMA number.",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "\u2026s \u0026 more SAVE60 Account Returns Returns Please complete the form below to request an RMA number. Order Information Order ID Order Date Y\u2026",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-quantity",
+          "value": "1",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-order-id",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-firstname",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-lastname",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-email",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-product",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-model",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "valueEquals",
+          "target": "css=#input-comment",
+          "value": "",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-date-ordered",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-return-reason-1",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "visible",
+          "passed": true
+        },
+        {
+          "check": "visible",
+          "target": "css=#input-opened-yes",
+          "expected": "The \u0022Returns\u0022 page shows \u0022Please complete the form below to request an RMA number.\u0022 and the fields Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and \u0022Faulty or other details\u0022, with every text field empty except Quantity \u00221\u0022, and \u0022Yes\u0022 selected for \u0022Product is opened\u0022.",
+          "actual": "visible",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "Show a message for every required field on an empty submit",
+      "verdict": "Passed",
+      "durationSeconds": 17.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the empty return form",
+          "status": "done",
+          "screenshot": "TC-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Order ID required!",
+          "expected": "1. \u0022Order ID required!\u0022 under Order ID",
+          "actual": "\u2026 RMA number. Order Information Order ID Order ID required! Order Date Your Information First Name \u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "First Name must be between 1 and 32 characters!",
+          "expected": "2. \u0022First Name must be between 1 and 32 characters!\u0022 under First Name",
+          "actual": "\u2026 Order Date Your Information First Name First Name must be between 1 and 32 characters! Last Name Last Name must be between 1 a\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Last Name must be between 1 and 32 characters!",
+          "expected": "3. \u0022Last Name must be between 1 and 32 characters!\u0022 under Last Name",
+          "actual": "\u2026 between 1 and 32 characters! Last Name Last Name must be between 1 and 32 characters! E-Mail E-Mail Address does not appear t\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "E-Mail Address does not appear to be valid!",
+          "expected": "4. \u0022E-Mail Address does not appear to be valid!\u0022 under E-Mail",
+          "actual": "\u2026 be between 1 and 32 characters! E-Mail E-Mail Address does not appear to be valid! Product Information Product Name Produc\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "5. \u0022Product Name must be greater than 3 and less than 255 characters!\u0022 under Product Name",
+          "actual": "\u2026valid! Product Information Product Name Product Name must be greater than 3 and less than 255 characters! Product Code Product Model must be grea\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "6. \u0022Product Model must be greater than 3 and less than 64 characters!\u0022 under Product Code",
+          "actual": "\u2026 less than 255 characters! Product Code Product Model must be greater than 3 and less than 64 characters! Quantity Reason for Return Dead On Arri\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "You must select a return product reason!",
+          "expected": "7. \u0022You must select a return product reason!\u0022 under Reason for Return",
+          "actual": "\u2026ease supply details Received Wrong Item You must select a return product reason! Product is opened Yes No Faulty or othe\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-03/final.png",
+      "video": "TC-03/recording.avi",
+      "consoleLog": "TC-03/console.log",
+      "networkLog": "TC-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-04",
+      "title": "Refuse an e-mail address without \u0022@\u0022",
+      "verdict": "Passed",
+      "durationSeconds": 21.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Replace the E-Mail with \u0022not-an-email\u0022",
+          "status": "done",
+          "screenshot": "TC-04/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-04/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "E-Mail Address does not appear to be valid!",
+          "expected": "The form stays open and shows \u0022E-Mail Address does not appear to be valid!\u0022 under E-Mail; no thank-you message appears.",
+          "actual": "\u2026Information First Name Last Name E-Mail E-Mail Address does not appear to be valid! Product Information Product Name Produc\u2026",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "value": "Thank you for submitting",
+          "expected": "The form stays open and shows \u0022E-Mail Address does not appear to be valid!\u0022 under E-Mail; no thank-you message appears.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Returns Returns Please complete the form \u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Accept a return request for an order ID that no order has",
+      "verdict": "Passed",
+      "durationSeconds": 24.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data",
+          "status": "done",
+          "screenshot": "TC-05/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-05/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Thank you for submitting your return request. Your request has been sent to the relevant department for processing.",
+          "expected": "The \u0022Returns\u0022 page shows the thank-you message (as \u0060AC-04\u0060 states today\u0027s behaviour).",
+          "actual": "\u2026cessories \u0026 more SAVE60 Returns Returns Thank you for submitting your return request. Your request has been sent to the relevant department for processing. You will be notified via e-mail as to t\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-05/final.png",
+      "video": "TC-05/recording.avi",
+      "consoleLog": "TC-05/console.log",
+      "networkLog": "TC-05/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-06",
+      "title": "Reach the return form from the footer \u0022Returns\u0022 link as a guest",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked by Open question 2 (how a guest should reach the return form).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-07",
+      "title": "Accept a 32-character first name",
+      "verdict": "Passed",
+      "durationSeconds": 21.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-07/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data, but enter First Name \u0060QaFirstNameThirtyTwoCharsLongAbc\u0060 (32 characters)",
+          "status": "done",
+          "screenshot": "TC-07/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-07/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "First Name must be between 1 and 32 characters!",
+          "expected": "No message appears under First Name.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-07/final.png",
+      "video": "TC-07/recording.avi",
+      "consoleLog": "TC-07/console.log",
+      "networkLog": "TC-07/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-08",
+      "title": "Refuse a 33-character first name",
+      "verdict": "Passed",
+      "durationSeconds": 19.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-08/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data, but enter First Name \u0060QaFirstNameThirtyThreeCharsLongAb\u0060 (33 characters)",
+          "status": "done",
+          "screenshot": "TC-08/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-08/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "First Name must be between 1 and 32 characters!",
+          "expected": "The form stays open and shows \u0022First Name must be between 1 and 32 characters!\u0022 under First Name.",
+          "actual": "\u2026 Order Date Your Information First Name First Name must be between 1 and 32 characters! Last Name E-Mail Product Information Pr\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-08/final.png",
+      "video": "TC-08/recording.avi",
+      "consoleLog": "TC-08/console.log",
+      "networkLog": "TC-08/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-09",
+      "title": "Refuse a 2-character product name",
+      "verdict": "Failed",
+      "durationSeconds": 20,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-09/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data, but enter Product Name \u0022TV\u0022",
+          "status": "done",
+          "screenshot": "TC-09/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-09/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "The form stays open and shows \u0022Product Name must be greater than 3 and less than 255 characters!\u0022 under Product Name.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-09/final.png",
+      "video": "TC-09/recording.avi",
+      "consoleLog": "TC-09/console.log",
+      "networkLog": "TC-09/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-10",
+      "title": "Refuse a 2-character product code",
+      "verdict": "Failed",
+      "durationSeconds": 19.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-10/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data, but enter Product Code \u0022P1\u0022",
+          "status": "done",
+          "screenshot": "TC-10/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-10/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "The form stays open and shows \u0022Product Model must be greater than 3 and less than 64 characters!\u0022 under Product Code.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-10/final.png",
+      "video": "TC-10/recording.avi",
+      "consoleLog": "TC-10/console.log",
+      "networkLog": "TC-10/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-11",
+      "title": "Send a return request with Quantity left empty",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked by Open question 4 (should an empty Quantity be refused).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-12",
+      "title": "Send a return request with letters in Order ID",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked by Open question 1 (does the store check the Order ID).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-13",
+      "title": "Accept a 254-character product name",
+      "verdict": "Passed",
+      "durationSeconds": 20.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-13/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data",
+          "status": "done",
+          "screenshot": "TC-13/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Replace the Product Name with \u0022iMac\u0022 followed by 250 \u0022x\u0022 (254 characters)",
+          "status": "done",
+          "screenshot": "TC-13/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-13/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "No message appears under Product Name.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-13/final.png",
+      "video": "TC-13/recording.avi",
+      "consoleLog": "TC-13/console.log",
+      "networkLog": "TC-13/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-14",
+      "title": "Refuse a 256-character product name",
+      "verdict": "Passed",
+      "durationSeconds": 20.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-14/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data",
+          "status": "done",
+          "screenshot": "TC-14/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Replace the Product Name with \u0022iMac\u0022 followed by 252 \u0022x\u0022 (256 characters)",
+          "status": "done",
+          "screenshot": "TC-14/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-14/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "The form stays open and shows \u0022Product Name must be greater than 3 and less than 255 characters!\u0022 under Product Name.",
+          "actual": "\u2026E-Mail Product Information Product Name Product Name must be greater than 3 and less than 255 characters! Product Code Quantity Reason for Return\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-14/final.png",
+      "video": "TC-14/recording.avi",
+      "consoleLog": "TC-14/console.log",
+      "networkLog": "TC-14/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-15",
+      "title": "Accept a 63-character product code",
+      "verdict": "Passed",
+      "durationSeconds": 19.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-15/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data",
+          "status": "done",
+          "screenshot": "TC-15/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Replace the Product Code with \u0022Product 14\u0022 followed by 53 \u0022x\u0022 (63 characters)",
+          "status": "done",
+          "screenshot": "TC-15/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-15/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "No message appears under Product Code.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-15/final.png",
+      "video": "TC-15/recording.avi",
+      "consoleLog": "TC-15/console.log",
+      "networkLog": "TC-15/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-16",
+      "title": "Refuse a 65-character product code",
+      "verdict": "Passed",
+      "durationSeconds": 19.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: User is signed out and on the return form",
+          "status": "done",
+          "screenshot": "TC-16/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Fill the form with the form-check details from Test data",
+          "status": "done",
+          "screenshot": "TC-16/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Replace the Product Code with \u0022Product 14\u0022 followed by 55 \u0022x\u0022 (65 characters)",
+          "status": "done",
+          "screenshot": "TC-16/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "TC-16/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "The form stays open and shows \u0022Product Model must be greater than 3 and less than 64 characters!\u0022 under Product Code.",
+          "actual": "\u2026t Information Product Name Product Code Product Model must be greater than 3 and less than 64 characters! Quantity Reason for Return Dead On Arri\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-16/final.png",
+      "video": "TC-16/recording.avi",
+      "consoleLog": "TC-16/console.log",
+      "networkLog": "TC-16/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-17",
+      "title": "Send a return request with a first name of only spaces",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked by Open question 6 (should a name of only spaces be refused).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

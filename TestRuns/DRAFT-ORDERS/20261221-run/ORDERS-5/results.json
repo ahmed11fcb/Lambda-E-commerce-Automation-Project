@@ -1,0 +1,181 @@
+{
+  "story": "DRAFT-ORDERS-5",
+  "source": "TestCases/DRAFT-ORDERS-5-test-cases.md",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-21T13:09:40.663124+02:00",
+  "finished": "2026-12-21T13:10:54.807648+02:00",
+  "cases": [
+    {
+      "id": "TC-01",
+      "title": "Keep the customer signed in when opening \u0022Returns\u0022 from the footer",
+      "verdict": "Failed",
+      "durationSeconds": 24,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Scroll to the footer",
+          "status": "done",
+          "screenshot": "TC-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Returns\u0022 in the \u0022Customer Service\u0022 column",
+          "status": "done",
+          "screenshot": "TC-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/returns",
+          "expected": "The returns list page opens and the customer is still signed in; \u0022Warning: Invalid token session. Please login again!\u0022 is not shown.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Invalid token session",
+          "expected": "The returns list page opens and the customer is still signed in; \u0022Warning: Invalid token session. Please login again!\u0022 is not shown.",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Login Warning: Invalid token session. Ple\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-01/final.png",
+      "video": "TC-01/recording.avi",
+      "consoleLog": "TC-01/console.log",
+      "networkLog": "TC-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-02",
+      "title": "Offer a link to the returns list on My Account",
+      "verdict": "Failed",
+      "durationSeconds": 35.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Precondition: A fresh account \u0060qa.orders.\u003Crandom\u003E@example.com\u0060 is signed in; user is on My Account",
+          "status": "done",
+          "screenshot": "TC-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Look through the \u0022My Account\u0022 and \u0022My Orders\u0022 sections and the sidebar",
+          "status": "done",
+          "screenshot": "TC-02/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "css=a[href*=\u0027route=account/returns\u0027][href*=\u0027customer_token\u0027]",
+          "value": "1",
+          "expected": "The page offers a link to the customer\u0027s returns (the wording is Open question 1).",
+          "actual": "0",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "TC-02/final.png",
+      "video": "TC-02/recording.avi",
+      "consoleLog": "TC-02/console.log",
+      "networkLog": "TC-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-03",
+      "title": "List a submitted return with its ID, status, date and order ID",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked: the returns list can\u0027t be reached while signed in (TC-01, TC-02).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-04",
+      "title": "Send a signed-out visitor to the login page from \u0022Returns\u0022",
+      "verdict": "Passed",
+      "durationSeconds": 15,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Scroll to the footer",
+          "status": "done",
+          "screenshot": "TC-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Returns\u0022 in the \u0022Customer Service\u0022 column",
+          "status": "done",
+          "screenshot": "TC-04/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "The \u0022Account Login\u0022 page opens; no returns list is shown.",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        },
+        {
+          "check": "countEquals",
+          "target": "css=#content table",
+          "value": "0",
+          "expected": "The \u0022Account Login\u0022 page opens; no returns list is shown.",
+          "actual": "0",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "TC-04/final.png",
+      "video": "TC-04/recording.avi",
+      "consoleLog": "TC-04/console.log",
+      "networkLog": "TC-04/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "TC-05",
+      "title": "Hide another customer\u0027s return from a signed-in customer",
+      "verdict": "NotRun",
+      "note": "Manual only: Needs a return ID from the returns list (unreachable) and a customer_token typed into the address.",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-06",
+      "title": "Show the empty returns list to a customer with no returns",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked: the returns list can\u0027t be reached while signed in (TC-01, TC-02).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "TC-07",
+      "title": "Open a return\u0027s details from the returns list",
+      "verdict": "NotRun",
+      "note": "Manual only: Blocked: the returns list can\u0027t be reached while signed in (TC-01, TC-02).",
+      "durationSeconds": 0,
+      "steps": [],
+      "checks": [],
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}
