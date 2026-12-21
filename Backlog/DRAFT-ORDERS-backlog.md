@@ -42,7 +42,7 @@ Acceptance Criteria
 |`AC-01`|The customer has placed an order shipped to "1 Test Street, Bristol, BS1 1AA, United Kingdom"|The customer opens that order's details|The page shows Invoice No. "TBC", the Order ID, the shipping address, Shipping Method "Flat Shipping Rate" and Payment Method "Cash On Delivery".|
 |`AC-02`|The customer is on the details of an order for one iMac|The customer reads the product and totals table|The iMac line shows "Model: Product 14", Quantity 1, Price $170.00, Total $170.00, and the totals read Sub-Total $140.00, Flat Shipping Rate $5.00, Eco Tax (-2.00) $4.00, VAT (20%) $29.00, Total $178.00. *(Needs verification: the cart showed Eco Tax $2.00 for the same item; confirm the extra $2.00 is eco tax on shipping.)*|
 |`AC-03`|The customer is on an order's details|The customer scrolls to "Order History"|A table lists Date Added, Comment and Status for each status change; a new order shows today's date and "Pending".|
-|`AC-04`|The customer is on an order's details and the cart is empty|The customer clicks "Buy Again" on the iMac line|The cart contains iMac with quantity 1 and Total $170.00. *(Needs verification: the confirmation message, and what happens when the product is no longer available.)*|
+|`AC-04`|The customer is on an order's details and the cart is empty|The customer clicks "Buy Again" on the iMac line|The page shows "Success: You have added iMac to your shopping cart!" and the cart contains iMac with quantity 1 and Total $170.00. *(Needs verification: what happens when the product is already in the cart or no longer available.)*|
 
 ## Story 3: Request a return for a product I bought
 
@@ -64,7 +64,7 @@ Acceptance Criteria
 
 |**ID**|**Given**|**When**|**Then**|
 |`AC-01`|A signed-out visitor|The visitor opens the return form (`index.php?route=account/returns.add`)|The "Returns" form shows "Please complete the form below to request an RMA number." with Order ID, Order Date, First Name, Last Name, E-Mail, Product Name, Product Code, Quantity, Reason for Return, Product is opened and details fields. *(Needs verification: how a guest is meant to reach it; the footer "Returns" link opens the login page.)*|
-|`AC-02`|The visitor is on the empty return form|The visitor clicks "Submit"|The form shows "Order ID required!", "First Name must be between 1 and 32 characters!", "Last Name must be between 1 and 32 characters!", "E-Mail Address does not appear to be valid!", "Product Name must be greater than 3 and less than 255 characters!" and "Product Model must be greater than 3 and less than 64 characters!".|
+|`AC-02`|The visitor is on the empty return form|The visitor clicks "Submit"|The form shows "Order ID required!", "First Name must be between 1 and 32 characters!", "Last Name must be between 1 and 32 characters!", "E-Mail Address does not appear to be valid!", "Product Name must be greater than 3 and less than 255 characters!", "Product Model must be greater than 3 and less than 64 characters!" and "You must select a return product reason!".|
 |`AC-03`|The visitor has filled every required field|The visitor types "not-an-email" in E-Mail and clicks "Submit"|The form is not sent and shows "E-Mail Address does not appear to be valid!" under E-Mail.|
 |`AC-04`|The visitor has filled every field with made-up data and Order ID "999999999", which no order has|The visitor clicks "Submit"|The thank-you message from Story 3 `AC-03` is shown. *(Needs verification: should the store check that the order exists and matches the e-mail? Today it accepts any Order ID.)*|
 
