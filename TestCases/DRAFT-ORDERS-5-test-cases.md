@@ -70,7 +70,7 @@ Observed on the live store on 2026-12-18; evidence in `TestRuns/DRAFT-ORDERS/202
 
 The returns list page opens and the customer is still signed in; "Warning: Invalid token session. Please login again!" is not shown.
 
-*Fails on 2026-12-18: the "Account Login" page opens with "Warning: Invalid token session. Please login again!" and the account menu then offers "Login" and "Register". Not filed yet: listed under "Findings to raise separately" in `Backlog/DRAFT-ORDERS-backlog.md`; to be reported with `create-bug-report` after checking PRAC-111 / PRAC-112 for a duplicate. Name the bug key here once filed.*
+*Fails on 2026-12-18: the "Account Login" page opens with "Warning: Invalid token session. Please login again!" and the account menu then offers "Login" and "Register". Same defect as PRAC-111: drafted as a comment on PRAC-111 (`BugReports/DRAFT-ORDERS/PRAC-111-comment-footer-returns-link.md`), not a new bug.*
 
 ### TC-02 — Offer a link to the returns list on My Account
 
@@ -89,7 +89,7 @@ The returns list page opens and the customer is still signed in; "Warning: Inval
 
 The page offers a link to the customer's returns (the wording is Open question 1).
 
-*Fails on 2026-12-18: "My Orders" offers only "View your order history" and "Your Transactions", and the sidebar has no Returns link (`run-returns-link/X-01/03a-account-sidebar.png`). Not filed yet: listed under "Findings to raise separately" in `Backlog/DRAFT-ORDERS-backlog.md`; to be reported with `create-bug-report`. Name the bug key here once filed.*
+*Fails on 2026-12-18: "My Orders" offers only "View your order history" and "Your Transactions", and the sidebar has no Returns link (`run-returns-link/X-01/03a-account-sidebar.png`). Draft bug `BugReports/DRAFT-ORDERS/BUG-02`; replace it with the Jira key once filed.*
 
 ### TC-03 — List a submitted return with its ID, status, date and order ID
 

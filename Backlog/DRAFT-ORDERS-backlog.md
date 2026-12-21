@@ -83,6 +83,8 @@ Acceptance Criteria
 
 ## Findings to raise separately (not filed)
 
+2026-12-21: the first is drafted as a comment on PRAC-111 (same defect), the second as draft bug `BugReports/DRAFT-ORDERS/BUG-02`.
+
 - **Footer "Returns" signs the customer out.** It leads to the login page with "Warning: Invalid token
   session. Please login again!" (evidence `run-returns-link/X-01/03-returns-empty.png`, `03b-...`). It looks
   like PRAC-111/PRAC-112 (links without `customer_token`). Check whether it is a duplicate before filing.

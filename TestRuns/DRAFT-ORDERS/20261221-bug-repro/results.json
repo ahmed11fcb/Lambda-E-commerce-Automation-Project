@@ -1,0 +1,176 @@
+{
+  "story": "DRAFT-ORDERS",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-21T12:55:22.197694+02:00",
+  "finished": "2026-12-21T12:57:14.4880976+02:00",
+  "cases": [
+    {
+      "id": "BUG-01",
+      "title": "Footer Returns link signs a signed-in customer out",
+      "verdict": "Failed",
+      "durationSeconds": 34.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the register page and create the account qa.returns.1797850521.a@example.com",
+          "status": "done",
+          "screenshot": "BUG-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click Continue to open My Account",
+          "status": "done",
+          "screenshot": "BUG-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Scroll to the footer and click Returns in the Customer Service column",
+          "status": "done",
+          "screenshot": "BUG-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/returns",
+          "expected": "1. The returns list opens (address contains route=account/returns)",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Invalid token session",
+          "expected": "2. No \u0022Warning: Invalid token session. Please login again!\u0022 is shown",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Account Login Warning: Invalid token session. Ple\u2026",
+          "passed": false
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "(context) The page that opened is the login page",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-01/final.png",
+      "video": "BUG-01/recording.avi",
+      "consoleLog": "BUG-01/console.log",
+      "networkLog": "BUG-01/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-01b",
+      "title": "Footer Returns link: the session has ended afterwards",
+      "verdict": "Failed",
+      "durationSeconds": 43.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the register page and create the account qa.returns.1797850521.c@example.com",
+          "status": "done",
+          "screenshot": "BUG-01b/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click Continue to open My Account",
+          "status": "done",
+          "screenshot": "BUG-01b/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Scroll to the footer and click Returns in the Customer Service column",
+          "status": "done",
+          "screenshot": "BUG-01b/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Press the browser Back button to return to the My Account page (its address still carries customer_token), then reload it",
+          "status": "done",
+          "screenshot": "BUG-01b/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/account",
+          "expected": "1. My Account opens again; the customer is still signed in",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": false
+        },
+        {
+          "check": "urlContains",
+          "value": "route=account/login",
+          "expected": "(context) The page that opened is the login page",
+          "actual": "https://ecommerce-playground.lambdatest.io/?route=account/login\u0026language=en-gb",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-01b/final.png",
+      "video": "BUG-01b/recording.avi",
+      "consoleLog": "BUG-01b/console.log",
+      "networkLog": "BUG-01b/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-02",
+      "title": "My Account has no link to the returns list",
+      "verdict": "Failed",
+      "durationSeconds": 34.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the register page and create the account qa.returns.1797850521.b@example.com",
+          "status": "done",
+          "screenshot": "BUG-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click Continue to open My Account",
+          "status": "done",
+          "screenshot": "BUG-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Scroll through the My Orders section and the sidebar",
+          "status": "done",
+          "screenshot": "BUG-02/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "countAtLeast",
+          "target": "css=a[href*=\u0027route=account/returns\u0027][href*=\u0027customer_token\u0027]",
+          "value": "1",
+          "expected": "1. My Account offers a link to the returns list that keeps the session",
+          "actual": "0",
+          "passed": false
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=a[href*=\u0027route=account/order\u0027][href*=\u0027customer_token\u0027]",
+          "value": "1",
+          "expected": "(context) My Account does offer a session-keeping Order History link",
+          "actual": "2",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=a[href*=\u0027route=account/transaction\u0027][href*=\u0027customer_token\u0027]",
+          "value": "1",
+          "expected": "(context) My Account offers \u0022Your Transactions\u0022",
+          "actual": "2",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-02/final.png",
+      "video": "BUG-02/recording.avi",
+      "consoleLog": "BUG-02/console.log",
+      "networkLog": "BUG-02/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}
