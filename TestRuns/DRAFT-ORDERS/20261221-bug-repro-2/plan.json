@@ -1,0 +1,605 @@
+{
+ "story": "DRAFT-ORDERS",
+ "source": "TestRuns/DRAFT-ORDERS/20261221-run (ORDERS-4 TC-09/TC-10, ORDERS-1 TC-06)",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "BUG-03",
+   "title": "2-character Product Name accepted",
+   "steps": [
+    {
+     "text": "Open the return form signed out and fill it with Product Name \"TV\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "TV"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "filled"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "value": "Product Name must be greater than 3 and less than 255 characters!",
+     "expected": "The form stays open and shows the Product Name message"
+    },
+    {
+     "check": "textNotContains",
+     "value": "Thank you for submitting your return request",
+     "expected": "No thank-you page"
+    }
+   ]
+  },
+  {
+   "id": "BUG-03b",
+   "title": "2-character Product Code accepted",
+   "steps": [
+    {
+     "text": "Open the return form signed out and fill it with Product Code \"P1\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "P1"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "filled"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "value": "Product Model must be greater than 3 and less than 64 characters!",
+     "expected": "The form stays open and shows the Product Code message"
+    },
+    {
+     "check": "textNotContains",
+     "value": "Thank you for submitting your return request",
+     "expected": "No thank-you page"
+    }
+   ]
+  },
+  {
+   "id": "BUG-03c",
+   "title": "1-character Product Name and Code (context)",
+   "steps": [
+    {
+     "text": "Open the return form signed out and fill it with Product Name \"X\" and Product Code \"Y\"",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "X"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Y"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "filled"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "value": "Product Name must be greater than 3 and less than 255 characters!",
+     "expected": "(context) 1 character refused for Product Name"
+    },
+    {
+     "check": "textContains",
+     "value": "Product Model must be greater than 3 and less than 64 characters!",
+     "expected": "(context) 1 character refused for Product Code"
+    }
+   ]
+  },
+  {
+   "id": "BUG-03d",
+   "title": "Empty Product Name and Code (context)",
+   "steps": [
+    {
+     "text": "Open the return form signed out and leave Product Name and Product Code empty",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": ""
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": ""
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "filled"
+      }
+     ]
+    },
+    {
+     "text": "Click \"Submit\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "textContains",
+     "value": "Product Name must be greater than 3 and less than 255 characters!",
+     "expected": "(context) empty Product Name refused"
+    },
+    {
+     "check": "textContains",
+     "value": "Product Model must be greater than 3 and less than 64 characters!",
+     "expected": "(context) empty Product Code refused"
+    }
+   ]
+  },
+  {
+   "id": "BUG-04",
+   "title": "Header My Orders signs a signed-in customer out",
+   "steps": [
+    {
+     "text": "Register qa.orders.1797853509.hdr@example.com and click Continue to open My Account",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797853509.hdr@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Qa-Orders-2026!"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "my-account-signed-in"
+      }
+     ]
+    },
+    {
+     "text": "Open the store home page",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=common/home"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      }
+     ]
+    },
+    {
+     "text": "Open the \"My account\" menu in the header",
+     "actions": [
+      {
+       "action": "hover",
+       "target": {
+        "css": "div.pg-nav-account > a.pg-nav-link"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "screenshot",
+       "value": "header-menu"
+      }
+     ]
+    },
+    {
+     "text": "Click \"My Orders\"",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "text": "My Orders",
+        "tag": "a"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "screenshot",
+       "value": "after-my-orders"
+      }
+     ]
+    },
+    {
+     "text": "Press Back",
+     "actions": [
+      {
+       "action": "back"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "refresh"
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "screenshot",
+       "value": "after-back-reload"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "value": "route=account/order",
+     "expected": "The Orders page opens"
+    },
+    {
+     "check": "textNotContains",
+     "value": "Invalid token session",
+     "expected": "Customer stays signed in"
+    }
+   ]
+  }
+ ]
+}

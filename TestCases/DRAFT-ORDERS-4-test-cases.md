@@ -267,7 +267,7 @@ The form stays open and shows "First Name must be between 1 and 32 characters!" 
 
 The form stays open and shows "Product Name must be greater than 3 and less than 255 characters!" under Product Name.
 
-*Not run. Whether exactly 3 characters is allowed is Open question 3.*
+*Whether exactly 3 characters is allowed is Open question 3.* *2026-12-21 run: failed, "TV" was accepted (draft `BugReports/DRAFT-ORDERS/BUG-03`).*
 
 ### TC-10 — Refuse a 2-character product code
 
@@ -287,7 +287,7 @@ The form stays open and shows "Product Name must be greater than 3 and less than
 
 The form stays open and shows "Product Model must be greater than 3 and less than 64 characters!" under Product Code.
 
-*Not run. Whether exactly 3 characters is allowed is Open question 3.*
+*Whether exactly 3 characters is allowed is Open question 3.* *2026-12-21 run: failed, "P1" was accepted (draft `BugReports/DRAFT-ORDERS/BUG-03`).*
 
 ### TC-11 — Send a return request with Quantity left empty
 

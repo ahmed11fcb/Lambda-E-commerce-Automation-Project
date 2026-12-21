@@ -1,0 +1,238 @@
+{
+  "story": "DRAFT-ORDERS",
+  "source": "TestRuns/DRAFT-ORDERS/20261221-run (ORDERS-4 TC-09/TC-10, ORDERS-1 TC-06)",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-21T13:45:12.3749802+02:00",
+  "finished": "2026-12-21T13:47:18.3926523+02:00",
+  "cases": [
+    {
+      "id": "BUG-03",
+      "title": "2-character Product Name accepted",
+      "verdict": "Failed",
+      "durationSeconds": 21.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the return form signed out and fill it with Product Name \u0022TV\u0022",
+          "status": "done",
+          "screenshot": "BUG-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "BUG-03/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "The form stays open and shows the Product Name message",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Thank you for submitting your return request",
+          "expected": "No thank-you page",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-03/final.png",
+      "video": "BUG-03/recording.avi",
+      "consoleLog": "BUG-03/console.log",
+      "networkLog": "BUG-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-03b",
+      "title": "2-character Product Code accepted",
+      "verdict": "Failed",
+      "durationSeconds": 21.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the return form signed out and fill it with Product Code \u0022P1\u0022",
+          "status": "done",
+          "screenshot": "BUG-03b/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "BUG-03b/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "The form stays open and shows the Product Code message",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Thank you for submitting your return request",
+          "expected": "No thank-you page",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-03b/final.png",
+      "video": "BUG-03b/recording.avi",
+      "consoleLog": "BUG-03b/console.log",
+      "networkLog": "BUG-03b/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-03c",
+      "title": "1-character Product Name and Code (context)",
+      "verdict": "Failed",
+      "durationSeconds": 20.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the return form signed out and fill it with Product Name \u0022X\u0022 and Product Code \u0022Y\u0022",
+          "status": "done",
+          "screenshot": "BUG-03c/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "BUG-03c/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "(context) 1 character refused for Product Name",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        },
+        {
+          "check": "textContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "(context) 1 character refused for Product Code",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Returns Returns Thank you for submitting your ret\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-03c/final.png",
+      "video": "BUG-03c/recording.avi",
+      "consoleLog": "BUG-03c/console.log",
+      "networkLog": "BUG-03c/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-03d",
+      "title": "Empty Product Name and Code (context)",
+      "verdict": "Passed",
+      "durationSeconds": 19.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the return form signed out and leave Product Name and Product Code empty",
+          "status": "done",
+          "screenshot": "BUG-03d/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Submit\u0022",
+          "status": "done",
+          "screenshot": "BUG-03d/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Product Name must be greater than 3 and less than 255 characters!",
+          "expected": "(context) empty Product Name refused",
+          "actual": "\u2026E-Mail Product Information Product Name Product Name must be greater than 3 and less than 255 characters! Product Code Product Model must be grea\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "value": "Product Model must be greater than 3 and less than 64 characters!",
+          "expected": "(context) empty Product Code refused",
+          "actual": "\u2026 less than 255 characters! Product Code Product Model must be greater than 3 and less than 64 characters! Quantity Reason for Return Dead On Arri\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-03d/final.png",
+      "video": "BUG-03d/recording.avi",
+      "consoleLog": "BUG-03d/console.log",
+      "networkLog": "BUG-03d/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-04",
+      "title": "Header My Orders signs a signed-in customer out",
+      "verdict": "Failed",
+      "durationSeconds": 43.9,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register qa.orders.1797853509.hdr@example.com and click Continue to open My Account",
+          "status": "done",
+          "screenshot": "BUG-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the store home page",
+          "status": "done",
+          "screenshot": "BUG-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the \u0022My account\u0022 menu in the header",
+          "status": "done",
+          "screenshot": "BUG-04/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Click \u0022My Orders\u0022",
+          "status": "done",
+          "screenshot": "BUG-04/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Press Back",
+          "status": "done",
+          "screenshot": "BUG-04/step-05.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "urlContains",
+          "value": "route=account/order",
+          "expected": "The Orders page opens",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=common/home",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "value": "Invalid token session",
+          "expected": "Customer stays signed in",
+          "actual": "This is a dummy website for Web Automation Testing All Categories Search 0 Shop by Category Home Special HOT Blog Mega Menu AddOns FEATURED My account Upto 60% Off on Smartbuy Mobile Accessories, Small Appliances, Automotive Accessories \u0026 more SAVE60 Free Shipping Orders over $100 30 Days Return Mon\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-04/final.png",
+      "video": "BUG-04/recording.avi",
+      "consoleLog": "BUG-04/console.log",
+      "networkLog": "BUG-04/network.log",
+      "consoleEntries": 12,
+      "networkFailures": 12
+    }
+  ]
+}

@@ -169,7 +169,7 @@ The "Account Login" page opens with the "Returning Customer" form; no order list
 
 The "Orders" page opens and lists the customer's order; the customer is still signed in.
 
-*Not run. Expected to fail: the header account links drop `customer_token` and sign the customer out (PRAC-111). If it fails, check whether PRAC-111 already covers "My Orders" before filing.*
+*Not run. Expected to fail: the header account links drop `customer_token` and sign the customer out (PRAC-111). If it fails, check whether PRAC-111 already covers "My Orders" before filing.* *2026-12-21 run: failed as expected; added to the PRAC-111 draft comment (`BugReports/DRAFT-ORDERS/PRAC-111-comment-footer-returns-link.md`).*
 
 ### TC-07 — Show the page summary for exactly one order
 

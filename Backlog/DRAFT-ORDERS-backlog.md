@@ -83,7 +83,7 @@ Acceptance Criteria
 
 ## Findings to raise separately (not filed)
 
-2026-12-21: the first is drafted as a comment on PRAC-111 (same defect), the second as draft bug `BugReports/DRAFT-ORDERS/BUG-02`.
+2026-12-21: the first is drafted as a comment on PRAC-111 (same defect), the second as draft bug `BugReports/DRAFT-ORDERS/BUG-02`. The 2026-12-21 test run added two more: the return form accepts a 1–2 character Product Name and Product Code (draft `BUG-03`), and the header "My Orders" link signs the customer out (added to the PRAC-111 comment).
 
 - **Footer "Returns" signs the customer out.** It leads to the login page with "Warning: Invalid token
   session. Please login again!" (evidence `run-returns-link/X-01/03-returns-empty.png`, `03b-...`). It looks
