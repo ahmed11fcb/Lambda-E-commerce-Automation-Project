@@ -10,6 +10,7 @@ manual test cases, then SpecFlow scenarios, then runs with evidence, bug reports
 |---|---|
 | `SpecFlowSeleniumTests/` | The automated suite: SpecFlow 3.9.74 + NUnit 4.3.2 + Selenium 4.49, net10.0 |
 | `TestCaseRunner/` | Console tool that executes the manual cases in a real browser (`run`, `inspect`) |
+| `Backlog/DRAFT-<AREA>-backlog.md` | Draft Epics and Stories from exploration, kept here until they are created in Jira |
 | `TestCases/<KEY>-test-cases.md` | Reviewed manual test cases per story: the source for feature files |
 | `TestRuns/<KEY>/<stamp>/` | Evidence from manual-case runs (plan.json, screenshots, recordings, report.md) |
 | `BugReports/<KEY>/BUG-NN-*.md` | Bug reports; `BugReports/README.md` maps them to Jira keys |
