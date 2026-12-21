@@ -66,7 +66,8 @@ Steps:
 Expected: the customer's order history opens and they stay signed in (draft story "View my order history" `TC-06`).
 
 Actual: the "Account Login" page with "Warning: Invalid token session. Please login again!", the same warning as the
-"Returns" link. Not verified for this link: whether the session has ended (the run did not reopen My Account afterwards). My Account's own "View your order history" link (which carries `customer_token`) is a
+"Returns" link. The menu link's address is `index.php?route=account/order`, with no `customer_token` (read from the live
+menu on 2026-12-21). Not verified for this link: whether the session has ended (the run did not reopen My Account afterwards). My Account's own "View your order history" link (which carries `customer_token`) is a
 workaround for this one.
 
 Attachments: `BUG-04-my-account-signed-in.png`, `BUG-04-header-my-orders-menu.png`,

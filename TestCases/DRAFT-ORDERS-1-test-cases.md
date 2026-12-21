@@ -8,7 +8,7 @@
 | Feature | Order History |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
 | Cases | 10 (8 from acceptance criteria, 2 inferred) |
-| Automated in | not yet |
+| Automated in | Features/orders.feature (`@DRAFT-ORDERS-1`) |
 
 > As a registered customer, I want to see a list of the orders I have placed, So that I can check what I bought, what it cost and where each order stands.
 
@@ -273,3 +273,9 @@ Manual-only: none. TC-01, TC-02 and TC-07 to TC-09 place real cash-on-delivery o
 1. **Where should a customer land after logging in from Order History?** `AC-04` only says the login page opens. Should the customer then see the order history, or My Account? TC-10 needs the answer.
 2. **In what order are orders listed?** Newest first is usual but was not observed (each account had one order). TC-09 only checks that both rows are there.
 3. **How many orders make a page?** Paging was not observed. Once agreed, add cases for the first page, the last page and exactly one full page.
+
+## Revision 2026-12-21
+
+- Automated in `SpecFlowSeleniumTests/Features/orders.feature` (tags `@DRAFT-ORDERS-1 @TC-xx`); TC-10 is parked with `Assert.Ignore` on Open question 1.
+- Observed while preparing the automation (not a change to any expected result): with two orders the list showed the newer order first (#45936 above #45935). Open question 2 is still open, so TC-09 does not check the order of the rows.
+- The header "My Orders" link's address is `index.php?route=account/order`, with no `customer_token` (read from the live menu).

@@ -8,7 +8,7 @@
 | Feature | Product Returns |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
 | Cases | 17 (5 from acceptance criteria, 12 inferred) |
-| Automated in | not yet |
+| Automated in | Features/returns.feature (`@DRAFT-ORDERS-4`) |
 
 > As a guest who bought without an account, I want to fill in a return form with my order and product details, So that I can return a product even though I have no account.
 
@@ -466,3 +466,7 @@ Manual-only: none. TC-01 places a real guest order; TC-01, TC-05 and TC-07 send 
 4. **Should an empty Quantity be refused?** Quantity has no required marker and showed no message when empty (TC-11).
 5. **How does a guest learn their Order ID?** A return needs it, but it is not known whether the guest's order confirmation page or e-mail shows it. TC-01 needs the answer.
 6. **Should a name made only of spaces be refused?** TC-17 needs the answer.
+
+## Revision 2026-12-21
+
+- Automated in `SpecFlowSeleniumTests/Features/returns.feature` (tags `@DRAFT-ORDERS-4 @TC-xx`); TC-01, TC-06, TC-11, TC-12 and TC-17 are parked with `Assert.Ignore` on Open questions 5, 2, 4, 1 and 6. TC-09 and TC-10 are expected to fail (draft `BugReports/DRAFT-ORDERS/BUG-03`).

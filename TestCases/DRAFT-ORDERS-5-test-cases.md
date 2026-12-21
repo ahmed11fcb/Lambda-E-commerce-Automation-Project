@@ -8,7 +8,7 @@
 | Feature | Product Returns |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
 | Cases | 7 (3 from acceptance criteria, 4 inferred) |
-| Automated in | not yet |
+| Automated in | Features/returns.feature (`@DRAFT-ORDERS-5`) |
 
 > As a registered customer, I want to see the return requests I have made and their status, So that I know whether a return was accepted without contacting the store.
 
@@ -207,3 +207,9 @@ Manual-only: none. TC-03 and TC-07 send a real return request to the demo store.
 2. **What status should a new return have?** Not observed (TC-03).
 3. **What should the empty returns list say?** Not observed (TC-06).
 4. **What should a return's details page show?** Not observed (TC-07); the story names only the list.
+
+## Revision 2026-12-21
+
+- **The returns list can be reached by its address.** The Test data note asked to try `index.php?route=account/returns&customer_token=<token>` before marking cases blocked. It works: the list opens and the customer stays signed in. TC-03, TC-05, TC-06 and TC-07 are therefore runnable this way (a customer still has no link to it: TC-01 and TC-02 stay as they are). Their steps "user is on the returns list" / "Open the returns list" are done by that address.
+- Observed (the open questions stay open): a new return's status is "Awaiting Products" (Open question 2); the empty list reads "You have not made any previous returns!" (Open question 3); the return details show Return ID, Date Added, Order ID, Order Date, Product / Model / Quantity, Reason for Return, Opened, Action and Comment (Open question 4); another customer's return opened with one's own token shows "The page you requested cannot be found!".
+- Automated in `SpecFlowSeleniumTests/Features/returns.feature` (tags `@DRAFT-ORDERS-5 @TC-xx`). TC-01 and TC-02 are expected to fail (PRAC-111 draft comment; draft BUG-02).

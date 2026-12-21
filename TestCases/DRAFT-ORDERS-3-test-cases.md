@@ -8,7 +8,7 @@
 | Feature | Product Returns |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
 | Cases | 13 (9 from acceptance criteria, 4 inferred) |
-| Automated in | not yet |
+| Automated in | Features/returns.feature (`@DRAFT-ORDERS-3`) |
 
 > As a registered customer, I want to start a return from the order I bought the product in, So that I can send back a faulty or wrong item without retyping my order details.
 
@@ -352,3 +352,8 @@ Manual-only: none. Every case places a real cash-on-delivery order and, when it 
 3. **Are details required for "Faulty, please supply details" and "Other, please supply details"?** The reason labels ask for details, but "Faulty or other details" has no required marker. TC-11 needs the answer.
 4. **What quantities may a customer return?** The Quantity field accepts any value. Can a customer return more items than they ordered (TC-12), or "0" (TC-13)?
 5. **Can a signed-in customer change the prefilled Order ID or E-Mail?** Both fields stay editable, so a customer could point the return at another order. Is there also a rule on returning the same item twice, or a time limit after the order (the home page advertises "30 Days Return")?
+
+## Revision 2026-12-21
+
+- Automated in `SpecFlowSeleniumTests/Features/returns.feature` (tags `@DRAFT-ORDERS-3 @TC-xx`); TC-04, TC-11, TC-12 and TC-13 are parked with `Assert.Ignore` on Open questions 1, 3 and 4.
+- Observed for Open question 1 (still open): "Return Item" also prefills Product Name "iMac", Product Code "Product 14" and Quantity "1".

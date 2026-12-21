@@ -276,6 +276,9 @@ public class WishlistSteps
   journeys that place an order use iMac.
 - **Account routes.** Opening `index.php?route=account/account` directly (without `customer_token`)
   logs the shopper out, like the header links (PRAC-111). Opening `route=common/home` directly is safe.
+  An account route opened *with* the session's `customer_token` keeps the shopper signed in. The returns
+  list (`account/returns&customer_token=...`) can only be reached this way: no link with the token
+  leads to it (verified 2026-12-21; `Pages/returnsPage.cs`).
 - **Login form.** The login and forgotten-password e-mail inputs are plain text fields, not
   `type=email`, so the browser does not validate them.
 - **Checkout (verified 2026-12-16).** One page with Guest/Register radios, address sections that each

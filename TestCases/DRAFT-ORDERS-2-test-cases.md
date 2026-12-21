@@ -8,7 +8,7 @@
 | Feature | Order Details |
 | Application under test | https://ecommerce-playground.lambdatest.io/ |
 | Cases | 11 (7 from acceptance criteria, 4 inferred) |
-| Automated in | not yet |
+| Automated in | Features/orders.feature (`@DRAFT-ORDERS-2`) |
 
 > As a registered customer, I want to open one of my orders and see everything about it, So that I can check the address, methods and charges, and quickly buy the same items again.
 
@@ -302,3 +302,8 @@ Manual-only: none. Every case except TC-07's second account places a real cash-o
 2. **What should "Buy Again" do when the product is already in the cart or can no longer be bought?** With an empty cart it adds the product and shows "Success: You have added iMac to your shopping cart!" (TC-03). Whether a second click raises the quantity to 2 (TC-10) and what happens for a product that can't be bought are not agreed.
 3. **What should a customer see when opening someone else's order?** TC-07 only checks that the other order's details stay hidden; the message (for example "Order not found" or a redirect to the order list) is not agreed.
 4. **Can `AC-03`'s "each status change" be tested?** A new order has one status row; later changes are made in the store admin, which testers don't have. TC-06 checks only the new order's row. Either limit `AC-03` to a new order or give testers a way to change an order's status.
+
+## Revision 2026-12-21
+
+- Automated in `SpecFlowSeleniumTests/Features/orders.feature` (tags `@DRAFT-ORDERS-2 @TC-xx`); TC-10 is parked with `Assert.Ignore` on Open question 2.
+- TC-07 observed: another customer's order, opened with the signed-in customer's own `customer_token`, shows "The page you requested cannot be found!" and none of the order's details. The exact message is still Open question 3; the scenario checks only that the details stay hidden.

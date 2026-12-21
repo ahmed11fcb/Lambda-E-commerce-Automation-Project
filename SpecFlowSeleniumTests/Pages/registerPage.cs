@@ -171,6 +171,16 @@ public class RegisterPage : BasePage
         return _javaScriptAlertOpened;
     }
 
+    // From the account success page: "Continue" to My Account, whose address carries the customer_token
+    // (verified 2026-12-21, DRAFT-ORDERS runs).
+    public void ContinueToMyAccount()
+    {
+        var continueButton = wait.Until(d => d.FindElement(SuccessContinueButton));
+        ScrollIntoViewInstantly(continueButton);
+        continueButton.Click();
+        wait.Until(d => d.Url.Contains("route=account/account") && d.Url.Contains("customer_token"));
+    }
+
     // From the account success page: "Continue" to My Account, then "Edit your account information".
     public void OpenEditAccountFromSuccessPage()
     {
