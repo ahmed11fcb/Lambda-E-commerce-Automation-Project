@@ -1,0 +1,135 @@
+{
+  "story": "DRAFT-ORDERS",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-18T18:31:53.0455435+02:00",
+  "finished": "2026-12-18T18:34:05.1154903+02:00",
+  "cases": [
+    {
+      "id": "X-02",
+      "title": "Order details: totals, history, Buy Again",
+      "verdict": "Passed",
+      "durationSeconds": 95.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Register qa.orders.1797611512@example.com",
+          "status": "done",
+          "screenshot": "X-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Continue to My Account",
+          "status": "done",
+          "screenshot": "X-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Add iMac to the cart",
+          "status": "done",
+          "screenshot": "X-02/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Checkout: save a new shipping address",
+          "status": "done",
+          "screenshot": "X-02/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Choose flat rate shipping",
+          "status": "done",
+          "screenshot": "X-02/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Choose cash on delivery",
+          "status": "done",
+          "screenshot": "X-02/step-06.png"
+        },
+        {
+          "number": 7,
+          "text": "Confirm the order",
+          "status": "done",
+          "screenshot": "X-02/step-07.png"
+        },
+        {
+          "number": 8,
+          "text": "Open My Account from the confirmation, then order history",
+          "status": "done",
+          "screenshot": "X-02/step-08.png"
+        },
+        {
+          "number": 9,
+          "text": "Open the order details",
+          "status": "done",
+          "screenshot": "X-02/step-09.png"
+        },
+        {
+          "number": 10,
+          "text": "Scroll order details to totals and history",
+          "status": "done",
+          "screenshot": "X-02/step-10.png"
+        },
+        {
+          "number": 11,
+          "text": "Click Buy Again",
+          "status": "done",
+          "screenshot": "X-02/step-11.png"
+        },
+        {
+          "number": 12,
+          "text": "Open the cart",
+          "status": "done",
+          "screenshot": "X-02/step-12.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "X-02/final.png",
+      "video": "X-02/recording.avi",
+      "consoleLog": "X-02/console.log",
+      "networkLog": "X-02/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "X-03",
+      "title": "Guest return form validation",
+      "verdict": "Passed",
+      "durationSeconds": 36.8,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the return form as a guest",
+          "status": "done",
+          "screenshot": "X-03/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Clear quantity, submit empty",
+          "status": "done",
+          "screenshot": "X-03/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Fill made-up data with an order id that does not exist and an invalid email",
+          "status": "done",
+          "screenshot": "X-03/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Fix the email, keep the unknown order id, submit",
+          "status": "done",
+          "screenshot": "X-03/step-04.png"
+        }
+      ],
+      "checks": [],
+      "finalScreenshot": "X-03/final.png",
+      "video": "X-03/recording.avi",
+      "consoleLog": "X-03/console.log",
+      "networkLog": "X-03/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

@@ -1,0 +1,596 @@
+{
+ "story": "DRAFT-ORDERS",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "X-02",
+   "title": "Order details: totals, history, Buy Again",
+   "steps": [
+    {
+     "text": "Register qa.orders.1797611512@example.com",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797611512@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Passw0rd!23"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Continue to My Account",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "01-my-account"
+      }
+     ]
+    },
+    {
+     "text": "Add iMac to the cart",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Checkout: save a new shipping address",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      }
+     ]
+    },
+    {
+     "text": "Choose flat rate shipping",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Choose cash on delivery",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "screenshot",
+       "value": "04-checkout-ready"
+      }
+     ]
+    },
+    {
+     "text": "Confirm the order",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "screenshot",
+       "value": "05-order-placed"
+      }
+     ]
+    },
+    {
+     "text": "Open My Account from the confirmation, then order history",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "screenshot",
+       "value": "06-order-history-one"
+      }
+     ]
+    },
+    {
+     "text": "Open the order details",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "screenshot",
+       "value": "07-order-info"
+      }
+     ]
+    },
+    {
+     "text": "Scroll order details to totals and history",
+     "actions": [
+      {
+       "action": "scroll",
+       "target": {
+        "text": "Buy Again",
+        "contains": true
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "screenshot",
+       "value": "12-order-info-products"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "a[href*='route=account/logout']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      },
+      {
+       "action": "screenshot",
+       "value": "13-order-info-bottom"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "footer, #footer, .footer"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "800"
+      },
+      {
+       "action": "screenshot",
+       "value": "14-order-info-end"
+      }
+     ]
+    },
+    {
+     "text": "Click Buy Again",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "text": "Buy Again",
+        "contains": true
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3500"
+      },
+      {
+       "action": "screenshot",
+       "value": "15-after-buy-again"
+      }
+     ]
+    },
+    {
+     "text": "Open the cart",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/cart"
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "screenshot",
+       "value": "16-cart-after-buy-again"
+      }
+     ]
+    }
+   ],
+   "checks": []
+  },
+  {
+   "id": "X-03",
+   "title": "Guest return form validation",
+   "steps": [
+    {
+     "text": "Open the return form as a guest",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/returns.add"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-order-id"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Clear quantity, submit empty",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": ""
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#input-order-id"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "20-guest-empty-top"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#input-product"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "21-guest-empty-mid"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#input-comment"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "22-guest-empty-bottom"
+      }
+     ]
+    },
+    {
+     "text": "Fill made-up data with an order id that does not exist and an invalid email",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-order-id"
+       },
+       "value": "999999999"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Guest"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "not-an-email"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-product"
+       },
+       "value": "iMac"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-model"
+       },
+       "value": "Product 14"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-quantity"
+       },
+       "value": "1"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "#input-email"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "23-guest-bad-email"
+      }
+     ]
+    },
+    {
+     "text": "Fix the email, keep the unknown order id, submit",
+     "actions": [
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.guest.return@example.com"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "screenshot",
+       "value": "24-guest-unknown-order"
+      }
+     ]
+    }
+   ],
+   "checks": []
+  }
+ ]
+}

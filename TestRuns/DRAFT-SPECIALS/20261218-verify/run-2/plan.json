@@ -1,0 +1,43 @@
+{
+  "story": "DRAFT-SPECIALS",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": false,
+  "logs": false,
+  "cases": [
+    {
+      "id": "V-04", "title": "Deal tile Add to Cart (iPod Touch)",
+      "steps": [
+        { "text": "Scroll to deals", "actions": [ { "action": "scroll", "target": { "text": "Deals of the Day", "contains": true } }, { "action": "wait", "value": "1500" }, { "action": "scroll", "target": { "text": "iPod Touch", "tag": "a" } }, { "action": "wait", "value": "1000" } ] },
+        { "text": "Click Add to Cart on the third deal tile", "actions": [ { "action": "click", "target": { "text": "Add to Cart", "contains": true, "index": 2 } }, { "action": "wait", "value": "800" }, { "action": "screenshot", "value": "toast.png" }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Open cart", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "waitFor", "target": { "css": "#content" } }, { "action": "screenshot", "value": "cart.png" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "iPod Touch", "expected": "(context) iPod Touch in cart" }
+      ]
+    },
+    {
+      "id": "V-05", "title": "Countdown across reload",
+      "steps": [
+        { "text": "Read countdown", "actions": [ { "action": "scroll", "target": { "text": "Deals of the Day", "contains": true } }, { "action": "wait", "value": "1500" }, { "action": "screenshot", "value": "before.png" } ] },
+        { "text": "Reload and read again", "actions": [ { "action": "refresh" }, { "action": "wait", "value": "2000" }, { "action": "scroll", "target": { "text": "Deals of the Day", "contains": true } }, { "action": "wait", "value": "1500" }, { "action": "screenshot", "value": "after.png" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "value": "Deals of the Day", "expected": "(context)" }
+      ]
+    },
+    {
+      "id": "V-06", "title": "Coupon: Enter key and markup",
+      "steps": [
+        { "text": "Add iMac and open cart coupon", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "waitFor", "target": { "css": "#content h1" } }, { "action": "click", "target": { "text": "Add to Cart", "tag": "button" } }, { "action": "wait", "value": "2500" }, { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "waitFor", "target": { "css": "#content" } }, { "action": "scroll", "target": { "text": "Use Coupon Code", "contains": true } }, { "action": "click", "target": { "text": "Use Coupon Code", "contains": true } }, { "action": "wait", "value": "1500" } ] },
+        { "text": "Type code and press Enter", "actions": [ { "action": "type", "target": { "css": "input[name=\"coupon\"]" }, "value": "QA-NOCODE-2026" }, { "action": "press", "target": { "css": "input[name=\"coupon\"]" }, "value": "Enter" }, { "action": "wait", "value": "900" }, { "action": "screenshot", "value": "enter.png" }, { "action": "wait", "value": "3500" } ] },
+        { "text": "Markup code", "actions": [ { "action": "type", "target": { "css": "input[name=\"coupon\"]" }, "value": "<b>QA</b><script>alert(1)</script>" }, { "action": "click", "target": { "text": "Apply Coupon", "contains": true } }, { "action": "wait", "value": "900" }, { "action": "screenshot", "value": "markup.png" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "$170.00", "expected": "(context) total unchanged" },
+        { "check": "urlContains", "value": "checkout/cart", "expected": "(context) still on cart" }
+      ]
+    }
+  ]
+}

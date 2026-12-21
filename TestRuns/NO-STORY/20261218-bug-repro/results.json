@@ -1,0 +1,232 @@
+{
+  "story": "NO-STORY",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-18T15:32:41.125221+02:00",
+  "finished": "2026-12-18T15:34:18.6760565+02:00",
+  "cases": [
+    {
+      "id": "BUG-01",
+      "title": "Header: Blog link opens an empty About Us page",
+      "verdict": "Passed",
+      "durationSeconds": 21.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open the home page",
+          "status": "done",
+          "screenshot": "BUG-01/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click \u0022Blog\u0022 in the header navigation",
+          "status": "done",
+          "screenshot": "BUG-01/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open the theme\u0027s blog route directly: index.php?route=extension/maza/blog/home",
+          "status": "done",
+          "screenshot": "BUG-01/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "titleContains",
+          "value": "not be found",
+          "expected": "(context) The theme\u0027s blog route shows \u0022The page you requested cannot be found!\u0022",
+          "actual": "The page you requested cannot be found!",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-01/final.png",
+      "video": "BUG-01/recording.avi",
+      "consoleLog": "BUG-01/console.log",
+      "networkLog": "BUG-01/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 4
+    },
+    {
+      "id": "BUG-01b",
+      "title": "Header: Blog link destination",
+      "verdict": "Failed",
+      "durationSeconds": 23.4,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Click \u0022Blog\u0022 in the header navigation",
+          "status": "done",
+          "screenshot": "BUG-01b/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "titleContains",
+          "value": "Blog",
+          "expected": "1. A blog page opens (page title contains \u0022Blog\u0022)",
+          "actual": "About Us",
+          "passed": false
+        },
+        {
+          "check": "urlContains",
+          "value": "information_id=4",
+          "expected": "(context) The link points to information page 4",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=information/information\u0026information_id=4",
+          "passed": true
+        },
+        {
+          "check": "countAtLeast",
+          "target": "css=main h1, main h2, main p, main article, #content h1, #content p",
+          "value": "1",
+          "expected": "2. The page shows content (a heading, posts or text)",
+          "actual": "0",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-01b/final.png",
+      "video": "BUG-01b/recording.avi",
+      "consoleLog": "BUG-01b/console.log",
+      "networkLog": "BUG-01b/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-02",
+      "title": "Deals of the Day: HTC Touch HD charged $146.00, not the $120.00 deal price",
+      "verdict": "Failed",
+      "durationSeconds": 26.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Scroll to \u0022Deals of the Day\u0022 on the home page",
+          "status": "done",
+          "screenshot": "BUG-02/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click the \u0022HTC Touch HD\u0022 deal tile",
+          "status": "done",
+          "screenshot": "BUG-02/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Click \u0022Add to Cart\u0022",
+          "status": "done",
+          "screenshot": "BUG-02/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open the cart (index.php?route=checkout/cart)",
+          "status": "done",
+          "screenshot": "BUG-02/step-04.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "HTC Touch HD",
+          "expected": "(context) HTC Touch HD is in the cart",
+          "actual": "\u2026IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL HTC Touch HD - Model: Product 1 - Reward Points: 400\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "xpath=(//*[normalize-space()=\u0027Total\u0027]/ancestor::tr[1])[last()]",
+          "value": "$120.00",
+          "expected": "1. The cart total charges the $120.00 deal price shown on the tile",
+          "actual": "Total $146.00",
+          "passed": false
+        },
+        {
+          "check": "textNotContains",
+          "target": "css=#content",
+          "value": "$146.00",
+          "expected": "2. The regular price $146.00 is not charged",
+          "actual": "Shopping Cart (0.15kg) IMAGE PRODUCT QUANTITY UNIT PRICE TOTAL HTC Touch HD - Model: Product 1 - Reward Points: 400 $146.00 $146.00 Sub-Total $120.00 Eco Tax (-2.00) $2.00 VAT (20%) $24.00 Total $146.00 What would you like to do next? Choose if you have a discount code or reward points you want to u\u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-02/final.png",
+      "video": "BUG-02/recording.avi",
+      "consoleLog": "BUG-02/console.log",
+      "networkLog": "BUG-02/network.log",
+      "consoleEntries": 4,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-02b",
+      "title": "Featured: iMac tile $170.00 -\u003E $140.00 vs product page",
+      "verdict": "Failed",
+      "durationSeconds": 16.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Scroll to the iMac tile in \u0022Featured\u0022",
+          "status": "done",
+          "screenshot": "BUG-02b/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open the iMac product page",
+          "status": "done",
+          "screenshot": "BUG-02b/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Ex Tax: $140.00",
+          "expected": "(context) The iMac\u0027s price excluding tax is $140.00",
+          "actual": "\u2026tock 0 reviews / Write a review $170.00 Ex Tax: $140.00 Qty ADD TO CART DESCRIPTION REVIEWS (0)\u2026",
+          "passed": true
+        },
+        {
+          "check": "textNotContains",
+          "target": "css=#content h1 ~ *, #content",
+          "value": "$170.00",
+          "expected": "1. The product page sells the iMac at the $140.00 sale price, not $170.00",
+          "actual": "iMac Brand: Apple Product Code: Product 14 Availability: In Stock 0 reviews / Write a review $170.00 Ex Tax: $140.00 Qty ADD TO CART DESCRIPTION REVIEWS (0) Just when you thought iMac had everything, now there\u00B4s even more. More powerful Intel Core 2 Duo processors. And more memory standard. Combine \u2026",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-02b/final.png",
+      "video": "BUG-02b/recording.avi",
+      "consoleLog": "BUG-02b/console.log",
+      "networkLog": "BUG-02b/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    },
+    {
+      "id": "BUG-02c",
+      "title": "Special Offers page lists no products",
+      "verdict": "Failed",
+      "durationSeconds": 10.7,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Click \u0022Special\u0022 in the header navigation",
+          "status": "done",
+          "screenshot": "BUG-02c/step-01.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textNotContains",
+          "target": "css=#content",
+          "value": "There are no special offer products to list",
+          "expected": "1. The discounted products from the home page are listed as special offers",
+          "actual": "Special Offers There are no special offer products to list. Continue",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "BUG-02c/final.png",
+      "video": "BUG-02c/recording.avi",
+      "consoleLog": "BUG-02c/console.log",
+      "networkLog": "BUG-02c/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "story": "DRAFT-SPECIALS",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": false,
+  "logs": false,
+  "cases": [
+    {
+      "id": "V-01", "title": "Footer Specials link and Continue button",
+      "steps": [
+        { "text": "Click Specials in the footer", "actions": [ { "action": "scroll", "target": { "text": "Specials", "tag": "a" } }, { "action": "click", "target": { "text": "Specials", "tag": "a" } }, { "action": "waitFor", "target": { "css": "h1" } }, { "action": "screenshot", "value": "footer-specials.png" } ] },
+        { "text": "Click Continue", "actions": [ { "action": "click", "target": { "text": "Continue", "tag": "a" } }, { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "urlContains", "value": "common/home", "expected": "(context) Continue goes to home" }
+      ]
+    },
+    {
+      "id": "V-02", "title": "Specials page title, breadcrumb, sort param",
+      "steps": [
+        { "text": "Open special with sort", "actions": [ { "action": "goto", "value": "index.php?route=product/special&sort=p.price&order=ASC&limit=25" }, { "action": "waitFor", "target": { "css": "h1" } } ] }
+      ],
+      "checks": [
+        { "check": "titleContains", "value": "Special Offers", "expected": "(context) title" },
+        { "check": "textContains", "target": { "css": "h1" }, "value": "Special Offers", "expected": "(context) h1" },
+        { "check": "textContains", "value": "There are no special offer products to list.", "expected": "(context) empty message" }
+      ]
+    },
+    {
+      "id": "V-03", "title": "Coupon: empty, made-up, lowercase",
+      "steps": [
+        { "text": "Add iMac", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "waitFor", "target": { "css": "#content h1" } }, { "action": "click", "target": { "text": "Add to Cart", "tag": "button" } }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Open cart and coupon panel", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "waitFor", "target": { "css": "#content" } }, { "action": "scroll", "target": { "text": "Use Coupon Code", "contains": true } }, { "action": "click", "target": { "text": "Use Coupon Code", "contains": true } }, { "action": "wait", "value": "1500" } ] },
+        { "text": "Apply empty", "actions": [ { "action": "click", "target": { "text": "Apply Coupon", "contains": true } }, { "action": "wait", "value": "900" }, { "action": "screenshot", "value": "empty.png" }, { "action": "wait", "value": "3500" } ] },
+        { "text": "Apply made-up QA-NOCODE-2026", "actions": [ { "action": "type", "target": { "css": "input[name=\"coupon\"]" }, "value": "QA-NOCODE-2026" }, { "action": "click", "target": { "text": "Apply Coupon", "contains": true } }, { "action": "wait", "value": "900" }, { "action": "screenshot", "value": "madeup.png" }, { "action": "wait", "value": "3500" } ] },
+        { "text": "Apply lowercase save60", "actions": [ { "action": "type", "target": { "css": "input[name=\"coupon\"]" }, "value": "save60" }, { "action": "click", "target": { "text": "Apply Coupon", "contains": true } }, { "action": "wait", "value": "900" }, { "action": "screenshot", "value": "lower.png" }, { "action": "wait", "value": "3500" } ] },
+        { "text": "Click Remove with no coupon applied", "actions": [ { "action": "click", "target": { "text": "Remove", "tag": "button" } }, { "action": "wait", "value": "900" }, { "action": "screenshot", "value": "remove.png" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Total", "expected": "(context) totals present" }
+      ]
+    }
+  ]
+}

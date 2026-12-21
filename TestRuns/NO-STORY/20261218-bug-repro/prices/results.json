@@ -1,0 +1,77 @@
+{
+  "story": "NO-STORY",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-18T15:36:30.6443438+02:00",
+  "finished": "2026-12-18T15:36:52.1498274+02:00",
+  "cases": [
+    {
+      "id": "BUG-02d",
+      "title": "Product-page prices of the other 6 sale-tile products",
+      "verdict": "Passed",
+      "durationSeconds": 21.5,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Open Canon EOS 5D (product_id=30)",
+          "status": "done",
+          "screenshot": "BUG-02d/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Open iPod Touch (product_id=32)",
+          "status": "done",
+          "screenshot": "BUG-02d/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open iPhone (product_id=40)",
+          "status": "done",
+          "screenshot": "BUG-02d/step-03.png"
+        },
+        {
+          "number": 4,
+          "text": "Open iPod Shuffle (product_id=34)",
+          "status": "done",
+          "screenshot": "BUG-02d/step-04.png"
+        },
+        {
+          "number": 5,
+          "text": "Open iPod Nano (product_id=36)",
+          "status": "done",
+          "screenshot": "BUG-02d/step-05.png"
+        },
+        {
+          "number": 6,
+          "text": "Open Nikon D300 (product_id=31)",
+          "status": "done",
+          "screenshot": "BUG-02d/step-06.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "Ex Tax: $80.00",
+          "expected": "(context) Nikon D300 (last page opened) shows Ex Tax: $80.00",
+          "actual": "\u2026Stock 0 reviews / Write a review $98.00 Ex Tax: $80.00 Qty ADD TO CART DESCRIPTION REVIEWS (0)\u2026",
+          "passed": true
+        },
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "$98.00",
+          "expected": "(context) Nikon D300 shows $98.00",
+          "actual": "\u2026ty: In Stock 0 reviews / Write a review $98.00 Ex Tax: $80.00 Qty ADD TO CART DESCRIPT\u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "BUG-02d/final.png",
+      "video": "BUG-02d/recording.avi",
+      "consoleLog": "BUG-02d/console.log",
+      "networkLog": "BUG-02d/network.log",
+      "consoleEntries": 3,
+      "networkFailures": 3
+    }
+  ]
+}

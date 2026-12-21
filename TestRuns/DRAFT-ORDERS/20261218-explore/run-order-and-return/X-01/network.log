@@ -1,0 +1,6 @@
+[   3.0s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png
+[   3.2s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png
+[   3.2s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png
+[ 104.4s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/htc.png
+[ 104.5s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/hp.png
+[ 105.0s] HTTP 404 Image https://ecommerce-playground.lambdatest.io/image/catalog/demo/manufacturer/nikon.png

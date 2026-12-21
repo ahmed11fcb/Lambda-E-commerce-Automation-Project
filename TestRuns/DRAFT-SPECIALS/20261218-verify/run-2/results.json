@@ -1,0 +1,126 @@
+{
+  "story": "DRAFT-SPECIALS",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome 159.0.8154.59, viewport 1536x770 CSS px @ 1.25x (screen 1536x960)",
+  "started": "2026-12-18T16:00:52.928163+02:00",
+  "finished": "2026-12-18T16:02:00.5342594+02:00",
+  "cases": [
+    {
+      "id": "V-04",
+      "title": "Deal tile Add to Cart (iPod Touch)",
+      "verdict": "Failed",
+      "durationSeconds": 29.1,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Scroll to deals",
+          "status": "done",
+          "screenshot": "V-04/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Click Add to Cart on the third deal tile",
+          "status": "done",
+          "screenshot": "V-04/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Open cart",
+          "status": "done",
+          "screenshot": "V-04/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "iPod Touch",
+          "expected": "(context) iPod Touch in cart",
+          "actual": "Shopping Cart Your shopping cart is empty! Continue",
+          "passed": false
+        }
+      ],
+      "finalScreenshot": "V-04/final.png",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "V-05",
+      "title": "Countdown across reload",
+      "verdict": "Passed",
+      "durationSeconds": 15.2,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Read countdown",
+          "status": "done",
+          "screenshot": "V-05/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Reload and read again",
+          "status": "done",
+          "screenshot": "V-05/step-02.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "value": "Deals of the Day",
+          "expected": "(context)",
+          "actual": "\u2026ets Software Phones Cameras MP3 Players Deals of the Day Grab them before time runs out 00 DAYS \u2026",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "V-05/final.png",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    },
+    {
+      "id": "V-06",
+      "title": "Coupon: Enter key and markup",
+      "verdict": "Passed",
+      "durationSeconds": 23.3,
+      "steps": [
+        {
+          "number": 1,
+          "text": "Add iMac and open cart coupon",
+          "status": "done",
+          "screenshot": "V-06/step-01.png"
+        },
+        {
+          "number": 2,
+          "text": "Type code and press Enter",
+          "status": "done",
+          "screenshot": "V-06/step-02.png"
+        },
+        {
+          "number": 3,
+          "text": "Markup code",
+          "status": "done",
+          "screenshot": "V-06/step-03.png"
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": "css=#content",
+          "value": "$170.00",
+          "expected": "(context) total unchanged",
+          "actual": "\u2026IT PRICE TOTAL iMac - Model: Product 14 $170.00 $170.00 Sub-Total $140.00 Eco Tax (-2.0\u2026",
+          "passed": true
+        },
+        {
+          "check": "urlContains",
+          "value": "checkout/cart",
+          "expected": "(context) still on cart",
+          "actual": "https://ecommerce-playground.lambdatest.io/index.php?route=checkout/cart",
+          "passed": true
+        }
+      ],
+      "finalScreenshot": "V-06/final.png",
+      "consoleEntries": 0,
+      "networkFailures": 0
+    }
+  ]
+}

@@ -1,0 +1,516 @@
+{
+ "story": "DRAFT-ORDERS",
+ "url": "https://ecommerce-playground.lambdatest.io/",
+ "browser": "Chrome",
+ "headless": false,
+ "video": true,
+ "logs": true,
+ "cases": [
+  {
+   "id": "X-01",
+   "title": "Signed-in order history and returns: empty states, place an order, view it, request a return",
+   "steps": [
+    {
+     "text": "Register qa.orders.1797611292@example.com",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=account/register"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-email"
+       },
+       "value": "qa.orders.1797611292@example.com"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-password"
+       },
+       "value": "Passw0rd!23"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register input[name='agree']"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#form-register button[type='submit']"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your Account Has Been Created!",
+        "contains": true
+       },
+       "value": "30000"
+      }
+     ]
+    },
+    {
+     "text": "Continue to My Account",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a.btn.btn-primary"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "screenshot",
+       "value": "01-my-account"
+      }
+     ]
+    },
+    {
+     "text": "Open order history (empty)",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "screenshot",
+       "value": "02-order-history-empty"
+      }
+     ]
+    },
+    {
+     "text": "Back, open Returns from the footer",
+     "actions": [
+      {
+       "action": "back"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      },
+      {
+       "action": "scroll",
+       "target": {
+        "css": "a[href*='route=account/logout']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "screenshot",
+       "value": "03a-account-sidebar"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "footer a[href*='route=account/returns'], a[href*='route=account/returns']:not([href*='returns.'])"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "screenshot",
+       "value": "03-returns-empty"
+      }
+     ]
+    },
+    {
+     "text": "Check if still signed in: open account/account via header menu link",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=common/home"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      },
+      {
+       "action": "hover",
+       "target": {
+        "css": "div.pg-nav-account > a.pg-nav-link"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "1000"
+      },
+      {
+       "action": "screenshot",
+       "value": "03b-account-menu-after-returns"
+      }
+     ]
+    },
+    {
+     "text": "Add iMac to the cart",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=product/product&product_id=41"
+      },
+      {
+       "action": "click",
+       "target": {
+        "text": "Add to Cart",
+        "tag": "button"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Checkout: save a new shipping address",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=checkout/checkout"
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "20000"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-firstname"
+       },
+       "value": "Qa"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-lastname"
+       },
+       "value": "Orders"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-address-1"
+       },
+       "value": "1 Test Street"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-city"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-shipping-postcode"
+       },
+       "value": "BS1 1AA"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-country"
+       },
+       "value": "United Kingdom"
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "select",
+       "target": {
+        "css": "#input-shipping-zone"
+       },
+       "value": "Bristol"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-address"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      }
+     ]
+    },
+    {
+     "text": "Choose flat rate shipping",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-shipping-method-flat-flat"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-shipping-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      }
+     ]
+    },
+    {
+     "text": "Choose cash on delivery",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-methods"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-payment-method-cod-cod"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-payment-method"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "screenshot",
+       "value": "04-checkout-ready"
+      }
+     ]
+    },
+    {
+     "text": "Confirm the order",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#button-confirm"
+       }
+      },
+      {
+       "action": "waitFor",
+       "target": {
+        "text": "Your order has been placed!",
+        "contains": true
+       },
+       "value": "30000"
+      },
+      {
+       "action": "screenshot",
+       "value": "05-order-placed"
+      }
+     ]
+    },
+    {
+     "text": "Open My Account from the confirmation, then order history",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/account']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order'][href*='customer_token']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2000"
+      },
+      {
+       "action": "screenshot",
+       "value": "06-order-history-one"
+      }
+     ]
+    },
+    {
+     "text": "Open the order details",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/order.info']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "screenshot",
+       "value": "07-order-info"
+      }
+     ]
+    },
+    {
+     "text": "Return the product from the order details",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content a[href*='route=account/returns.add']"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "2500"
+      },
+      {
+       "action": "screenshot",
+       "value": "08-return-form-prefilled"
+      }
+     ]
+    },
+    {
+     "text": "Submit with no reason chosen",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "3000"
+      },
+      {
+       "action": "screenshot",
+       "value": "09-return-no-reason"
+      }
+     ]
+    },
+    {
+     "text": "Choose Dead On Arrival, opened No, add a comment, submit",
+     "actions": [
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-return-reason-1"
+       }
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#input-opened-no"
+       }
+      },
+      {
+       "action": "type",
+       "target": {
+        "css": "#input-comment"
+       },
+       "value": "QA exploration: made-up return request."
+      },
+      {
+       "action": "click",
+       "target": {
+        "css": "#content button.btn.btn-primary"
+       }
+      },
+      {
+       "action": "wait",
+       "value": "4000"
+      },
+      {
+       "action": "screenshot",
+       "value": "10-return-submitted"
+      }
+     ]
+    },
+    {
+     "text": "Open returns list from My Account",
+     "actions": [
+      {
+       "action": "goto",
+       "value": "index.php?route=common/home"
+      },
+      {
+       "action": "wait",
+       "value": "1500"
+      },
+      {
+       "action": "screenshot",
+       "value": "11-home-still-signed-in"
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "check": "urlContains",
+     "value": "common/home",
+     "expected": "(context) done"
+    }
+   ]
+  }
+ ]
+}

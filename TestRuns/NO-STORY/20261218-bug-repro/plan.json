@@ -1,0 +1,66 @@
+{
+  "story": "NO-STORY",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "BUG-01", "title": "Header: Blog link opens an empty About Us page",
+      "steps": [
+        { "text": "Open the home page", "actions": [ { "action": "waitFor", "target": { "css": "a.pg-nav-link" } } ] },
+        { "text": "Click \"Blog\" in the header navigation", "actions": [ { "action": "click", "target": { "text": "Blog", "tag": "a" } }, { "action": "wait", "value": "2000" } ] },
+        { "text": "Open the theme's blog route directly: index.php?route=extension/maza/blog/home", "actions": [ { "action": "goto", "value": "index.php?route=extension/maza/blog/home" }, { "action": "wait", "value": "1500" } ] }
+      ],
+      "checks": [
+        { "check": "titleContains", "value": "not be found", "expected": "(context) The theme's blog route shows \"The page you requested cannot be found!\"" }
+      ]
+    },
+    {
+      "id": "BUG-01b", "title": "Header: Blog link destination",
+      "steps": [
+        { "text": "Click \"Blog\" in the header navigation", "actions": [ { "action": "click", "target": { "text": "Blog", "tag": "a" } }, { "action": "wait", "value": "2000" } ] }
+      ],
+      "checks": [
+        { "check": "titleContains", "value": "Blog", "expected": "1. A blog page opens (page title contains \"Blog\")" },
+        { "check": "urlContains", "value": "information_id=4", "expected": "(context) The link points to information page 4" },
+        { "check": "countAtLeast", "target": { "css": "main h1, main h2, main p, main article, #content h1, #content p" }, "value": "1", "expected": "2. The page shows content (a heading, posts or text)" }
+      ]
+    },
+    {
+      "id": "BUG-02", "title": "Deals of the Day: HTC Touch HD charged $146.00, not the $120.00 deal price",
+      "steps": [
+        { "text": "Scroll to \"Deals of the Day\" on the home page", "actions": [ { "action": "scroll", "target": { "text": "Deals of the Day", "contains": true } }, { "action": "wait", "value": "2000" }, { "action": "scroll", "target": { "text": "HTC Touch HD", "tag": "a" } }, { "action": "wait", "value": "1500" }, { "action": "screenshot", "value": "deal-tile.png" } ] },
+        { "text": "Click the \"HTC Touch HD\" deal tile", "actions": [ { "action": "click", "target": { "text": "HTC Touch HD", "tag": "a" } }, { "action": "waitFor", "target": { "css": "#content h1" } }, { "action": "screenshot", "value": "product-page.png" } ] },
+        { "text": "Click \"Add to Cart\"", "actions": [ { "action": "click", "target": { "text": "Add to Cart", "tag": "button" } }, { "action": "wait", "value": "2500" } ] },
+        { "text": "Open the cart (index.php?route=checkout/cart)", "actions": [ { "action": "goto", "value": "index.php?route=checkout/cart" }, { "action": "waitFor", "target": { "css": "#content" } }, { "action": "screenshot", "value": "cart.png" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "HTC Touch HD", "expected": "(context) HTC Touch HD is in the cart" },
+        { "check": "textContains", "target": { "xpath": "(//*[normalize-space()='Total']/ancestor::tr[1])[last()]" }, "value": "$120.00", "expected": "1. The cart total charges the $120.00 deal price shown on the tile" },
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "$146.00", "expected": "2. The regular price $146.00 is not charged" }
+      ]
+    },
+    {
+      "id": "BUG-02b", "title": "Featured: iMac tile $170.00 -> $140.00 vs product page",
+      "steps": [
+        { "text": "Scroll to the iMac tile in \"Featured\"", "actions": [ { "action": "scroll", "target": { "text": "Featured", "contains": true } }, { "action": "wait", "value": "2000" }, { "action": "screenshot", "value": "featured-tiles.png" } ] },
+        { "text": "Open the iMac product page", "actions": [ { "action": "goto", "value": "index.php?route=product/product&product_id=41" }, { "action": "waitFor", "target": { "css": "#content h1" } }, { "action": "screenshot", "value": "imac-page.png" } ] }
+      ],
+      "checks": [
+        { "check": "textContains", "target": { "css": "#content" }, "value": "Ex Tax: $140.00", "expected": "(context) The iMac's price excluding tax is $140.00" },
+        { "check": "textNotContains", "target": { "css": "#content h1 ~ *, #content" }, "value": "$170.00", "expected": "1. The product page sells the iMac at the $140.00 sale price, not $170.00" }
+      ]
+    },
+    {
+      "id": "BUG-02c", "title": "Special Offers page lists no products",
+      "steps": [
+        { "text": "Click \"Special\" in the header navigation", "actions": [ { "action": "click", "target": { "text": "Special", "tag": "a", "contains": true } }, { "action": "waitFor", "target": { "css": "h1" } } ] }
+      ],
+      "checks": [
+        { "check": "textNotContains", "target": { "css": "#content" }, "value": "There are no special offer products to list", "expected": "1. The discounted products from the home page are listed as special offers" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "story": "NO-STORY",
+  "url": "https://ecommerce-playground.lambdatest.io/",
+  "browser": "Chrome",
+  "headless": false,
+  "video": true,
+  "logs": true,
+  "cases": [
+    {
+      "id": "BUG-02d",
+      "title": "Product-page prices of the other 6 sale-tile products",
+      "steps": [
+        {
+          "text": "Open Canon EOS 5D (product_id=30)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=30"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#content h1"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "product-30.png"
+            }
+          ]
+        },
+        {
+          "text": "Open iPod Touch (product_id=32)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=32"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#content h1"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "product-32.png"
+            }
+          ]
+        },
+        {
+          "text": "Open iPhone (product_id=40)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=40"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#content h1"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "product-40.png"
+            }
+          ]
+        },
+        {
+          "text": "Open iPod Shuffle (product_id=34)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=34"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#content h1"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "product-34.png"
+            }
+          ]
+        },
+        {
+          "text": "Open iPod Nano (product_id=36)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=36"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#content h1"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "product-36.png"
+            }
+          ]
+        },
+        {
+          "text": "Open Nikon D300 (product_id=31)",
+          "actions": [
+            {
+              "action": "goto",
+              "value": "index.php?route=product/product&product_id=31"
+            },
+            {
+              "action": "waitFor",
+              "target": {
+                "css": "#content h1"
+              }
+            },
+            {
+              "action": "screenshot",
+              "value": "product-31.png"
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "Ex Tax: $80.00",
+          "expected": "(context) Nikon D300 (last page opened) shows Ex Tax: $80.00"
+        },
+        {
+          "check": "textContains",
+          "target": {
+            "css": "#content"
+          },
+          "value": "$98.00",
+          "expected": "(context) Nikon D300 shows $98.00"
+        }
+      ]
+    }
+  ]
+}
