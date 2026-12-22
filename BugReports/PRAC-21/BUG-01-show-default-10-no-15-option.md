@@ -12,7 +12,7 @@
 
 **Priority:** P3
 
-**Related:** Story PRAC-21 · `TC-02` (PRAC-67), `TC-03` (PRAC-68), `TC-08` (PRAC-73)
+**Related:** Story PRAC-21 · `TC-02` (PRAC-67), `TC-03` (PRAC-68), `TC-08` (PRAC-73) · also fails `TC-22`, `TC-23`, `TC-24`, `TC-25` (pagination built on 10 per page: 8 pages, not 5; SpecFlow run 2026-12-21)
 
 ## Environment
 

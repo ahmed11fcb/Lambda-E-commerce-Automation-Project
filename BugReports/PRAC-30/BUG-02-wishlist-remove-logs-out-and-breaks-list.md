@@ -12,7 +12,7 @@
 
 **Priority:** P2
 
-**Related:** Story PRAC-30 · `TC-13` (primary), `TC-05`, `TC-06` (same broken list seen) (no sub-task keys) · same root cause as PRAC-111 (PRAC-30)
+**Related:** Story PRAC-30 · `TC-13` (primary), `TC-05`, `TC-06` (same broken list seen), `TC-17` (removing one of several items: the remaining items vanish behind the same menu fragment; SpecFlow run 2026-12-21) (no sub-task keys) · same root cause as PRAC-111 (PRAC-30)
 
 ## Environment
 
