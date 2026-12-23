@@ -81,7 +81,7 @@ Run from `SpecFlowSeleniumTests/`:
 dotnet build SpecFlowSeleniumTests.csproj
 dotnet test --filter "TestCategory=PRAC-30"                 # one story
 dotnet test --filter "TestCategory=PRAC-30&TestCategory=TC-03"   # one case
-dotnet test                                                  # everything (~30 min)
+dotnet test                                                  # everything (~45 min)
 ```
 
 - **Build baseline:** 16 warnings, all nullable (`CS8618`/`CS8600`/`CS8603`), all pre-existing.
@@ -89,6 +89,10 @@ dotnet test                                                  # everything (~30 m
 - **A green build proves only that the code compiles.** Unbound steps ("No matching step
   definition") and `AmbiguousStepDefinitionException` show up only at run time.
 - **Ask the user before running `dotnet test`.** It drives real Chrome against the live public site.
+- **CI:** `.github/workflows/ci.yml` builds on every push and pull request, and fails above the warning
+  baseline (`WARNING_BASELINE` there: keep it in step with the line above). The `test` job runs only
+  when started by hand (`workflow_dispatch`): headless Chrome on Ubuntu, Allure report as an
+  artifact. It fails on broken results only, never on failed ones.
 
 ### Allure report: generated automatically after every run
 
@@ -136,12 +140,14 @@ SpecFlowSeleniumTests/
   Drivers/          webdriverfactory.cs ("Chrome" | "FireFox", returns null otherwise)
   Utilites/         configManager.cs, enviromentSetting.cs, screenRecorder.cs, mjpegAviWriter.cs
                     (the folder name is misspelt on purpose: keep it)
-  testingEnv.json   Browser, Url, Screenshot/Video (Always|OnFailure|Never), AllureReport
+  testingEnv.json   Browser, Url, Headless, Screenshot/Video (Always|OnFailure|Never), AllureReport.
+                    An env var TestSettings__<Name> overrides any of them (CI sets Headless=true)
 ```
 
 How a scenario runs:
 - **`[BeforeScenario]`** builds a fresh driver, opens `testingEnv.json`'s `Url` and maximises the
-  window. So every scenario starts on the home page in a new session: empty cart, signed out.
+  window (headless: a fixed 1920x1080 window instead). So every scenario starts on the home page
+  in a new session: empty cart, signed out.
 - **`[AfterScenario]`** saves the screenshot and recording, then quits the driver.
 - **`Hooks.driver` is static,** so never enable parallel execution.
 - **Scenarios are independent.** Never rely on state left by another scenario.

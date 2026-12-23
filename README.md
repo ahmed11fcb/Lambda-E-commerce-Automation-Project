@@ -1,5 +1,7 @@
 # AI-assisted QA automation: LambdaTest e-commerce playground
 
+[![CI](https://github.com/ahmed11fcb/Lambda-E-commerce-Automation-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmed11fcb/Lambda-E-commerce-Automation-Project/actions/workflows/ci.yml)
+
 An end-to-end QA project for a public e-commerce demo store
 ([ecommerce-playground.lambdatest.io](https://ecommerce-playground.lambdatest.io/)). It goes from
 user stories in Jira to an automated regression suite, with evidence, bug reports and an Allure
@@ -12,15 +14,17 @@ run against the live site was approved by a person first.
 
 | | |
 |---|---|
-| User stories covered | 11 (search, filtering, sorting, product options, reviews, compare, cart, checkout, registration, login, wishlist) |
-| Manual test cases designed and reviewed | 262 |
-| Automated scenarios (SpecFlow, incl. outline examples) | 141 |
-| Bug reports written and filed in Jira | 19 |
-| Last full run (2026-12-15) | 64 passed · 69 failed · 8 skipped · 0 broken |
+| User stories covered | 20: 11 in Jira (search, filtering, sorting, product options, reviews, compare, cart, checkout, registration, login, wishlist), 5 drafted for Orders & Returns and 4 for Specials ([`Backlog/`](Backlog/)) |
+| Manual test cases designed | 369, plus 3 end-to-end shopper journeys |
+| Automated scenarios (SpecFlow, incl. outline examples) | 320, across 16 stories and the 3 journeys |
+| Defects found and written up | 30: 19 filed in Jira, 11 drafted and waiting to be filed |
+| Last full run (2026-12-22) | 150 passed · 122 failed · 48 skipped · **0 broken** |
 
-Every failed scenario is a real defect in the site, already filed as a bug. Every skipped scenario
-waits on an open question for the product team. None is caused by the test code (see
-[Reading the results](#reading-the-results)).
+The failures are defects in the site, not in the tests: each one traces to a bug report in
+[`BugReports/`](BugReports/). Every skipped scenario waits on an open question for the product
+team. A broken result would mean a test problem, and there are none (see
+[Reading the results](#reading-the-results)). The 4 Specials stories have test cases but are
+not automated yet.
 
 ---
 
@@ -179,6 +183,7 @@ costs and which skills need tightening.
 | Reporting | Allure (Allure.SpecFlow 2.15.0, allure-commandline 2.46.2) |
 | Evidence | Screenshots and MJPEG `.avi` screen recordings per scenario (Chrome DevTools screencast) |
 | Test management | Jira Cloud (stories, test-case sub-tasks, bugs) |
+| CI | GitHub Actions: build and warning check on every push; headless runs on demand |
 | AI | Claude Code: skills, subagents, MCP, hooks |
 
 ---
@@ -187,6 +192,7 @@ costs and which skills need tightening.
 
 ```
 CLAUDE.md                     Conventions loaded into every Claude Code session
+.github/workflows/ci.yml      Build on every push; headless test run started by hand
 .claude/
   skills/<name>/SKILL.md      One skill per workflow step (+ references/, templates/)
   agents/*.md                 Read-only review subagents
@@ -221,14 +227,22 @@ cd SpecFlowSeleniumTests
 dotnet build SpecFlowSeleniumTests.csproj
 dotnet test --filter "TestCategory=PRAC-30"                        # one story
 dotnet test --filter "TestCategory=PRAC-30&TestCategory=TC-03"     # one case
-dotnet test                                                         # everything (~30 min)
+dotnet test                                                         # everything (~45 min)
 ```
 
 The tests run against the live public site, so results can change when the site changes.
 
 **Configuration** is in [`SpecFlowSeleniumTests/testingEnv.json`](SpecFlowSeleniumTests/testingEnv.json):
-browser, base URL, when to keep screenshots and recordings (`Always | OnFailure | Never`), and
-whether to generate the Allure report.
+browser, base URL, headless mode, when to keep screenshots and recordings
+(`Always | OnFailure | Never`), and whether to generate the Allure report. An environment variable
+named `TestSettings__<Name>` overrides any of them, for example `TestSettings__Headless=true`.
+
+**CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) builds the suite on every push and
+pull request, and fails if the build has more warnings than the baseline. To run scenarios, start
+the workflow from the Actions tab with a `dotnet test` filter (default `TestCategory=PRAC-29`; empty
+runs everything). It runs headless Chrome on Ubuntu, writes the pass/fail/skip/broken counts to the
+run summary, and uploads the Allure report as an artifact. Failed scenarios don't fail the job,
+because they are site defects. A broken result does, because it means the test needs fixing.
 
 **Allure report:** it is generated automatically when a run ends, into
 `SpecFlowSeleniumTests/allure-report/`. Opening `index.html` from disk shows a blank page, so serve

@@ -11,7 +11,8 @@ public class ConfigManager
     {
         var config = new ConfigurationBuilder()
         .SetBasePath(Directory.GetCurrentDirectory())
-        .AddJsonFile("testingEnv.json", optional: false, reloadOnChange: true);
+        .AddJsonFile("testingEnv.json", optional: false, reloadOnChange: true)
+        .AddEnvironmentVariables();
 
         IConfiguration configuration = config.Build();
 

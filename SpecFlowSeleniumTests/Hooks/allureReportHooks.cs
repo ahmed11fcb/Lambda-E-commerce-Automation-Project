@@ -47,9 +47,12 @@ public class AllureReportHooks
                 CopyDirectory(history, Path.Combine(results, "history"));
             }
 
-            var start = new ProcessStartInfo("cmd.exe",
-                $"/c npx -y {AllureCli} generate \"{results}\" --clean -o \"{report}\"")
+            // npx is a .cmd script on Windows, so it needs cmd.exe there; elsewhere it runs directly.
+            string npxArguments = $"-y {AllureCli} generate \"{results}\" --clean -o \"{report}\"";
+            var start = new ProcessStartInfo
             {
+                FileName = OperatingSystem.IsWindows() ? "cmd.exe" : "npx",
+                Arguments = OperatingSystem.IsWindows() ? $"/c npx {npxArguments}" : npxArguments,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,

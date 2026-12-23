@@ -2,6 +2,7 @@
   "TestSettings": {
     "Browser": "Chrome",
     "Url": "https://ecommerce-playground.lambdatest.io/",
+    "Headless": false,
     "Screenshot": "Always",
     "Video": "Always",
     "AllureReport": true

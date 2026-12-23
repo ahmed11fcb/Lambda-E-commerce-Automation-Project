@@ -28,9 +28,12 @@ public class Hooks
     {
         var settings = ConfigManager.GetInstance().environmentSetting;
 
-        driver = WebDriveFactory.GetBrowser(settings.Browser);
+        driver = WebDriveFactory.GetBrowser(settings.Browser, settings.Headless);
         driver.Navigate().GoToUrl(settings.Url);
-        driver.Manage().Window.Maximize();
+        if (!settings.Headless)
+        {
+            driver.Manage().Window.Maximize();
+        }
 
         int number = Interlocked.Increment(ref scenarioCounter);
         evidenceFolder = Path.Combine(runFolder.Value, $"{number:D3}-{SafeName(scenarioContext.ScenarioInfo.Title)}");
